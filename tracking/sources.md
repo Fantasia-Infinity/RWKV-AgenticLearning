@@ -231,3 +231,9 @@ API 有限流风险（未认证 60/h）；优先 `GET /repos/<owner>/<repo>/pull
 - `w1c2j3/rwkv-pi`：**无 LICENSE**，TypeScript，code-only（私有数据/评测不进仓）；v0.2 于 11-27 成为默认（line-edit）。
 - **口径**：这是 7.2B 的 **SFT/anneal/DAgger** 家族，**不是 RL**；"3×+"来自私有 DSH benchmark，公开绝对分仍低
   （Aider 4.44%、QuixBugs 5.00%），不能当作公开可复现结论。
+### 2026-11-30 G1m 权重登记（追加）
+- `BlinkDL/rwkv7-g1` 于 **2026-11-30 21:08/21:20/21:40 UTC** 上传 3 个 **G1m** 原始 `.pth`：
+  `rwkv7-g1m-{1.5b,2.9b,7.2b}-20261130-ctx65536.pth`（3.06 / 5.90 / 14.40 GB，与 G1l 同规模体积一致 → 同架构 bf16）。
+- **上下文 65536**（G1l 为 34304，G1k 为 25600）；**暂无 13.3B**；README/模型卡/HF 组织仓/评测均未更新，
+  RWKV-LM 代码无变化，rwkv.cn 无公告；UncheatableEval 未见 G1m 记录。
+- 判断：这是**新数据版本 G1m 的裸权重首发**；细节待官方模型卡/评测。我们继续以 G1l-1.5B 为基线，不切换。

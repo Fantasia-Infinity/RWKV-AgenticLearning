@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536） · RWKV-AgenticLearning · 报告站</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
+<span class="built">built 2026-11-30 22:56 UTC</span></div></header>
+<div class="layout wrap">
+<nav class="sidebar"><a href="../index.html">首页</a>
+<span class="nav-cat">核心报告</span>
+<a href="../reports/2026-11-30-rwkv7-g1m-release.html" class="active">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</a>
+<a href="../reports/2026-11-28-new-agent-models.html">2026-11-28 新模型调查：RWKV-Agent-Lab 的 7.2B Agent 家族</a>
+<a href="../reports/2026-11-23-weekly-verification.html">2026-11-23 周检核验：8 项信号全未新增触发，但 6 条新变化在清单之外</a>
+<a href="../reports/2026-11-20-verified-update.html">2026-11-20 生态核验更新：官方 RWKV Agent 专场（11-26）+ FlashRWKV2 0.2.0a1 一夜迁移</a>
+<a href="../reports/2026-11-20-missed-repos-audit.html">2026-11-20 漏库审计核验：评测/RL/推理/数据四层补课</a>
+<a href="../reports/2026-11-18-verified-update.html">2026-11-18 生态核验更新：any2rwkv 首个外部 PR、FlashRWKV2 0.2.0a1 迁移栈</a>
+<a href="../reports/2026-11-17-verified-update.html">2026-11-17 生态核验更新：w1c2j3 状态管理 PR 集中提交 / XHarness 无法核实 / 编辑接口双解法</a>
+<a href="../reports/2026-11-15-verified-update.html">2026-11-15 生态核验更新：量化重构、torchtitan 退役与 39 仓清单</a>
+<a href="../reports/2026-11-12-verified-update.html">2026-11-12 生态核验更新：SFT 数据打分的 58.7，以及 eval harness 三条 open PR</a>
+<a href="../reports/2026-11-12-sao-gsm8k.html">SAO (critic-based RL) on GSM8K for RWKV-7 G1l-1.5B</a>
+<a href="../reports/2026-11-12-dapo-vs-sao-strict.html">DAPO vs SAO: strict matched comparison (GSM8K, G1l-1.5B)</a>
+<a href="../reports/2026-11-11-verified-update.html">2026-11-11 生态核验更新（irwkv 两块能力 + FlashRWKV2 a19）</a>
+<a href="../reports/2026-11-10-verified-update.html">2026-11-10 生态核验更新（含对日检摘要的修正）</a>
+<a href="../reports/2026-11-10-rl-results-summary.html">RWKV-7 G1l-1.5B agentic RL: consolidated results (2026-11-08 → 2026-11-12)</a>
+<a href="../reports/2026-11-10-dapo-gsm8k-rlvr.html">DAPO on GSM8K for RWKV-7 G1l-1.5B: positive RLVR result (avg@4 +10pp)</a>
+<a href="../reports/2026-11-09-verified-update.html">2026-11-09 核验：rwkvlightningcuda 在线 RL server 与生态空白修正</a>
+<a href="../reports/2026-11-07-agent-eval-methodology-review.html">方法评述：首批公开 RWKV 多轮 Agent 评测（rwkv-agent-eval，2026-11-07）</a>
+<a href="../reports/2026-11-06-ecosystem-update.html">RWKV 生态更新（2026-11-06）：helicopter、v8/ROSA 前沿、贡献者活跃度分层</a>
+<a href="../reports/2026-11-05-verification.html">RWKV 生态核验报告（2026-11-05 接续 session）</a>
+<span class="nav-cat">专题报告</span>
+<a href="../reports/state/evidence/CITATIONS.html">Evidence citations — state/</a>
+<a href="../reports/state/REPORT.html">状态层（wkvm）与规模化（RWKV-Megatron）、Helicopter 踪迹 —— 核验报告</a>
+<a href="../reports/skyrl/evidence/CITATIONS.html">Evidence citations — skyrl/</a>
+<a href="../reports/skyrl/evidence/00-env.html">环境与时间快照</a>
+<a href="../reports/skyrl/REPORT.html">skyrl-rwkv 深度核验报告（任务 task-1）</a>
+<a href="../reports/eco/evidence/CITATIONS.html">Evidence citations — eco/</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-promptformat-excerpts.html">Evidence: rwkv.cn /tutorials/basic/Prompt-Format</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-lightning-excerpts.html">Evidence: rwkv.cn /tutorials/intermediate/rwkvlightning</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/models-rwkv-README.html">RWKV Native Model Templates</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/examples-rwkv_trainer-config-README.html">RWKV MaxRL configuration</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/engine-rwkv_lm-README.html">Native rwkv-lm Engine</a>
+<a href="../reports/eco/REPORT.html">RWKV 生态增量/遗漏核验报告（task-3 / eco-delta）</a>
+<a href="../reports/EVIDENCE.html">Evidence — policy, layout, and how to re-verify</a>
+<span class="nav-cat">文档</span>
+<a href="../docs/ecosystem-review-2026-11-05.html">The RWKV ecosystem for agentic RL — a verified review (2026-11-05)</a>
+<a href="../docs/methodology.html">Methodology — how claims in this repository are produced and checked</a>
+<span class="nav-cat">项目</span>
+<a href="../THIRD_PARTY_NOTICES.html">Third-party notices</a>
+<a href="../ROADMAP.html">ROADMAP — RWKV agentic RL</a>
+<a href="../index.html">RWKV-AgenticLearning</a>
+<a class="ext" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<main class="content">
+<article class="report">
+<div class="crumb"><a href="../index.html">首页</a> / reports/2026-11-30-rwkv7-g1m-release.md</div>
+<h1 class="report-title">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</h1>
+<div class="meta"><span class="badge">核心报告</span><span class="badge date">2026-11-30</span><a class="src" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning/blob/main/reports/2026-11-30-rwkv7-g1m-release.md" target="_blank" rel="noopener">Markdown 源文件 ↗</a></div><details class="toc-box" open><summary>目录</summary><div class="toc">
+<ul>
+<li><a href="#0">0. 一句话结论</a></li>
+<li><a href="#1-hf">1. 文件与上传时间（HF 实测）</a></li>
+<li><a href="#2-g1l">2. 与 G1l 的差异（目前能确认的部分）</a></li>
+<li><a href="#3">3. 官方渠道状态（均无公告）</a></li>
+<li><a href="#4">4. 对我们的影响</a></li>
+<li><a href="#5">5. 引用</a></li>
+</ul>
+</div>
+</details><div class="md-body"><h1 id="2026-11-30-rwkv-7-g1m15b-29b-72bctx65536"><a class="toclink" href="#2026-11-30-rwkv-7-g1m15b-29b-72bctx65536">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</a></h1>
+<blockquote>
+<p>调查时间：2026-11-30 23:00–23:55 CET。来源：HuggingFace API/raw、GitHub API、rwkv.cn API。
+触发：Bo 在群里转发的三个 HF 链接（22:20 / 22:38 / 23:34）。</p>
+</blockquote>
+<h2 id="0"><a class="toclink" href="#0">0. 一句话结论</a></h2>
+<p><strong>这是 RWKV-7 G1 系列的新数据版本 G1m 的原始 <code>.pth</code> 权重</strong>：1.5B / 2.9B / 7.2B，<strong>ctx65536</strong>，
+2026-11-30 21:08 / 21:20 / 21:40 UTC 上传到 <code>BlinkDL/rwkv7-g1</code>（commit message 均为 "new model"）。
+<strong>目前只有裸权重</strong>：没有模型卡、没有 HF/transformers 格式仓、没有 13.3B、没有公开评测，RWKV-LM 代码也未更新。</p>
+<h2 id="1-hf"><a class="toclink" href="#1-hf">1. 文件与上传时间（HF 实测）</a></h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th style="text-align: right;">大小</th>
+<th>上传（commit 时间 UTC）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rwkv7-g1m-1.5b-20261130-ctx65536.pth</code></td>
+<td style="text-align: right;"><strong>3.06 GB</strong></td>
+<td>2026-11-30 21:08:17</td>
+</tr>
+<tr>
+<td><code>rwkv7-g1m-2.9b-20261130-ctx65536.pth</code></td>
+<td style="text-align: right;"><strong>5.90 GB</strong></td>
+<td>2026-11-30 21:20:33</td>
+</tr>
+<tr>
+<td><code>rwkv7-g1m-7.2b-20261130-ctx65536.pth</code></td>
+<td style="text-align: right;"><strong>14.40 GB</strong></td>
+<td>2026-11-30 21:40:05</td>
+</tr>
+</tbody>
+</table>
+<p>（Bo 发消息时间 22:20 / 22:38 / 23:34 CET，基本对应上传后即时转发；7.2B 消息晚约 1 小时。）</p>
+<p>仓库 <code>BlinkDL/rwkv7-g1</code> 当前全量 13 个文件：旧 G1b/G1d 4 个、<strong>G1l 4 个（1.5B 3.06GB / 2.9B 5.90GB / 7.2B 14.40GB / 13.3B 26.54GB）</strong>、<strong>G1m 3 个</strong>、以及 README/.gitattributes。</p>
+<h2 id="2-g1l"><a class="toclink" href="#2-g1l">2. 与 G1l 的差异（目前能确认的部分）</a></h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>G1l（2026-10-31）</th>
+<th>G1m（2026-11-30）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据版本</td>
+<td>g1l</td>
+<td><strong>g1m</strong></td>
+<td>G1 系列按数据版本递增（G1j→G1k→G1l→G1m）</td>
+</tr>
+<tr>
+<td>训练上下文</td>
+<td>ctx34304</td>
+<td><strong>ctx65536</strong></td>
+<td>文件名标注；约为 G1l 的 1.91×</td>
+</tr>
+<tr>
+<td>参数规模</td>
+<td>1.5B / 2.9B / 7.2B / 13.3B</td>
+<td><strong>1.5B / 2.9B / 7.2B</strong></td>
+<td>暂无 13.3B</td>
+</tr>
+<tr>
+<td>文件体积</td>
+<td>3.06 / 5.90 / 14.40 / 26.54 GB</td>
+<td><strong>3.06 / 5.90 / 14.40 GB</strong></td>
+<td>同规模体积<strong>完全一致</strong> → 同架构、同参数量、同为 bf16 存储</td>
+</tr>
+<tr>
+<td>词表</td>
+<td>65536</td>
+<td>65536（README 明确 "Vocab = 65536 for all current models"）</td>
+<td>未变</td>
+</tr>
+<tr>
+<td>Tokenizer/模板</td>
+<td>G1l 模板</td>
+<td>未见更新</td>
+<td>需要等官方</td>
+</tr>
+</tbody>
+</table>
+<p><strong>无法确认的</strong>：新增数据构成、训练 token 数/epoch、上下文训练方式、评测分数、是否需要新 chat template。
+Bo 只发了链接，没有配文字说明。</p>
+<h2 id="3"><a class="toclink" href="#3">3. 官方渠道状态（均无公告）</a></h2>
+<table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BlinkDL/rwkv7-g1</code> README</td>
+<td><strong>未更新</strong>（仍是 G1 "GooseOne" 通用说明，无 G1m 字样）</td>
+</tr>
+<tr>
+<td>HF <code>RWKV/rwkv7-g1*</code> 组织仓</td>
+<td><strong>尚无 G1m</strong>（最新仍是 2026-10-31 的 G1l 系列）</td>
+</tr>
+<tr>
+<td><code>BlinkDL/RWKV-LM</code></td>
+<td>最近提交仍为 README 更新（最后 2026-11-04），<strong>无代码变化</strong></td>
+</tr>
+<tr>
+<td><code>rwkv.cn/news</code></td>
+<td>最新仍是 2026-11-19 的 Agent 专场预告，<strong>无 G1m 公告</strong></td>
+</tr>
+<tr>
+<td>UncheatableEval space</td>
+<td>最后更新 2026-11-29；<strong>树中未发现 G1m 记录</strong>（且没有 2026-11/12 数据目录）→ 评测未跑/未发</td>
+</tr>
+<tr>
+<td>微信/媒体</td>
+<td>未检索到 G1m 文章</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4"><a class="toclink" href="#4">4. 对我们的影响</a></h2>
+<ol>
+<li><strong>暂不切换基座</strong>：我们实验已暂停，且现有全部结果（base/SFT/DAPO/SAO/P3）都在 <strong>G1l-1.5B</strong> 上；
+   换基座会让所有对照失效。G1m-1.5B 更适合作为"下一轮实验"的候选。</li>
+<li><strong>升级前置条件</strong>（缺一不可）：
+   - 官方 HF 格式导出（<code>RWKV/rwkv7-g1m-1.5b</code>）或我们自己用 RWKV-LM 转换；
+   - chat template 更新（若 G1m 有变化）；
+   - 用我们的评测脚本重新测 base/SFT 基线（G1m vs G1l 的公平对照）；
+   - 适配我们 pin 的 <code>transformers-rwkv</code> / FlashRWKV2 / vLLM-RWKV（ctx65536 只需配置，通常兼容）。</li>
+<li><strong>长上下文的意义</strong>：ctx65536 对多轮工具/agent rollout 的上下文预算更友好；但我们当前任务（GSM8K 单轮、
+   GSM8K-calc 多轮）离 34k 还很远，短期没有直接收益。</li>
+<li><strong>跟踪动作</strong>：等 README/模型卡更新、HF 组织仓出现 G1m、UncheatableEval 出分、以及 13.3B G1m。</li>
+</ol>
+<h2 id="5"><a class="toclink" href="#5">5. 引用</a></h2>
+<ul>
+<li>1.5B: https://huggingface.co/BlinkDL/rwkv7-g1/blob/main/rwkv7-g1m-1.5b-20261130-ctx65536.pth</li>
+<li>2.9B: https://huggingface.co/BlinkDL/rwkv7-g1/blob/main/rwkv7-g1m-2.9b-20261130-ctx65536.pth</li>
+<li>7.2B: https://huggingface.co/BlinkDL/rwkv7-g1/blob/main/rwkv7-g1m-7.2b-20261130-ctx65536.pth</li>
+<li>仓库: https://huggingface.co/BlinkDL/rwkv7-g1</li>
+<li>RWKV-LM: https://github.com/BlinkDL/RWKV-LM</li>
+<li>UncheatableEval: https://huggingface.co/spaces/Jellyfish042/UncheatableEval</li>
+</ul></div></article>
+<footer class="foot">Generated from the repository Markdown sources · <a href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">source on GitHub</a></footer>
+</main>
+</div>
+</body>
+</html>

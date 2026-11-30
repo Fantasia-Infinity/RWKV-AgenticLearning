@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正） · RWKV-AgenticLearning · 报告站</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
+<span class="built">built 2026-11-30 23:54 UTC</span></div></header>
+<div class="layout wrap">
+<nav class="sidebar"><a href="../index.html">首页</a>
+<span class="nav-cat">核心报告</span>
+<a href="../reports/2026-12-01-rwkv-agent-lab-datasets.html" class="active">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</a>
+<a href="../reports/2026-11-30-rwkv7-g1m-release.html">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</a>
+<a href="../reports/2026-11-28-new-agent-models.html">2026-11-28 新模型调查：RWKV-Agent-Lab 的 7.2B Agent 家族</a>
+<a href="../reports/2026-11-23-weekly-verification.html">2026-11-23 周检核验：8 项信号全未新增触发，但 6 条新变化在清单之外</a>
+<a href="../reports/2026-11-20-verified-update.html">2026-11-20 生态核验更新：官方 RWKV Agent 专场（11-26）+ FlashRWKV2 0.2.0a1 一夜迁移</a>
+<a href="../reports/2026-11-20-missed-repos-audit.html">2026-11-20 漏库审计核验：评测/RL/推理/数据四层补课</a>
+<a href="../reports/2026-11-18-verified-update.html">2026-11-18 生态核验更新：any2rwkv 首个外部 PR、FlashRWKV2 0.2.0a1 迁移栈</a>
+<a href="../reports/2026-11-17-verified-update.html">2026-11-17 生态核验更新：w1c2j3 状态管理 PR 集中提交 / XHarness 无法核实 / 编辑接口双解法</a>
+<a href="../reports/2026-11-15-verified-update.html">2026-11-15 生态核验更新：量化重构、torchtitan 退役与 39 仓清单</a>
+<a href="../reports/2026-11-12-verified-update.html">2026-11-12 生态核验更新：SFT 数据打分的 58.7，以及 eval harness 三条 open PR</a>
+<a href="../reports/2026-11-12-sao-gsm8k.html">SAO (critic-based RL) on GSM8K for RWKV-7 G1l-1.5B</a>
+<a href="../reports/2026-11-12-dapo-vs-sao-strict.html">DAPO vs SAO: strict matched comparison (GSM8K, G1l-1.5B)</a>
+<a href="../reports/2026-11-11-verified-update.html">2026-11-11 生态核验更新（irwkv 两块能力 + FlashRWKV2 a19）</a>
+<a href="../reports/2026-11-10-verified-update.html">2026-11-10 生态核验更新（含对日检摘要的修正）</a>
+<a href="../reports/2026-11-10-rl-results-summary.html">RWKV-7 G1l-1.5B agentic RL: consolidated results (2026-11-08 → 2026-11-12)</a>
+<a href="../reports/2026-11-10-dapo-gsm8k-rlvr.html">DAPO on GSM8K for RWKV-7 G1l-1.5B: positive RLVR result (avg@4 +10pp)</a>
+<a href="../reports/2026-11-09-verified-update.html">2026-11-09 核验：rwkvlightningcuda 在线 RL server 与生态空白修正</a>
+<a href="../reports/2026-11-07-agent-eval-methodology-review.html">方法评述：首批公开 RWKV 多轮 Agent 评测（rwkv-agent-eval，2026-11-07）</a>
+<a href="../reports/2026-11-06-ecosystem-update.html">RWKV 生态更新（2026-11-06）：helicopter、v8/ROSA 前沿、贡献者活跃度分层</a>
+<a href="../reports/2026-11-05-verification.html">RWKV 生态核验报告（2026-11-05 接续 session）</a>
+<span class="nav-cat">专题报告</span>
+<a href="../reports/state/evidence/CITATIONS.html">Evidence citations — state/</a>
+<a href="../reports/state/REPORT.html">状态层（wkvm）与规模化（RWKV-Megatron）、Helicopter 踪迹 —— 核验报告</a>
+<a href="../reports/skyrl/evidence/CITATIONS.html">Evidence citations — skyrl/</a>
+<a href="../reports/skyrl/evidence/00-env.html">环境与时间快照</a>
+<a href="../reports/skyrl/REPORT.html">skyrl-rwkv 深度核验报告（任务 task-1）</a>
+<a href="../reports/eco/evidence/CITATIONS.html">Evidence citations — eco/</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-promptformat-excerpts.html">Evidence: rwkv.cn /tutorials/basic/Prompt-Format</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-lightning-excerpts.html">Evidence: rwkv.cn /tutorials/intermediate/rwkvlightning</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/models-rwkv-README.html">RWKV Native Model Templates</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/examples-rwkv_trainer-config-README.html">RWKV MaxRL configuration</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/engine-rwkv_lm-README.html">Native rwkv-lm Engine</a>
+<a href="../reports/eco/REPORT.html">RWKV 生态增量/遗漏核验报告（task-3 / eco-delta）</a>
+<a href="../reports/EVIDENCE.html">Evidence — policy, layout, and how to re-verify</a>
+<span class="nav-cat">文档</span>
+<a href="../docs/ecosystem-review-2026-11-05.html">The RWKV ecosystem for agentic RL — a verified review (2026-11-05)</a>
+<a href="../docs/methodology.html">Methodology — how claims in this repository are produced and checked</a>
+<span class="nav-cat">项目</span>
+<a href="../THIRD_PARTY_NOTICES.html">Third-party notices</a>
+<a href="../ROADMAP.html">ROADMAP — RWKV agentic RL</a>
+<a href="../index.html">RWKV-AgenticLearning</a>
+<a class="ext" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<main class="content">
+<article class="report">
+<div class="crumb"><a href="../index.html">首页</a> / reports/2026-12-01-rwkv-agent-lab-datasets.md</div>
+<h1 class="report-title">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</h1>
+<div class="meta"><span class="badge">核心报告</span><span class="badge date">2026-12-01</span><a class="src" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning/blob/main/reports/2026-12-01-rwkv-agent-lab-datasets.md" target="_blank" rel="noopener">Markdown 源文件 ↗</a></div><details class="toc-box" open><summary>目录</summary><div class="toc">
+<ul>
+<li><a href="#0">0. 组织构成（已回源，部分身份未核实）</a></li>
+<li><a href="#1">1. 模型资产复核（与外部总结的差异）</a><ul>
+<li><a href="#11-bundle">1.1 Bundle 实际文件</a></li>
+<li><a href="#12">1.2 关键更正：不是"零评测分数"</a></li>
+</ul>
+</li>
+<li><a href="#2-rwkv-pi-cot-trajectories-20261117">2. rwkv-pi-cot-trajectories-20261117（核验全部关键点）</a></li>
+<li><a href="#3-rwkv-pi-bad-cases-20261118">3. rwkv-pi-bad-cases-20261118（核验全部关键点）</a></li>
+<li><a href="#4">4. 判断</a></li>
+<li><a href="#5-repo">5. 我们 repo 的更新（本次）</a></li>
+<li><a href="#6">6. 引用</a></li>
+</ul>
+</div>
+</details><div class="md-body"><h1 id="2026-12-01-rwkv-agent-lab"><a class="toclink" href="#2026-12-01-rwkv-agent-lab">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附"零评测"更正）</a></h1>
+<blockquote>
+<p>核验时间：2026-12-01 00:55–02:00 CET。来源：HF org API、两个数据集卡/文件、模型卡、GitHub API。
+触发：外部《RWKV-Agent-Lab 成果总结》+ 用户提问"repo 里有什么需要更新"。</p>
+</blockquote>
+<h2 id="0"><a class="toclink" href="#0">0. 组织构成（已回源，部分身份未核实）</a></h2>
+<p>HF 组织 <code>RWKV-Agent-Lab</code>（"RWKV Agent Lab"，<strong>isVerified=false</strong>）：</p>
+<ul>
+<li><strong>成员 4 人（HF org members API 实测）</strong>：
+  | HF 用户名 | 显示名 | 说明 |
+  |---|---|---|
+  | <code>chase-jay</code> | Chase jay_01 | 与 GitHub <code>w1c2j3</code>（Chase Jay）对应（推断：rwkv-pi/irwkv PR 作者） |
+  | <code>Alic-Li</code> | Alic Li | GitHub <code>Alic-Li</code>（lightning_cuda 等作者） |
+  | <code>No-22</code> | No-22 | GitHub <code>No-22-Github</code>（dsh-rwkv-plugin 作者） |
+  | <code>chaoliangUNSW</code> | chaoliang yan | HF Pro；GitHub 上无同名公开账号 |</li>
+<li><strong>2 models + 2 datasets + 0 spaces</strong>（org overview 实测） ✅</li>
+<li><strong>没有 GitHub org</strong>：<code>github.com/RWKV-Agent-Lab</code> → <strong>404</strong> ✅（HF-only 属实）</li>
+</ul>
+<p>身份/机构（外部总结声称）：
+- ✅ <strong>No-22</strong>：GitHub 公司字段 <code>Hefei Vocational College of Economics and Technology</code>（合肥财经职业学院），属实；
+- ⚠️ <strong>chase-jay（"SSPU 2024 级学生"）、Alic-Li（"上科大硕士 + 元始智能实习"）、chaoliangUNSW（"UNSW 硕士"）</strong>：
+  HF/GitHub 公开资料里<strong>没有</strong>这些学校/机构字段，<strong>未回源</strong>，只能作为外部说法记录。</p>
+<h2 id="1"><a class="toclink" href="#1">1. 模型资产复核（与外部总结的差异）</a></h2>
+<h3 id="11-bundle"><a class="toclink" href="#11-bundle">1.1 Bundle 实际文件</a></h3>
+<p><code>RWKV7-Agent-7.2B-OpenSource</code> 当前 15 个文件，模型权重共 <strong>6 个</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>文件</th>
+<th>阶段</th>
+<th style="text-align: right;">大小</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>RWKV7-Agent-7.2B-v0.1.pth</code></td>
+<td>共享 Agent 基座（Stage 1 A-D）</td>
+<td style="text-align: right;">14.40 GB</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>RWKV7-Pi-7.2B-Anneal-v0.1.pth</code></td>
+<td>Pi Coding 后 SFT 退火</td>
+<td style="text-align: right;">14.40 GB</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>RWKV7-Pi-7.2B-v0.1-final.pth</code></td>
+<td>旧 oldText/newText 编辑协议</td>
+<td style="text-align: right;">14.40 GB</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong><code>RWKV7-Pi-7.2B-v0.2.pth</code></strong></td>
+<td><strong>推荐：Line-Edit v2 + DAgger</strong></td>
+<td style="text-align: right;">14.40 GB</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>RWKV7-Pi-7.2B-v0.1-final.w8a16.rwkvq</code></td>
+<td>旧版 W8A16</td>
+<td style="text-align: right;">7.69 GB</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong><code>RWKV7-Pi-7.2B-v0.2.w8a16.rwkvq</code></strong></td>
+<td><strong>推荐量化版</strong>（12–16 GB 卡）</td>
+<td style="text-align: right;">7.69 GB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>修正外部总结的一处</strong>：它把第 6 个列为 <code>RWKV7-DSH-7.2B-Anneal-*.pth</code>，但<strong>该文件不在 bundle 中</strong>；
+<code>RWKV7-DSH-7.2B</code> 仓库实际只有 <strong>adapter 一个权重文件</strong>（<code>...-adapter-r64.pth</code>，302.2 MB ≈ 288 MiB，
+模型卡写 "289 MB"）。DSH-Anneal 仅在 OpenSource 模型卡的谱系图里标注"由 DSH track 上传"，<strong>尚未见公开文件</strong>。</p>
+<p>其他复核：
+- Bundle 权重均为 <strong>standalone merged BF16</strong>（模型卡原文）✅
+- 引擎 <code>rwkv-lightning-v1.8.15-*</code> 再分发有作者许可 ✅
+- 下载量：OpenSource <strong>0</strong>、DSH <strong>0</strong>；likes：<strong>1 + 1</strong>（2026-12-01 实测）✅
+- DSH adapter：<strong>Rank-64 NoRA</strong>，对 <code>rwkv7-g1l-7.2b-20261031-ctx34304</code> 提取，<strong>98.71% SVD 能量、0 非目标张量差</strong>，
+  版本 <code>v4d-r64-editboost</code> ✅（外部总结说 289 MB 与卡一致；我们实测 302.2 MB 十进制 = 288.2 MiB，无矛盾）</p>
+<h3 id="12"><a class="toclink" href="#12">1.2 关键更正：<strong>不是"零评测分数"</strong></a></h3>
+<p>外部总结说"模型卡里没有任何 benchmark 数字 / 零评测分数"——<strong>不准确</strong>。
+<code>RWKV7-DSH-7.2B</code> 模型卡<strong>有完整评测表</strong>（我们在 11-28 已记录）：</p>
+<ul>
+<li><strong>私有长程 benchmark <code>PB-20261120-200-Coding</code>（200 题/2000 分）</strong>：
+  base 279.16（13.96%）→ <code>RWKV7-Agent-7.2B</code> 728.33（36.42%）→ <strong>DSH v0.1 980.83（49.04%）</strong>（base 的 3.51×）</li>
+<li><strong>公开 Harbor benchmark</strong>（k=1, max_steps=30）：
+  HumanEvalFix <strong>48.78%</strong>、EditBench-zh <strong>22.22%</strong>、EditBench en <strong>17.59%</strong>、QuixBugs <strong>5.00%</strong>、Aider Polyglot <strong>4.44%</strong></li>
+</ul>
+<p><strong>正确的说法</strong>：缺的是 <strong>GSM8K / Terminal-Bench / SWE-bench / BFCL</strong> 和 <strong>Pi v0.2 的分数</strong>；
+而且这些公开分<strong>绝对值仍低</strong>（Aider 4.44%、QuixBugs 5%），与 Terminal-Bench 0/8 同一量级。
+"没有 Pi v0.2 评测"才是真正的缺口。</p>
+<h2 id="2-rwkv-pi-cot-trajectories-20261117"><a class="toclink" href="#2-rwkv-pi-cot-trajectories-20261117">2. <code>rwkv-pi-cot-trajectories-20261117</code>（核验全部关键点）</a></h2>
+<ul>
+<li><strong>31,346 条</strong>：<strong>29,143 train + 2,203 validation</strong> ✅</li>
+<li>组成（数据集卡原表）：
+  | 组件 | 输入版本 | 记录数 |
+  |---|---|---:|
+  | O2 | <code>rwkv-pi-train-20261114-cot-v2-dp4</code> | <strong>19,353</strong> |
+  | T3 | <code>rwkv-pi-train-20261114-synth-cot-v2-dp4</code> | <strong>8,524</strong> |
+  | T1 | <code>qwen-consolidated-20261106b-dp4</code> | 1,094 |
+  | T2 | <code>deepseek-consolidated-20261108h-dp4</code> | 2,375 |
+  （合计 31,346 ✅）</li>
+<li><strong>去重</strong>：比较 segment 文本/训练掩码/end_target 后 <strong>移除 0 条精确重复</strong>；保留不同编辑版本；
+  train/val 之间<strong>无 family 或精确记录重叠</strong> ✅</li>
+<li><strong>provenance</strong>：<code>record_id</code> = 原始 segment 的 SHA256；<code>provenance_json</code> 含原始标识符、源 revision、
+  仓库许可证、验证标签、输入行号 ✅</li>
+<li><strong><code>end_target=0</code></strong>：段边界的 RWKV EOS 目标覆盖，<strong>不向对话历史插 token</strong> ✅（与 <code>rwkv_lightning_cuda</code> #27 一致）</li>
+<li><strong>开源成分</strong>：<strong>NVIDIA Open-SWE-Traces 18,480 条</strong>（revision <code>4fa4c2a…</code>，CC BY 4.0）+
+  <strong>SI2CA 873 条</strong>（revision <code>69931be…</code>，CC BY 4.0）✅</li>
+<li>许可：<strong>CC BY 4.0</strong>；上游仓库代码按其 provenance 记录的许可证 ✅</li>
+</ul>
+<h2 id="3-rwkv-pi-bad-cases-20261118"><a class="toclink" href="#3-rwkv-pi-bad-cases-20261118">3. <code>rwkv-pi-bad-cases-20261118</code>（核验全部关键点）</a></h2>
+<ul>
+<li><strong>100 个代表案例</strong>：从 <strong>3,425 条非能力失败 / 37 次历史 PiRwkv 评测</strong>中抽取（排除纯 <code>wrong_solution_verifier_failed</code>）✅</li>
+<li><strong>Top-7 失败分类（占历史失败比例）</strong>：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>类型</th>
+<th style="text-align: right;">案例</th>
+<th style="text-align: right;">历史占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>top1_repeated_bash_error_loop</code></td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>30.5%</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>top2_context_window_exhausted</code></td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>24.3%</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>top3_max_output_tokens_runaway_8192</code></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><strong>16.0%</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>top4_long_horizon_drift_and_spin</code></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><strong>14.7%</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>top5_truncated_xml_tool_call</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>4.8%</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>top6_repeated_read_write_edit_loop</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>4.9%</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>top7_hallucinated_nonexistent_tool_loop</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><strong>3.0%</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td style="text-align: right;"><strong>98.2%</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>992 个工作区的 on-policy 修复队列</strong>（Teacher continuation synthesis / DAgger 闭环）：</li>
+<li><code>all-own-bad-cases-queue.jsonl</code>（992 条）</li>
+<li><code>tcv3-student-repair-576.jsonl</code>（575 个失败学生工作区）</li>
+<li><code>ds5k-delegation-repair.jsonl</code>（417 个失败 RWKV 子 agent 工作区）</li>
+<li><code>manifest.json</code>：含推荐 <strong>9.6K epoch State Ledger 压缩配置</strong> ✅</li>
+<li>许可：<strong>Apache-2.0</strong> ✅</li>
+</ul>
+<p><strong>分类含义</strong>：前四类合计 <strong>85.5%</strong> 都是控制流失控（循环 30.5+4.9+3.0=38.4%；上下文/输出 24.3+16.0=40.3%；
+漂移空转 14.7%），与我们 P3 多轮工具 RL 负结果（重复调用、格式失败、跳出闭环）以及 No.22
+Terminal-Bench 0/8 的失败分析（复读、打转、fix-git 同命令 52 次）<strong>完全同构</strong>。</p>
+<h2 id="4"><a class="toclink" href="#4">4. 判断</a></h2>
+<ol>
+<li><strong>这是目前公开的最完整 RWKV agent 数据/资产组合</strong>：7.2B 模型族（SFT/anneal/DAgger）+
+   31,346 条带 provenance 的轨迹 + 3,425 条失败归因 + 992 工作区修复队列。</li>
+<li><strong>训练路线仍是 SFT/DAgger</strong>（on-policy 监督纠错），<strong>不是 RLVR/GRPO</strong>。</li>
+<li><strong>"零评测"应更正</strong>：DSH 卡有私有 PB + 5 个公开 Harbor 分；缺的是 Pi v0.2 分和 GSM8K/TB/SWE/BFCL。</li>
+<li><strong>对我们</strong>：
+   - 失败分类可直接用于我们 P3/P4 的 harness 约束设计（loop guard、context/output 上限、tool 幻觉拦截）；
+   - 数据许可允许复用：轨迹 <strong>CC BY 4.0</strong>（需署名）、bad cases <strong>Apache-2.0</strong>；模型权重 <strong>Apache-2.0</strong>；
+     <strong>rwkv-pi 客户端代码无 LICENSE</strong>（不可复用代码）；
+   - 他们用 DAgger + Line-Edit v2 绕过我们 answer-only RL 撞到的 tool-call shortcut，是互补路线。</li>
+</ol>
+<h2 id="5-repo"><a class="toclink" href="#5-repo">5. 我们 repo 的更新（本次）</a></h2>
+<ul>
+<li>本报告：组织构成、数据集、失败分类、<strong>"零评测"更正</strong>、checkpoint 列表更正；</li>
+<li><code>reports/2026-11-28-new-agent-models.md</code>：补链接与本报告结论；</li>
+<li><code>tracking/sources.md</code>：记录 4 名 HF 成员、数据集/失败分类、许可；</li>
+<li>README 生态发现：补充 RWKV-Agent-Lab 7.2B agent 家族 + 公开数据集（非 RL）；</li>
+<li>站点重建（38 页）。</li>
+</ul>
+<h2 id="6"><a class="toclink" href="#6">6. 引用</a></h2>
+<ul>
+<li>HF org: https://huggingface.co/RWKV-Agent-Lab （members API <code>/api/organizations/RWKV-Agent-Lab/members</code>）</li>
+<li>cot 数据集: https://huggingface.co/datasets/RWKV-Agent-Lab/rwkv-pi-cot-trajectories-20261117</li>
+<li>bad-cases: https://huggingface.co/datasets/RWKV-Agent-Lab/rwkv-pi-bad-cases-20261118</li>
+<li>OpenSource bundle: https://huggingface.co/RWKV-Agent-Lab/RWKV7-Agent-7.2B-OpenSource</li>
+<li>DSH adapter（含评测）: https://huggingface.co/RWKV-Agent-Lab/RWKV7-DSH-7.2B</li>
+<li>rwkv-pi: https://github.com/w1c2j3/rwkv-pi</li>
+</ul></div></article>
+<footer class="foot">Generated from the repository Markdown sources · <a href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">source on GitHub</a></footer>
+</main>
+</div>
+</body>
+</html>

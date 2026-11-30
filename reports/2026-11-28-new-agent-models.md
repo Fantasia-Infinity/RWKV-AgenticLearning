@@ -92,6 +92,9 @@ RWKV7-Agent-7.2B-v0.1.pth                  (Shared General-Purpose Agent Foundat
 
 ## 4. 公开数据集（RWKV-Agent-Lab）
 
+> 详见 [`2026-12-01-rwkv-agent-lab-datasets.md`](2026-12-01-rwkv-agent-lab-datasets.md)：数据集卡逐项核验、
+> Top-7 失败分类、992 工作区 DAgger 队列、组织成员与"零评测"更正。
+
 | 数据集 | 内容 | 许可 | 规模 |
 |---|---|---|---|
 | `rwkv-pi-cot-trajectories-20261117` | Qwen/DeepSeek 历史合成轨迹 + CoT-cleaned v2 + CoT-compressed Open-SWE/SI2CA 子集 | **CC-BY-4.0** | **31,346** 条（29,143 train / 2,203 val）；组成 O2 19,353 + T3 8,524 + T1 1,094 + … |

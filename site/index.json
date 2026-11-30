@@ -1,7 +1,7 @@
 {
   "site": "RWKV-AgenticLearning · 报告站",
   "repo": "https://github.com/Fantasia-Infinity/RWKV-AgenticLearning",
-  "built": "2026-11-30T22:56:08.314310+00:00",
+  "built": "2026-11-30T23:54:08.600336+00:00",
   "reports": [
     {
       "rel": "README.md",
@@ -9,7 +9,7 @@
       "title": "RWKV-AgenticLearning",
       "category": "项目",
       "date": "",
-      "chars": 16595
+      "chars": 17060
     },
     {
       "rel": "ROADMAP.md",
@@ -185,7 +185,7 @@
       "title": "2026-11-28 新模型调查：RWKV-Agent-Lab 的 7.2B Agent 家族",
       "category": "核心报告",
       "date": "2026-11-28",
-      "chars": 6986
+      "chars": 7128
     },
     {
       "rel": "reports/2026-11-30-rwkv7-g1m-release.md",
@@ -194,6 +194,14 @@
       "category": "核心报告",
       "date": "2026-11-30",
       "chars": 3014
+    },
+    {
+      "rel": "reports/2026-12-01-rwkv-agent-lab-datasets.md",
+      "html": "reports/2026-12-01-rwkv-agent-lab-datasets.html",
+      "title": "2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附\"零评测\"更正）",
+      "category": "核心报告",
+      "date": "2026-12-01",
+      "chars": 6183
     },
     {
       "rel": "reports/EVIDENCE.md",

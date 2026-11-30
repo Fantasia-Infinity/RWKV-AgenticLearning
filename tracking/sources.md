@@ -237,3 +237,16 @@ API 有限流风险（未认证 60/h）；优先 `GET /repos/<owner>/<repo>/pull
 - **上下文 65536**（G1l 为 34304，G1k 为 25600）；**暂无 13.3B**；README/模型卡/HF 组织仓/评测均未更新，
   RWKV-LM 代码无变化，rwkv.cn 无公告；UncheatableEval 未见 G1m 记录。
 - 判断：这是**新数据版本 G1m 的裸权重首发**；细节待官方模型卡/评测。我们继续以 G1l-1.5B 为基线，不切换。
+### 2026-12-01 RWKV-Agent-Lab 数据集/组织核验（追加）
+- HF org `RWKV-Agent-Lab` **4 members**：`chaoliangUNSW`(chaoliang yan)、`chase-jay`(Chase jay_01)、`Alic-Li`、`No-22`；
+  **无 GitHub org**（404）；2 models + 2 datasets + 0 spaces；isVerified=false。仅 No-22 机构（合肥财经职业学院）可公开核实。
+- 数据集：`rwkv-pi-cot-trajectories-20261117` 31,346 条（29,143/2,203；O2 19,353+T3 8,524+T1 1,094+T2 2,375），
+  CC BY 4.0；record_id=SHA256、provenance_json、0 精确重复、无 split 重叠、end_target=0 不插 token；
+  开源成分 Open-SWE 18,480（revision 钉死）+ SI2CA 873。
+- `rwkv-pi-bad-cases-20261118`：100 例（3,425 非能力失败/37 次评测）+ Top-7 失败分类（30.5/24.3/16.0/14.7/4.8/4.9/3.0%），
+  Apache-2.0；992 工作区修复队列（all-own 992 / tcv3 575 / ds5k 417）+ 9.6K epoch State Ledger 配置。
+- **更正**：外部"零评测分数"说法错误——DSH 模型卡有私有 PB-20261120-200-Coding（13.96→36.42→49.04%）
+  与 5 个公开 Harbor 分（HumanEvalFix 48.78%、EditBench-zh 22.22%、EditBench en 17.59%、QuixBugs 5.0%、Aider 4.44%）；
+  缺的是 Pi v0.2 分与 GSM8K/TB/SWE/BFCL。
+- **修正**：OpenSource bundle 实际 6 个权重文件（4 BF16 + 2 W8A16）；`DSH-Anneal-*.pth` 仅谱系图提及，
+  尚未上传；DSH 仓只有 r64 adapter（302.2 MB≈288 MiB）。

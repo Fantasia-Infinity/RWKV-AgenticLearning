@@ -260,3 +260,13 @@ API 有限流风险（未认证 60/h）；优先 `GET /repos/<owner>/<repo>/pull
   FlashRWKV2 11-30 #36/#37 增加 **RWKV-7S FP8 TimeMix/MoE + 训练 kernels**（新变体，非 G1m）。
 - 其他：lightning 11-27 分层 prefix cache、11-30 HIP MI250；dsh-rwkv-plugin v0.2.0（11-28，npm）；
   rwkv-pi 11-30 RWKV Inspector/pure-rule KV working-set/stateId；eval 3 Pi PR 仍 open（19 天）。
+### 2026-12-01 官方 Agent 专场回顾（追加）
+- 官方公众号发布《【直播回顾】RWKV Agent专场》（2026-12-01 10:49 UTC；rwkv.cn 尚未收录）：
+  - 顾真牛：rwkv-rsv 2080Ti B=1 83.8→B=256 4,264 tok/s；长文基线 29%→摘要管线 100%；延迟 2.0→8.7s；
+    声称四个组件：rwkv-rsv / rwkv-router（公开 MIT）/ rwkv-smart-context / rwkv-prompt-format（后两者未找到公开仓）。
+  - Chase（w1c2j3）：rwkv-pi；9.6K 纪元账本把上下文耗尽 58.3%→0；edit v2 把 74.5% 报错率降下来；
+    89.4 亿 token 多源预训练 + 992 道失败现场 DAgger；PB-200 严格原生 9.04%→25.54%。
+  - No.22：DSH 插件 + 289MB NoRA r64；auto-fold 33.2%→36.4%；hashline 0/64 vs 容错替换 62/62；
+    Cold-Start 279→728、NoRA SFT→981（PB-200/2000）；Qwen3.5-4B 1084 的 90%。
+- **口径注意**：PB-200 的 980.83/2000=49.04% 与回顾的 9.04→25.54% 是不同评分口径，不可混用；279/728/981 分别为 base/Cold-Start/NoRA-SFT。
+- **数**：以上为内部基准/单次结果；训练为 SFT+DAgger，不是 RL。

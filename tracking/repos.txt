@@ -100,6 +100,7 @@ rwkv-rs/wx-cli  # Apache-2.0；WeChat local data CLI
 rwkv-org/F-rwkv  # 2026-11-15 仍只有 LICENSE（11357B）；空壳
 
 # ===== 2026-11-20 官方 Agent 专场披露的新仓库 =====
+cgisky1980/rwkv-router  # MIT ★4；Ai00-X 本地优先智能路由（声称省 ~89% 云端 token；R0-R3 分级）；2026-10-12 push
 cgisky1980/rwkv-rsv  # MIT；Ai00-X 的 Rust+Vulkan/CUDA RWKV-7 推理运行时（★4；3B 3.2GB）；2026-11-21 深度循环 post-hoc No-Go（PPL +14% 起，state 6.49MB 与 L 无关）
 
 # ===== 2026-11-20 漏库审计补齐（P1/P2/P3） =====

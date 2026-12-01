@@ -40,6 +40,8 @@ Model: **RWKV-7 G1l-1.5B** (2026-10-31, Apache-2.0, latest G1 generation at 1.5B
 | **G1m-1.5B DAPO-100** | same recipe as G1l DAPO-100 | 21.88 / 28.88 / 37.50 / 34.12, mean **30.59%** | ⚠️ **−7.03pp vs G1l (p=8.7e-07)** |
 | **G1m-1.5B SAO-100** | same recipe as G1l SAO-100 | 25.50 / 27.88 / 16.88 / 22.12, mean **23.09%** | ⚠️ **−8.91pp vs G1l (p=1.9e-13)** |
 
+**PEFT:** SFT uses **NoRA r16** (merged into full BF16 weights before RL); RL **policy is full-parameter**; **SAO critic is NoRA r64**. No LoRA/QLoRA/DoRA.
+
 **Compute (this phase):** ≈**12,171 SBU** used since 2026-11-07; project balance ≈**108,481 SBU** — ≈**90%** of the 120,652 SBU phase-start balance and ≈**60%** of the original 180,000 SBU allocation. The DAPO 1,000-step run ≈4.1k SBU; the SAO 100-step run ≈0.9k SBU incl. evals.
 
 Headline reports: [`reports/2026-11-10-rl-results-summary.md`](reports/2026-11-10-rl-results-summary.md) ·

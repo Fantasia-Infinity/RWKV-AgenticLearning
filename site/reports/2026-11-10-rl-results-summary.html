@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-01 11:15 UTC</span></div></header>
+<span class="built">built 2026-12-01 21:07 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
@@ -77,6 +77,7 @@
 </ul>
 </li>
 <li><a href="#2b-g1m-15b-2026-12-01">2b. G1m-1.5B 复现（2026-12-01）</a></li>
+<li><a href="#2c-peft">2c. PEFT 配置（全部实验一致）</a></li>
 <li><a href="#3-interpretation">3. Interpretation</a></li>
 <li><a href="#4-artifacts">4. Artifacts</a></li>
 <li><a href="#5-caveats">5. Caveats</a></li>
@@ -252,6 +253,36 @@ Machine-readable copy: <a href="data/2026-11-10-summary.json"><code>reports/data
 <li>G1m 上 RL 仍正向：DAPO 均值较 G1m SFT <strong>+14.97pp</strong>；SAO <strong>+7.47pp</strong>；但均小于 G1l 的增益（+20.1 / +14.5）。</li>
 <li>结论：<strong>G1m 不是"免费升级"</strong>；GSM8K RL 继续用 G1l 更可比。详见 <code>2026-12-01-g1m-vs-g1l-rl100.md</code>。</li>
 </ul>
+<h2 id="2c-peft"><a class="toclink" href="#2c-peft">2c. PEFT 配置（全部实验一致）</a></h2>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>PEFT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1.5 工具 SFT / math-SFT / GSM8K-calc SFT</td>
+<td><strong>NoRA r16</strong>（α=16，targets: r_proj/k_proj/v_proj/o_proj/mlp.key/mlp.value/lm_head），训练后合并为 standalone BF16 policy</td>
+</tr>
+<tr>
+<td>P2 FlashREINFORCE、P3/P3c、DAPO-100、B1 DAPO-1000</td>
+<td><strong>policy 全参数微调</strong>（<code>USE_NORA=false</code>, <code>lora.rank=0</code>）</td>
+</tr>
+<tr>
+<td>SAO-100</td>
+<td>policy 全参数；<strong>critic NoRA r64</strong>（targets <code>mlp.key, mlp.value</code>）</td>
+</tr>
+<tr>
+<td>评测/导出</td>
+<td>加载合并后的 BF16 权重，不使用运行时 adapter</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>证据：SFT <code>adapter_config.json</code>；RL 训练日志中的 <code>policy.lora.rank/use_nora</code> 与 <code>critic.lora.*</code> 字段。</p>
+</blockquote>
 <h2 id="3-interpretation"><a class="toclink" href="#3-interpretation">3. Interpretation</a></h2>
 <ol>
 <li><strong>RLVR can work on RWKV-1.5B — but the recipe matters.</strong> FlashREINFORCE at 50 steps gave no

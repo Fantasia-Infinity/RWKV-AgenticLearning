@@ -83,6 +83,18 @@
 - G1m 上 RL 仍正向：DAPO 均值较 G1m SFT **+14.97pp**；SAO **+7.47pp**；但均小于 G1l 的增益（+20.1 / +14.5）。
 - 结论：**G1m 不是"免费升级"**；GSM8K RL 继续用 G1l 更可比。详见 `2026-12-01-g1m-vs-g1l-rl100.md`。
 
+
+## 2c. PEFT 配置（全部实验一致）
+
+| 实验 | PEFT |
+|---|---|
+| P1.5 工具 SFT / math-SFT / GSM8K-calc SFT | **NoRA r16**（α=16，targets: r_proj/k_proj/v_proj/o_proj/mlp.key/mlp.value/lm_head），训练后合并为 standalone BF16 policy |
+| P2 FlashREINFORCE、P3/P3c、DAPO-100、B1 DAPO-1000 | **policy 全参数微调**（`USE_NORA=false`, `lora.rank=0`） |
+| SAO-100 | policy 全参数；**critic NoRA r64**（targets `mlp.key, mlp.value`） |
+| 评测/导出 | 加载合并后的 BF16 权重，不使用运行时 adapter |
+
+> 证据：SFT `adapter_config.json`；RL 训练日志中的 `policy.lora.rank/use_nora` 与 `critic.lora.*` 字段。
+
 ## 3. Interpretation
 
 1. **RLVR can work on RWKV-1.5B — but the recipe matters.** FlashREINFORCE at 50 steps gave no

@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-01 11:15 UTC</span></div></header>
+<span class="built">built 2026-12-01 21:07 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
@@ -68,7 +68,10 @@
 <ul>
 <li><a href="#0">0. 结果速览</a></li>
 <li><a href="#1-checkpointavg4-pass4">1. 逐 checkpoint（avg@4 / pass@4）</a></li>
-<li><a href="#2">2. 实验设置</a></li>
+<li><a href="#2">2. 实验设置</a><ul>
+<li><a href="#21-peft-g1l">2.1 PEFT 方式（与 G1l 实验相同）</a></li>
+</ul>
+</li>
 <li><a href="#3">3. 解读</a></li>
 <li><a href="#4">4. 产物</a></li>
 </ul>
@@ -219,6 +222,45 @@
 </tr>
 </tbody>
 </table>
+<h3 id="21-peft-g1l"><a class="toclink" href="#21-peft-g1l">2.1 PEFT 方式（与 G1l 实验相同）</a></h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>PEFT 方式</th>
+<th>配置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1.5 / math / GSM8K-calc / G1m math-SFT</td>
+<td><strong>NoRA</strong></td>
+<td>r=16, α=16, targets <code>r_proj,k_proj,v_proj,o_proj,mlp.key,mlp.value,lm_head</code></td>
+<td>训练后 adapter（~59MB）<strong>合并</strong>为 standalone BF16 policy（~2.9GB），RL 从合并权重开始</td>
+</tr>
+<tr>
+<td>P2 FlashREINFORCE / P3·P3c / <strong>DAPO-100·B1</strong></td>
+<td><strong>全参数（full fine-tune）</strong></td>
+<td><code>USE_NORA=false</code>, <code>lora.rank=0</code></td>
+<td>policy 无 adapter；日志中 <code>rank: 0, use_nora: false</code></td>
+</tr>
+<tr>
+<td><strong>SAO-100</strong></td>
+<td>policy：全参数；critic：<strong>NoRA r64</strong></td>
+<td>critic targets <code>mlp.key, mlp.value</code>，lr 5e-6</td>
+<td>只有 critic 用 PEFT；policy 仍全参</td>
+</tr>
+<tr>
+<td>评测/导出</td>
+<td>—</td>
+<td>—</td>
+<td>加载合并后的 BF16 权重，不加载 adapter</td>
+</tr>
+</tbody>
+</table>
+<p>证据：SFT <code>adapter_config.json</code>（<code>use_nora: true, r: 16, lora_alpha: 16</code>）；DAPO 日志 policy <code>rank: 0, use_nora: false</code>；
+SAO 日志 critic <code>use_nora: true, rank: 64, target_modules: [mlp.key, mlp.value]</code>、policy <code>rank: 0</code>。</p>
 <h2 id="3"><a class="toclink" href="#3">3. 解读</a></h2>
 <ol>
 <li><strong>新基模本身没有更好</strong>：G1m base/SFT 均略低于 G1l（不显著），说明 G1m 的更新不是"数学更强"。</li>

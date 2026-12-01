@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-01 G1m-1.5B RL100 对比实验（启动记录） · RWKV-AgenticLearning · 报告站</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
+<span class="built">built 2026-12-01 02:48 UTC</span></div></header>
+<div class="layout wrap">
+<nav class="sidebar"><a href="../index.html">首页</a>
+<span class="nav-cat">核心报告</span>
+<a href="../reports/2026-12-01-sft-data-audit.html">2026-12-01 SFT 数据审计：哪些合理、哪些需要修</a>
+<a href="../reports/2026-12-01-rwkv-agent-lab-datasets.html">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</a>
+<a href="../reports/2026-12-01-g1m-rl100-launch.html" class="active">2026-12-01 G1m-1.5B RL100 对比实验（启动记录）</a>
+<a href="../reports/2026-12-01-ecosystem-delta.html">2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛</a>
+<a href="../reports/2026-11-30-rwkv7-g1m-release.html">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</a>
+<a href="../reports/2026-11-28-new-agent-models.html">2026-11-28 新模型调查：RWKV-Agent-Lab 的 7.2B Agent 家族</a>
+<a href="../reports/2026-11-23-weekly-verification.html">2026-11-23 周检核验：8 项信号全未新增触发，但 6 条新变化在清单之外</a>
+<a href="../reports/2026-11-20-verified-update.html">2026-11-20 生态核验更新：官方 RWKV Agent 专场（11-26）+ FlashRWKV2 0.2.0a1 一夜迁移</a>
+<a href="../reports/2026-11-20-missed-repos-audit.html">2026-11-20 漏库审计核验：评测/RL/推理/数据四层补课</a>
+<a href="../reports/2026-11-18-verified-update.html">2026-11-18 生态核验更新：any2rwkv 首个外部 PR、FlashRWKV2 0.2.0a1 迁移栈</a>
+<a href="../reports/2026-11-17-verified-update.html">2026-11-17 生态核验更新：w1c2j3 状态管理 PR 集中提交 / XHarness 无法核实 / 编辑接口双解法</a>
+<a href="../reports/2026-11-15-verified-update.html">2026-11-15 生态核验更新：量化重构、torchtitan 退役与 39 仓清单</a>
+<a href="../reports/2026-11-12-verified-update.html">2026-11-12 生态核验更新：SFT 数据打分的 58.7，以及 eval harness 三条 open PR</a>
+<a href="../reports/2026-11-12-sao-gsm8k.html">SAO (critic-based RL) on GSM8K for RWKV-7 G1l-1.5B</a>
+<a href="../reports/2026-11-12-dapo-vs-sao-strict.html">DAPO vs SAO: strict matched comparison (GSM8K, G1l-1.5B)</a>
+<a href="../reports/2026-11-11-verified-update.html">2026-11-11 生态核验更新（irwkv 两块能力 + FlashRWKV2 a19）</a>
+<a href="../reports/2026-11-10-verified-update.html">2026-11-10 生态核验更新（含对日检摘要的修正）</a>
+<a href="../reports/2026-11-10-rl-results-summary.html">RWKV-7 G1l-1.5B agentic RL: consolidated results (2026-11-08 → 2026-11-12)</a>
+<a href="../reports/2026-11-10-dapo-gsm8k-rlvr.html">DAPO on GSM8K for RWKV-7 G1l-1.5B: positive RLVR result (avg@4 +10pp)</a>
+<a href="../reports/2026-11-09-verified-update.html">2026-11-09 核验：rwkvlightningcuda 在线 RL server 与生态空白修正</a>
+<a href="../reports/2026-11-07-agent-eval-methodology-review.html">方法评述：首批公开 RWKV 多轮 Agent 评测（rwkv-agent-eval，2026-11-07）</a>
+<a href="../reports/2026-11-06-ecosystem-update.html">RWKV 生态更新（2026-11-06）：helicopter、v8/ROSA 前沿、贡献者活跃度分层</a>
+<a href="../reports/2026-11-05-verification.html">RWKV 生态核验报告（2026-11-05 接续 session）</a>
+<span class="nav-cat">专题报告</span>
+<a href="../reports/state/evidence/CITATIONS.html">Evidence citations — state/</a>
+<a href="../reports/state/REPORT.html">状态层（wkvm）与规模化（RWKV-Megatron）、Helicopter 踪迹 —— 核验报告</a>
+<a href="../reports/skyrl/evidence/CITATIONS.html">Evidence citations — skyrl/</a>
+<a href="../reports/skyrl/evidence/00-env.html">环境与时间快照</a>
+<a href="../reports/skyrl/REPORT.html">skyrl-rwkv 深度核验报告（任务 task-1）</a>
+<a href="../reports/eco/evidence/CITATIONS.html">Evidence citations — eco/</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-promptformat-excerpts.html">Evidence: rwkv.cn /tutorials/basic/Prompt-Format</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-lightning-excerpts.html">Evidence: rwkv.cn /tutorials/intermediate/rwkvlightning</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/models-rwkv-README.html">RWKV Native Model Templates</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/examples-rwkv_trainer-config-README.html">RWKV MaxRL configuration</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/engine-rwkv_lm-README.html">Native rwkv-lm Engine</a>
+<a href="../reports/eco/REPORT.html">RWKV 生态增量/遗漏核验报告（task-3 / eco-delta）</a>
+<a href="../reports/EVIDENCE.html">Evidence — policy, layout, and how to re-verify</a>
+<span class="nav-cat">文档</span>
+<a href="../docs/ecosystem-review-2026-11-05.html">The RWKV ecosystem for agentic RL — a verified review (2026-11-05)</a>
+<a href="../docs/methodology.html">Methodology — how claims in this repository are produced and checked</a>
+<span class="nav-cat">项目</span>
+<a href="../THIRD_PARTY_NOTICES.html">Third-party notices</a>
+<a href="../ROADMAP.html">ROADMAP — RWKV agentic RL</a>
+<a href="../index.html">RWKV-AgenticLearning</a>
+<a class="ext" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<main class="content">
+<article class="report">
+<div class="crumb"><a href="../index.html">首页</a> / reports/2026-12-01-g1m-rl100-launch.md</div>
+<h1 class="report-title">2026-12-01 G1m-1.5B RL100 对比实验（启动记录）</h1>
+<div class="meta"><span class="badge">核心报告</span><span class="badge date">2026-12-01</span><a class="src" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning/blob/main/reports/2026-12-01-g1m-rl100-launch.md" target="_blank" rel="noopener">Markdown 源文件 ↗</a></div><details class="toc-box" open><summary>目录</summary><div class="toc">
+<ul>
+<li><a href="#0-g1m-hf">0. 前置：G1m HF 转换</a></li>
+<li><a href="#1-g1m-base-job-29912522">1. G1m base 零样本（已完成，job 29912522）</a></li>
+<li><a href="#2-slurm-dependency-chain">2. 训练链（已提交，Slurm dependency chain）</a></li>
+<li><a href="#3">3. 状态</a></li>
+</ul>
+</div>
+</details><div class="md-body"><h1 id="2026-12-01-g1m-15b-rl100"><a class="toclink" href="#2026-12-01-g1m-15b-rl100">2026-12-01 G1m-1.5B RL100 对比实验（启动记录）</a></h1>
+<blockquote>
+<p>目的：在新基模 <strong>RWKV-7 G1m-1.5B（20261130, ctx65536）</strong> 上复现与 G1l 相同的 RL 对比：
+math-SFT 234 步 → DAPO-100 / SAO-100，checkpoint@25/50/75/100，同 GSM8K avg@4 协议。</p>
+</blockquote>
+<h2 id="0-g1m-hf"><a class="toclink" href="#0-g1m-hf">0. 前置：G1m HF 转换</a></h2>
+<ul>
+<li>从 <code>BlinkDL/rwkv7-g1</code> 下载 <code>rwkv7-g1m-1.5b-20261130-ctx65536.pth</code>（2.9 GB）。</li>
+<li>用 <code>transformers-rwkv</code> 11-30 发布的 <code>temp/rwkv_pth2st.py</code> 转换为 HF safetensors：
+  <code>weights/g1m-1.5b-hf</code>（RwkvForCausalLM，1.527B params；tokenizer 与 G1l <strong>逐字节相同</strong>；
+  config 仅 <code>context_length</code> 从 34304→65536）。</li>
+<li>复制项目同步过的 <code>chat_template.jinja</code>（<code>fcb74f2f…</code>）到 G1m，保证 SFT 数据/评测模板一致。</li>
+<li>加载验证：<code>AutoTokenizer</code> + <code>RwkvForCausalLM.from_pretrained</code> 通过（795 tensors 全部加载）。</li>
+</ul>
+<h2 id="1-g1m-base-job-29912522"><a class="toclink" href="#1-g1m-base-job-29912522">1. G1m base 零样本（已完成，job 29912522）</a></h2>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">avg@4 (200q×4, temp1.0)</th>
+<th style="text-align: right;">pass@4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1l-1.5B base（旧）</td>
+<td style="text-align: right;">21.0%</td>
+<td style="text-align: right;">50.0%</td>
+</tr>
+<tr>
+<td><strong>G1m-1.5B base（新）</strong></td>
+<td style="text-align: right;"><strong>19.88%</strong></td>
+<td style="text-align: right;"><strong>51.0%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>→ G1m base 的 avg@4 略低（−1.1pp）、pass@4 略高（+1.0pp）；没有"新基模白送数学"的证据。</p>
+<h2 id="2-slurm-dependency-chain"><a class="toclink" href="#2-slurm-dependency-chain">2. 训练链（已提交，Slurm dependency chain）</a></h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>Job</th>
+<th>配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>math-SFT</td>
+<td><strong>29913331</strong></td>
+<td>2×A100-40GB, 7,473 条 GSM8K train, 234 步（1 epoch）, NoRA r16, lr 1e-6</td>
+</tr>
+<tr>
+<td>DAPO-100</td>
+<td><strong>29913332</strong></td>
+<td>依赖 SFT 成功；batch 4×4, max_gen 1280, 100 步, ckpt@25/50/75/100, <code>DYN_SAMPLING=null</code></td>
+</tr>
+<tr>
+<td>SAO-100</td>
+<td><strong>29913333</strong></td>
+<td>依赖 SFT 成功；16 prompts×1, critic NoRA r64, <code>gae_adaptive</code>, 100 步, ckpt@25/50/75/100</td>
+</tr>
+<tr>
+<td>评测</td>
+<td><strong>29913334</strong></td>
+<td>依赖两者成功；SFT base + 8 checkpoints，<code>eval_gsm8k_avgk.py --limit 200 --k 4 --temp 1.0</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>旧 G1l 对照：DAPO-100 四点 avg@4 <strong>30.5 / 40.38 / 38.88 / 40.75（均值 37.63）</strong>；
+  SAO-100 <strong>27.75 / 43.5 / 28.63 / 28.12（均值 32.0）</strong>。</li>
+<li>环境修复：scratch 上 uv-python 与 skyrl env 被破坏，已从项目盘备份
+  <code>env/uv-python.tar.zst</code> / <code>env/skyrl-rwkv.tar.zst</code> 恢复；并恢复 Nov-6 源码树
+  （<code>src/skyrl-rwkv-nov6</code>）以匹配恢复的 Python 包；<code>uv</code> 二进制重新安装到 <code>$SCRATCH/bin/uv</code>。</li>
+</ul>
+<h2 id="3"><a class="toclink" href="#3">3. 状态</a></h2>
+<p>结果待训练/评测完成后写入本报告与 README（预计 ~5–6 h）。</p></div></article>
+<footer class="foot">Generated from the repository Markdown sources · <a href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">source on GitHub</a></footer>
+</main>
+</div>
+</body>
+</html>

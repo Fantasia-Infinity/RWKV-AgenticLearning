@@ -1,0 +1,3012 @@
+{
+  "summary": {
+    "model": "/scratch-shared/szhang2/rwkv-agentic/weights/g1m-1.5b-hf",
+    "n": 200,
+    "k": 4,
+    "temperature": 1.0,
+    "pass@4": 0.51,
+    "avg@4": 0.1988
+  },
+  "records": [
+    {
+      "gt": "16",
+      "preds": [
+        "16",
+        null,
+        "24",
+        "16"
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "240",
+      "preds": [
+        "240",
+        "240",
+        null,
+        "240"
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "80",
+      "preds": [
+        "80",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "15",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "91",
+      "preds": [
+        null,
+        null,
+        null,
+        "91"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "22",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "8",
+      "preds": [
+        "8",
+        null,
+        "7.5",
+        "8"
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "11",
+      "preds": [
+        "11",
+        null,
+        "11",
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "25",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "482",
+      "preds": [
+        "426",
+        "942",
+        "273",
+        "642"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "4",
+      "preds": [
+        "4",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "14",
+      "preds": [
+        "14",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "18",
+      "preds": [
+        "2.",
+        null,
+        "74",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "12",
+      "preds": [
+        null,
+        "12",
+        "36",
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "319",
+      "preds": [
+        null,
+        null,
+        "278",
+        "211"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "2",
+      "preds": [
+        null,
+        null,
+        "2",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "72",
+      "preds": [
+        "72",
+        "72",
+        "72",
+        "72"
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "9500",
+      "preds": [
+        null,
+        "150",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "15",
+      "preds": [
+        "360",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "54",
+      "preds": [
+        "54",
+        "18",
+        null,
+        "54"
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "170",
+      "preds": [
+        "f₄(x) = 0 - 3",
+        "625",
+        null,
+        "190"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "160",
+      "preds": [
+        "160",
+        null,
+        "160",
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "42",
+      "preds": [
+        null,
+        null,
+        "102",
+        "\\$40.00"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "60",
+      "preds": [
+        null,
+        null,
+        "60",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "98",
+      "preds": [
+        null,
+        null,
+        "42",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "4",
+      "preds": [
+        "4",
+        "4",
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "6277",
+      "preds": [
+        null,
+        null,
+        "6277",
+        "6277"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "50",
+      "preds": [
+        "50",
+        "16",
+        null,
+        "50"
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "8",
+      "preds": [
+        "2",
+        null,
+        "8",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "68",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "2",
+      "preds": [
+        null,
+        "22.00",
+        "2",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "110",
+      "preds": [
+        null,
+        null,
+        null,
+        "110"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "360",
+      "preds": [
+        "1560",
+        null,
+        "60",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "7",
+      "preds": [
+        null,
+        "7",
+        "15",
+        "7"
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "14",
+      "preds": [
+        null,
+        null,
+        null,
+        "14"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "5",
+      "preds": [
+        null,
+        "66",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "1509",
+      "preds": [
+        "491000",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "6",
+      "preds": [
+        "16",
+        "6",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "410",
+      "preds": [
+        "410",
+        null,
+        "410",
+        "11"
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "90",
+      "preds": [
+        null,
+        null,
+        "61",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "12",
+      "preds": [
+        null,
+        "12",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "7400",
+      "preds": [
+        null,
+        null,
+        "15800",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "20",
+      "preds": [
+        "0",
+        null,
+        "20",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "8",
+      "preds": [
+        null,
+        "0",
+        "8",
+        "8"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "84",
+      "preds": [
+        null,
+        null,
+        "60",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "80",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "168",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "45",
+      "preds": [
+        "45",
+        null,
+        "45",
+        "45"
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "12",
+      "preds": [
+        "12",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "30",
+      "preds": [
+        "30",
+        null,
+        "30",
+        "30"
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "6000",
+      "preds": [
+        "4500",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "26",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "5",
+      "preds": [
+        null,
+        null,
+        "22",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "1200",
+      "preds": [
+        null,
+        null,
+        "480",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "1110",
+      "preds": [
+        null,
+        null,
+        "630",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "15",
+      "preds": [
+        "15",
+        null,
+        "15",
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "14000",
+      "preds": [
+        "62000",
+        "14000",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "655",
+      "preds": [
+        "1,155",
+        "1630",
+        "655",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "35",
+      "preds": [
+        null,
+        "40",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "3",
+      "preds": [
+        null,
+        "3",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "120",
+      "preds": [
+        null,
+        null,
+        "120",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "1450000",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "5",
+      "preds": [
+        null,
+        null,
+        "25",
+        "6"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "155",
+      "preds": [
+        null,
+        null,
+        null,
+        "3735"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "6",
+      "preds": [
+        null,
+        null,
+        "10",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "5",
+      "preds": [
+        "7",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "5",
+      "preds": [
+        "4.50",
+        null,
+        null,
+        "4"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "50",
+      "preds": [
+        null,
+        "50",
+        "50",
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "132",
+      "preds": [
+        null,
+        "\\$165",
+        null,
+        "132"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "27",
+      "preds": [
+        "27.00",
+        "27.00",
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "3",
+      "preds": [
+        null,
+        null,
+        "3",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "34",
+      "preds": [
+        "50",
+        "1500",
+        "25",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "25",
+      "preds": [
+        "12.5",
+        "25",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "17000",
+      "preds": [
+        null,
+        "11000",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "38",
+      "preds": [
+        null,
+        "26.",
+        "26",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "4",
+      "preds": [
+        null,
+        null,
+        "4",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "50",
+      "preds": [
+        null,
+        "50",
+        null,
+        "50"
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "500",
+      "preds": [
+        null,
+        null,
+        "650",
+        "630"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "160",
+      "preds": [
+        "160",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "17",
+      "preds": [
+        null,
+        null,
+        "18",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "100",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "5",
+      "preds": [
+        null,
+        "5",
+        "5.00.",
+        "$5.00"
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "32",
+      "preds": [
+        "48",
+        null,
+        null,
+        "32"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "2",
+      "preds": [
+        "6",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "14",
+      "preds": [
+        null,
+        null,
+        null,
+        "14"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "101",
+      "preds": [
+        null,
+        null,
+        "101",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "840",
+      "preds": [
+        null,
+        null,
+        "1120",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "2",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "58",
+      "preds": [
+        null,
+        "40",
+        "62",
+        "58"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "8",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "5600",
+      "preds": [
+        "8450",
+        "5600",
+        "41",
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "168",
+      "preds": [
+        null,
+        "168",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "17",
+      "preds": [
+        null,
+        null,
+        "17",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "3",
+      "preds": [
+        null,
+        null,
+        "...",
+        "3"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "450",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "30",
+      "preds": [
+        null,
+        "30",
+        null,
+        "30"
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "15",
+      "preds": [
+        null,
+        null,
+        "45",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "36",
+      "preds": [
+        null,
+        null,
+        "36",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "39",
+      "preds": [
+        "39.",
+        "39",
+        null,
+        "174"
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "35",
+      "preds": [
+        "277.77",
+        null,
+        "<answer>",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "17",
+      "preds": [
+        "17",
+        "17",
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "70",
+      "preds": [
+        "42",
+        null,
+        "70",
+        "70"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "576",
+      "preds": [
+        "16",
+        "576",
+        "576",
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "8",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "12",
+      "preds": [
+        null,
+        "8",
+        "12",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "20",
+      "preds": [
+        "12.5",
+        "20",
+        "20",
+        "1."
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "60",
+      "preds": [
+        "180",
+        null,
+        "60",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "4",
+      "preds": [
+        null,
+        "4",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "25",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "448",
+      "preds": [
+        "448",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "60",
+      "preds": [
+        "0",
+        "20",
+        "30",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "24",
+      "preds": [
+        "20\\%",
+        null,
+        "B",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "175",
+      "preds": [
+        "175",
+        null,
+        "175",
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "23",
+      "preds": [
+        "12",
+        null,
+        null,
+        "26"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "3200",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "11232",
+      "preds": [
+        null,
+        "3024",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "14",
+      "preds": [
+        null,
+        null,
+        null,
+        "46"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "13",
+      "preds": [
+        null,
+        null,
+        "13",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "15",
+      "preds": [
+        null,
+        "11",
+        "15",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "48",
+      "preds": [
+        null,
+        null,
+        null,
+        "48"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "92",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "4",
+      "preds": [
+        "24",
+        null,
+        "4",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "35",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "20",
+      "preds": [
+        null,
+        "20",
+        "20",
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "28",
+      "preds": [
+        "20",
+        "28",
+        null,
+        "28"
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "36",
+      "preds": [
+        "36",
+        "36",
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "43500",
+      "preds": [
+        "43500",
+        "41000",
+        "43500",
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "32",
+      "preds": [
+        "32",
+        null,
+        null,
+        "32"
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "694",
+      "preds": [
+        null,
+        null,
+        "670",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "2800",
+      "preds": [
+        null,
+        "2800",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "95",
+      "preds": [
+        "5700",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "280",
+      "preds": [
+        "280",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "60",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "9",
+      "preds": [
+        null,
+        null,
+        "5",
+        "6"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "360",
+      "preds": [
+        "360",
+        null,
+        null,
+        "360"
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "100",
+      "preds": [
+        null,
+        "300",
+        "100",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "13",
+      "preds": [
+        null,
+        null,
+        "13.00",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "1210",
+      "preds": [
+        null,
+        "1210",
+        null,
+        "1210"
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "48",
+      "preds": [
+        null,
+        null,
+        "12",
+        "9"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "6",
+      "preds": [
+        "6",
+        null,
+        null,
+        "6"
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "140",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "5",
+      "preds": [
+        null,
+        "-123",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "34",
+      "preds": [
+        "34",
+        null,
+        "34",
+        "34"
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "83",
+      "preds": [
+        "133",
+        "83",
+        null,
+        "3"
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "15",
+      "preds": [
+        null,
+        "15",
+        null,
+        "15"
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "21",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "75",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "2",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "1248",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "104",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "16",
+      "preds": [
+        null,
+        null,
+        "22",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "25",
+      "preds": [
+        "3000",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "6",
+      "preds": [
+        null,
+        null,
+        "57",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "17",
+      "preds": [
+        "17",
+        "17.",
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "16",
+      "preds": [
+        "10",
+        "16",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "30",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "16",
+      "preds": [
+        null,
+        "6",
+        null,
+        "20"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "3",
+      "preds": [
+        "3",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "100",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "4",
+      "preds": [
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "250",
+      "preds": [
+        "22000",
+        null,
+        "250",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "4",
+      "preds": [
+        "4",
+        "4",
+        "4",
+        null
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "15",
+      "preds": [
+        "5",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "60",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "8",
+      "preds": [
+        "40",
+        null,
+        "40",
+        "0"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "12",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "370",
+      "preds": [
+        null,
+        null,
+        "1",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "144",
+      "preds": [
+        "$144",
+        null,
+        null,
+        "288"
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "10",
+      "preds": [
+        "25",
+        "10",
+        "10",
+        "10"
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "63",
+      "preds": [
+        null,
+        null,
+        "63",
+        "63"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "13",
+      "preds": [
+        null,
+        null,
+        "13",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "4",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "75",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "720",
+      "preds": [
+        null,
+        null,
+        "720",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "48",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "60",
+      "preds": [
+        null,
+        null,
+        null,
+        "60"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "18",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "40",
+      "preds": [
+        "40",
+        "40",
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "168000",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "30",
+      "preds": [
+        "30",
+        null,
+        "30",
+        "30"
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "gt": "398",
+      "preds": [
+        null,
+        null,
+        "answer",
+        "450"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "75",
+      "preds": [
+        null,
+        null,
+        "75",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "gt": "225",
+      "preds": [
+        null,
+        null,
+        null,
+        "225"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "520",
+      "preds": [
+        "520",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "96",
+      "preds": [
+        null,
+        "96",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "180",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "5600",
+      "preds": [
+        "56000",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "38",
+      "preds": [
+        null,
+        "16.666...",
+        null,
+        "18"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "296",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "6400",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "138",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "108",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "30",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "6",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "1800",
+      "preds": [
+        "1140",
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "6",
+      "preds": [
+        "2",
+        null,
+        "24.",
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "11",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "40",
+      "preds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "gt": "7",
+      "preds": [
+        null,
+        "7",
+        null,
+        "7"
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "gt": "251",
+      "preds": [
+        null,
+        "\\$275",
+        null,
+        null
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}

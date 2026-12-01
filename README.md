@@ -24,11 +24,11 @@ Model: **RWKV-7 G1l-1.5B** (2026-10-31, Apache-2.0, latest G1 generation at 1.5B
 
 | Experiment | Setup | Result | Verdict |
 |---|---|---|---|
-| **Tool-call SFT (P1.5 v3)** | 2,242 synthetic trajectories, 3 iterations | G3 tool-name **21.6% → 92.96%**, parse 100%; held-out 120 (same generators, new seed): 90 tool tasks → tool-name **98.9%**, args 100%; 30 direct → only **3.3%** correct no-call | ✅ SFT generalizes to held-out samples from the same task generators |
+| **Tool-call SFT (P1.5 v3)** | 2,242 synthetic trajectories, 3 iterations | G3 (in-domain eval split) tool-name **21.6% → 92.96%**, parse 100%; 120-task "held-out" (same generators, new seed): **44/120 overlap SFT train qids — partially contaminated**; 90 tool tasks → tool-name 98.9%, args 100%; 30 direct → 3.3% correct no-call | ✅ SFT learns tools/protocol; ⚠️ held-out generalization **not established** (see audit) |
 | **GSM8K-calc multi-turn SFT** | 7,473 GSM8K → `calc` tool trajectories; 262 eval | base **3.4%** → SFT **42.0%**, avg **3.15** tool calls | ✅ strong SFT baseline |
 | **P3 multi-turn tool RL (answer-only)** | FlashREINFORCE, 100 steps | accuracy **35.9%**, avg calls **1.44** (collapse) | ❌ answer reward kills tool use |
 | **P3c multi-turn tool RL (reward shaping)** | FlashREINFORCE + min-tool-calls shaping, 50 steps | accuracy **38.6%**, avg calls **2.97** | ❌ partial recovery, still below SFT |
-| **Held-out tool benchmark** | 120 tasks from the **same generators, new seed** (90 tool + 30 direct) | tool-name **98.9% (SFT) → 82.2% (RL)** over the 90 tool tasks; direct no-call 3.3% → 0% | ❌ RL degrades held-out tool selection |
+| **Held-out tool benchmark** | 120 tasks, **same generators/new seed but 44 qids overlap SFT train** (90 tool + 30 direct) | tool-name **98.9% (SFT) → 82.2% (RL)** over the 90 tool tasks; direct no-call 3.3% → 0% | ⚠️ RL degrades tool selection **on this partially-overlapping set**; not a clean held-out claim |
 | **Plain GSM8K base** | greedy, 1,319 q | pass@1 **39.58%** (format 60.2%); avg@4 21.0% | — baseline |
 | **Math-SFT warm start** | 7,473 solutions, 234 steps | greedy 40.5% (200 q); avg@4 17.5% | SFT learns format, not math |
 | **FlashREINFORCE RLVR** | 50 steps, math-SFT start | greedy **41.39%** vs 39.58% (+1.81pp, **p=0.29 ns**); format 60→98% | ⚠️ not significant |
@@ -48,7 +48,7 @@ machine-readable: [`reports/data/2026-11-10-summary.json`](reports/data/2026-11-
 
 1. **RLVR works on RWKV-1.5B — but the recipe and budget matter.** FlashREINFORCE at 50 steps added nothing significant; DAPO at 1,000 steps added **+10pp avg@4**; SAO (critic-based) reached a similar range with **1/10 of the rollouts** (1.6k vs 16k) in 100 steps.
 2. **Checkpoint variance dominates single-run comparisons** (±5pp; the same DAPO configuration differed by 19.25pp between two runs at step 100). Report means over checkpoints, not best points.
-3. **SFT teaches format/tool selection extremely well, but multi-turn tool RL is the hard part.** Note that our held-out set reuses the P1.5 task generators with a **new seed** — it measures held-out-sample generalization, not generalization to novel task types or unseen tools. Answer-only rewards still produce a tool-call shortcut and degrade even this same-generator held-out tool selection. This is the clearest public RWKV *negative* result and the motivation for process rewards / tool constraints / KL-capable algorithms next.
+3. **SFT teaches format/tool selection extremely well, but multi-turn tool RL is the hard part.** Post-hoc audit (2026-12-01): our "held-out" set reuses the P1.5 generators with a new seed, but **44/120 tasks share question IDs with the SFT train set** (deterministic generator payload collisions) — so it is a partially-overlapping same-distribution control, **not clean held-out generalization** (see `reports/2026-12-01-sft-data-audit.md`). Answer-only rewards still produce a tool-call shortcut and degrade even this same-generator held-out tool selection. This is the clearest public RWKV *negative* result and the motivation for process rewards / tool constraints / KL-capable algorithms next.
 4. **Repo is license-clean and reproducible**: Apache-2.0 weights, our own code, GSM8K for train/eval; external ecosystem claims are cited, never copied.
 
 ## Ecosystem audit findings (2026-11-05, still relevant)

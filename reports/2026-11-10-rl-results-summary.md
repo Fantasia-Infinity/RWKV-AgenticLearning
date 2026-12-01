@@ -60,12 +60,12 @@
 | P3c RL (50 steps, min-call shaping) | 38.6% | 2.97 |
 
 - Answer-only RL learns a **tool-call shortcut** (calls per sample drop 3.15 → 1.44) and loses accuracy
-- Held-out benchmark (same generators, new seed; 120 tasks = 90 tool + 30 direct) confirms degradation: tool-name accuracy **98.9% (SFT) → 82.2% (P3c)** over the 90 tool tasks; direct no-call rate 3.3% → 0% (30 direct tasks)
+- Held-out benchmark (**post-hoc audit 2026-12-01: 44/120 tasks share question_id with SFT train — partially contaminated**) confirms degradation: tool-name accuracy **98.9% (SFT) → 82.2% (P3c)** over the 90 tool tasks; direct no-call rate 3.3% → 0% (30 direct tasks). Treat as same-distribution control, not clean held-out generalization; see `2026-12-01-sft-data-audit.md`
 - No-KL constraint of FlashREINFORCE blocked the usual KL-regularized fix; reward shaping only partially recovered
 
 ### ✅ SFT tool-call ability generalizes
 - G3 tool-call tool-name accuracy: 21.6% (base) → **92.96%** (SFT v3), parse rate 100%
-- held-out 120 tasks from the same generators (new seed): tool-name **98.9% over the 90 tool tasks**, argument validity 100%; direct no-call only 3.3% (30 tasks)
+- held-out 120 tasks from the same generators (new seed; **44/120 overlap SFT train qids**): tool-name **98.9% over the 90 tool tasks**, argument validity 100%; direct no-call only 3.3% (30 tasks) — contaminated, see audit report
 
 ## 3. Interpretation
 

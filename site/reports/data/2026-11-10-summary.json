@@ -144,5 +144,46 @@
     "sao_recipe": "recipes/sao-gsm8k/run.sh",
     "sao_report": "reports/2026-11-12-sao-gsm8k.md"
   },
-  "license_notes": "Our code Apache-2.0; RWKV-7 weights Apache-2.0; GSM8K used for evaluation only. External claims cited, not reused."
+  "license_notes": "Our code Apache-2.0; RWKV-7 weights Apache-2.0; GSM8K used for evaluation only. External claims cited, not reused.",
+  "audits": {
+    "sft_data_2026-12-01": {
+      "p15_v3": {
+        "train": 2242,
+        "eval": 258,
+        "categories": {
+          "code_task": 450,
+          "calc": 450,
+          "file_edit": 450,
+          "local_search": 450,
+          "direct": 450,
+          "stats": 250
+        },
+        "negative_samples": 789,
+        "token_p50": 483,
+        "epochs": 1
+      },
+      "heldout_contamination": {
+        "tasks": 120,
+        "unique_qids": 120,
+        "train_qid_overlap": 44,
+        "eval_qid_overlap": 1,
+        "identical_first_tool_args_answer": 39,
+        "note": "new seed does not guarantee disjoint payloads; treat as same-distribution control"
+      },
+      "calc_turn_mismatch": {
+        "sft_avg_calls": 3.17,
+        "sft_max_calls": 9,
+        "rl_reward_max_turns": 3,
+        "eval_max_turns_default": 6,
+        "problems_gt3_calls": 2662,
+        "fraction_gt3": 0.356
+      },
+      "math_sft": {
+        "train": 7473,
+        "eval": 256,
+        "eval_source": "gsm8k validation/test subset",
+        "epochs": 1
+      }
+    }
+  }
 }

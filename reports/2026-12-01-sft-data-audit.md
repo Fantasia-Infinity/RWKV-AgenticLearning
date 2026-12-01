@@ -1,0 +1,124 @@
+# 2026-12-01 SFT 数据审计：哪些合理、哪些需要修
+
+> 问题："我们用的 SFT 数据合理吗？" 核验对象：P1.5 tool-call v3、math-SFT、GSM8K-calc SFT。
+> 方法：读生成器代码/规格，统计 scratch 上的实际数据，重建 held-out 任务做 train/test 重叠检查。
+
+## 0. 结论
+
+| 数据集 | 用于"教格式/协议" | 用于"泛化/能力"结论 | 主要问题 |
+|---|---|---|---|
+| P1.5 tool-call v3（2,242） | ✅ 合理（格式单一、含负样本、模板一致） | ❌ 不能（任务由固定模板生成，且 held-out 被污染） | held-out 44/120 与训练同 question_id |
+| math-SFT（7,473） | ✅ 合理（标准 GSM8K train，1 epoch） | ⚠️ 有限（SFT 后 avg@4 反而 21.0→17.5） | 数据本身干净；只是 SFT 不涨数学 |
+| GSM8K-calc SFT（7,473） | ✅ 合理（23,716/23,716 算术标记全部一致） | ⚠️ 有限（脚本化轨迹 + 轮次预算不一致） | 平均 3.17 次调用、最高 9 次，但 RL `max_turns=3` |
+
+**一句话：数据生成工程是严谨的（确定性、全部校验、无测试集泄漏），但"held-out 泛化"和"真实工具能力"不能由这批数据支撑；其中两个问题可以修。**
+
+---
+
+## 1. 数据实际长什么样（实测）
+
+### P1.5 tool-call v3（`$SCRATCH/data/sft-p15-v3`）
+- **2,242 train / 258 eval**；6 类：`code_task 450 / calc 450 / file_edit 450 / local_search 450 / direct 450 / stats 250`
+- 负样本：`test_fail_then_fix 154`、`duplicate_read_rejected 136`、`tool_error_retry 116`、`empty_results_retry 106`、`bad_pipe_retry 68`、`refusal 22`
+- token：**p50 483 / p95 875 / max 876**；assistant token 占比 p50 **22%**；render 失败 0、超长 0
+- 训练：batch 32 × **70 步 = 1 epoch**（2,242/32）
+- 样例（code_task）：read stub → edit → run_tests → "2 passed"；calc：真实算术；stats：合成日志 grep；local_search：合成文档 + 空结果重试；file_edit：合成 config；direct：安全拒绝
+- **观察**：全部工具输出由 `envs.py` 确定性生成（无模型调用、无真实文件系统/工具执行）；System prompt 对所有类别都写"需要算术就调用 calc"，但 file_edit/code_task 的 tools 里没有 calc——**提示词与工具集不一致**（小问题，但可修）
+
+### math-SFT（`$SCRATCH/data/sft-gsm8k-math`）
+- **7,473 train / 256 eval**（eval 来自 GSM8K **validation/test** 的随机 256 题，**无泄漏**）
+- token：p50 **173**、max 483；1 epoch（234 步 × batch 32）
+- 格式：`User: <question> Let's think step by step...` → `<think>{GSM8K 全解}</think> #### <answer>`
+- 结果：greedy 40.5%（200 题），但 **avg@4 17.5% < base 21.0%** → 数据没问题，是"SFT 学格式、不涨数学"
+
+### GSM8K-calc SFT（`$SCRATCH/data/sft-gsm8k-calc`）
+- **7,473 train / 256 eval**（eval 来自 test split，无泄漏）
+- 从 GSM8K 的 `<<expr=val>>` 标记转换：**23,716/23,716 个纯算术标记全部通过一致性校验**（`safe_eval(marker) == rhs`），
+  平均 **3.17 次 calc 调用/题**，最多 **9 次**
+- 结构：`<think>... </think>` → `tool_call calc(expr)` → `{"result": ...}` → … → `#### answer`
+- 结果：SFT 42.0%（262 题 test 子集），base 3.4% —— 数据本身是正确、可学的
+
+---
+
+## 2. 做对的地方
+
+1. **完全离线、确定性生成**：无模型调用、无外部许可问题；同 seed 可复现。
+2. **格式与模板一致**：v3 生成器在 11-10 `post-PR#20 template sync` 后更新；renderer 断言 `render(prefix)+generation` 是 `full` 的前缀，mask 只覆盖 assistant token；render 失败 0。
+3. **数据质量校验**：GSM8K 标记全部纯算术且数值一致；tool-call 解析率 100%；长度上限 4096 且无超长。
+4. **划分卫生（数据集内部）**：SFT v3 按 `question_id` hash 90/10 切分，train/eval **qid 重叠 0**；math/calc 的 eval 来自 test split，**train/test 无泄漏**。
+5. **负样本**：工具报错重试、空结果换查询、测试失败再改、重复 read 被拒等，覆盖了"不要一错再错"的基本行为。
+6. **训练量合理**：三个 SFT 都是 1 epoch（2.2k/7.5k 条），不存在过拟合或欠拟合的数据问题。
+
+---
+
+## 3. 需要修的问题
+
+### ❌ 3.1 held-out 工具集被训练数据污染（最重要）
+
+`build_heldout_tool_eval.py` 用**同一组生成器 + 新 seed（20261109）**造 120 题，但生成器的 payload 空间很小/离散，
+新 seed 不能保证与训练 payload 不重叠。实测：
+
+- 120 题有 **120 个唯一 question_id**（无重复任务）✅
+- 但与 P1.5 v3 **train 集有 44/120 个 question_id 重叠（36.7%）**；其中 **39 个任务的首个 tool+args+answer 完全一致**
+- 按类别：local_search 20、direct 13、stats 8、calc 4（train 重叠）
+- 与 SFT eval split 只重叠 1 个（不影响训练，但说明生成器 payload 空间小）
+
+**影响**：我们报告的 **98.9% (SFT) → 82.2% (RL) held-out 工具名准确率**：
+- 在同一被污染集合上比较 SFT 与 RL 仍然有效（同题对照）；
+- 但**不能叫"held-out 泛化"**——98.9% 里包含 37% 训练见过的任务。
+- 公开报告里的"SFT generalizes to held-out samples"需要降级为"**在部分重叠的同分布集合上的对照**"。
+
+**修复**：重建 held-out 时**排除所有 SFT train 的 question_id / 生成 payload**，并加更多生成器（文件编辑/代码任务），
+或改用"留出任务族/留出模板"而不是"新 seed"。
+
+### ⚠️ 3.2 calc 轨迹的轮次预算与 RL/评测不一致
+
+- SFT 轨迹：平均 **3.17** 次 calc 调用，最高 **9** 次；**35.6% 的 GSM8K 题有 >3 个算术标记**
+- RL 数据集 `reward_spec.max_turns = 3`（`build_gsm8k_calc.py` 默认）
+- 评测脚本 `eval_gsm8k_calc.py --max-turns` 默认 **6**
+
+→ 训练数据教模型"最多 9 次调用"，RL 训练只允许 3 次，评测又给 6 次。SFT 42% 与 RL 35.9/38.6 的对比虽然都在
+6-turn 评测下公平，但 RL **训练**预算比数据/评测更紧，可能是多轮 RL 不敌 SFT 的一个混淆因素。
+**修复**：统一 `max_turns`（例如 RL 训练也 6，或把 SFT 轨迹截断到 3），并在报告中明确标注。
+
+### ⚠️ 3.3 合成任务窄 + 观测是模拟的
+
+- 6 类任务的 payload 模板固定（calc 小数运算、config.json 固定键、doc-N 合成文档、合成 service.log）；
+- 工具输出由 envs 计算/拼装，**没有真实文件系统、真实 shell、真实 pytest**；
+- 负样本是脚本写死的失败模式，不是模型真实失败分布；
+- G3 评测（258）是 SFT 的 **eval split**（同分布、同模板），只能测"是否学会协议"，不是外部 benchmark。
+
+**修复（如果要提升外部效度）**：引入真实工具执行/真实仓库任务（Terminal-Bench Lite 类）、
+用模型真实失败轨迹（如 RWKV-Agent-Lab 的 bad-cases）做负样本、增加任务模板/参数空间。
+
+### ⚠️ 3.4 两个小问题
+
+- System prompt 对非 calc 类别也写"需要算术就 call calc"，与 tools 不一致（建议按类别生成 system prompt）。
+- 数据 manifest 没记录 **chat_template 的 hash/commit**；本次 v3 在模板同步后生成（git 时间线可证），但无法从数据文件本身验证。
+  建议以后 manifest 写入 `chat_template.sha256` + tokenizer hash。
+
+---
+
+## 4. 结论与建议
+
+- **对已经完成实验的结论影响**：
+  - DAPO/SAO/plain GSM8K 的结果**不受影响**（数据是 GSM8K train + 官方 test 子集，干净）。
+  - **多轮工具 SFT/RL 的"泛化"结论要降级**：held-out 被污染；P3/P3c 的负结果仍成立（SFT 与 RL 同题对照），
+    但"RL 降低 held-out 工具选择"应表述为"在部分重叠的同分布集合上降低"。
+- **下一步数据工作（如果继续做多轮）**：
+  1. 重建**真正 disjoint** 的 held-out（排除 train qid + payload；增加 file_edit/code_task；至少 200 题）；
+  2. 对齐 `max_turns`（数据/训练/评测一致）；
+  3. 增加任务多样性 + 真实工具执行；
+  4. 数据 manifest 记录 template/tokenizer hash。
+- **成本**：纯 CPU，几小时内可完成（无需 GPU）。
+
+## 5. 复现命令
+
+```bash
+# 统计
+cat $SCRATCH/data/sft-p15-v3/stats.json
+cat $SCRATCH/data/sft-gsm8k-math/stats.json
+cat $SCRATCH/data/sft-gsm8k-calc/stats.json
+# held-out 重叠检查
+python tools/build_heldout_tool_eval.py  # 重建时需先加 exclude-train 逻辑
+```

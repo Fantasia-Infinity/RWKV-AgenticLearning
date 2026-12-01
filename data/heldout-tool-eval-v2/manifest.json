@@ -1,0 +1,29 @@
+{
+  "n": 240,
+  "seed": 20261201,
+  "category_counts": {
+    "calc": 40,
+    "local_search": 40,
+    "stats": 40,
+    "direct": 40,
+    "file_edit": 40,
+    "code_task": 40
+  },
+  "namespace": "heldout-v2 (fresh ranges/doc keys/paths/facts, not reusing P1.5 payloads)",
+  "exclude_data": "/scratch-shared/szhang2/rwkv-agentic/data/sft-p15-v3",
+  "excluded_qids": 2058,
+  "disjointness": {
+    "qid_hits": 0,
+    "question_hits": 0
+  },
+  "expected_tool_counts": {
+    "calc": 40,
+    "local_search": 40,
+    "stats": 40,
+    "direct": 0,
+    "file_edit": 40,
+    "code_task": 40
+  },
+  "chat_template_sha256": "fcb74f2faacdf682b34705343eb54ccca0032025bcc72217f4bee67106db68bf",
+  "model_for_template": "/scratch-shared/szhang2/rwkv-agentic/weights/g1l-1.5b-hf"
+}

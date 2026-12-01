@@ -162,7 +162,26 @@
         "token_p50": 483,
         "epochs": 1
       },
-      "heldout_contamination": {
+      "calc_turn_mismatch": {
+        "sft_avg_calls": 3.17,
+        "sft_max_calls": 9,
+        "actual_rl_reward_spec": {
+          "max_turns": 6,
+          "min_tool_calls": 2,
+          "require_tool": true
+        },
+        "eval_max_turns_default": 6,
+        "problems_gt6_calls": 166,
+        "fraction_gt6": 0.022,
+        "status": "corrected: RL data and eval budgets are aligned at 6; earlier audit claim of max_turns=3 was based on builder default, not the actual parquet"
+      },
+      "math_sft": {
+        "train": 7473,
+        "eval": 256,
+        "eval_source": "gsm8k validation/test subset",
+        "epochs": 1
+      },
+      "heldout_v1_contamination": {
         "tasks": 120,
         "unique_qids": 120,
         "train_qid_overlap": 44,
@@ -170,19 +189,29 @@
         "identical_first_tool_args_answer": 39,
         "note": "new seed does not guarantee disjoint payloads; treat as same-distribution control"
       },
-      "calc_turn_mismatch": {
-        "sft_avg_calls": 3.17,
-        "sft_max_calls": 9,
-        "rl_reward_max_turns": 3,
-        "eval_max_turns_default": 6,
-        "problems_gt3_calls": 2662,
-        "fraction_gt3": 0.356
-      },
-      "math_sft": {
-        "train": 7473,
-        "eval": 256,
-        "eval_source": "gsm8k validation/test subset",
-        "epochs": 1
+      "heldout_v2": {
+        "path": "data/heldout-tool-eval-v2/tasks.json",
+        "n": 240,
+        "categories": 6,
+        "per_category": 40,
+        "qid_overlap_with_sft": 0,
+        "question_overlap_with_sft": 0,
+        "chat_template_sha256": "fcb74f2faacdf682b34705343eb54ccca0032025bcc72217f4bee67106db68bf",
+        "base_eval": {
+          "job": 29910169,
+          "n": 240,
+          "tool_name_acc": 0.15,
+          "arg_valid_rate": 1.0,
+          "direct_no_call_rate": 0.85,
+          "direct_answer_acc": 0.6,
+          "per_category": {
+            "calc": 0.75,
+            "local_search": 0.0,
+            "stats": 0.0,
+            "file_edit": 0.0,
+            "code_task": 0.0
+          }
+        }
       }
     }
   }

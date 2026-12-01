@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-01 00:41 UTC</span></div></header>
+<span class="built">built 2026-12-01 01:45 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
@@ -203,7 +203,7 @@ Machine-readable copy: <a href="data/2026-11-10-summary.json"><code>reports/data
 </table>
 <ul>
 <li>Answer-only RL learns a <strong>tool-call shortcut</strong> (calls per sample drop 3.15 → 1.44) and loses accuracy</li>
-<li>Held-out benchmark (<strong>post-hoc audit 2026-12-01: 44/120 tasks share question_id with SFT train — partially contaminated</strong>) confirms degradation: tool-name accuracy <strong>98.9% (SFT) → 82.2% (P3c)</strong> over the 90 tool tasks; direct no-call rate 3.3% → 0% (30 direct tasks). Treat as same-distribution control, not clean held-out generalization; see <code>2026-12-01-sft-data-audit.md</code></li>
+<li>Held-out benchmark (<strong>post-hoc audit 2026-12-01: 44/120 tasks share question_id with SFT train — partially contaminated; replaced by disjoint v2 benchmark, see <code>2026-12-01-sft-data-audit.md</code></strong>) confirms degradation: tool-name accuracy <strong>98.9% (SFT) → 82.2% (P3c)</strong> over the 90 tool tasks; direct no-call rate 3.3% → 0% (30 direct tasks). Treat as same-distribution control, not clean held-out generalization; see <code>2026-12-01-sft-data-audit.md</code></li>
 <li>No-KL constraint of FlashREINFORCE blocked the usual KL-regularized fix; reward shaping only partially recovered</li>
 </ul>
 <h3 id="sft-tool-call-ability-generalizes"><a class="toclink" href="#sft-tool-call-ability-generalizes">✅ SFT tool-call ability generalizes</a></h3>

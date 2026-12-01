@@ -41,6 +41,7 @@ def main() -> None:
     out = Path(args.out)
     (out / "raw").mkdir(parents=True, exist_ok=True)
     r = Renderer(args.model, max_len=args.max_len)
+    template_sha = hashlib.sha256((r.tok.chat_template or "").encode()).hexdigest()
     rng = random.Random(args.seed)
 
     samples: list[dict] = []
@@ -116,6 +117,8 @@ def main() -> None:
                       "p95": lengths[int(len(lengths)*0.95)] if lengths else 0,
                       "max": lengths[-1] if lengths else 0},
         "assistant_ratio_p50": sorted(stats["assistant_ratio"])[len(stats["assistant_ratio"])//2] if stats["assistant_ratio"] else 0,
+        "chat_template_sha256": template_sha,
+        "tokenizer_name": getattr(r.tok, "name_or_path", args.model),
     }
     (out / "stats.json").write_text(json.dumps(summ, indent=2, ensure_ascii=False))
     print(json.dumps(summ, indent=2, ensure_ascii=False))

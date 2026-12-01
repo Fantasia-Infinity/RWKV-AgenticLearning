@@ -28,7 +28,7 @@ Model: **RWKV-7 G1l-1.5B** (2026-10-31, Apache-2.0, latest G1 generation at 1.5B
 | **GSM8K-calc multi-turn SFT** | 7,473 GSM8K → `calc` tool trajectories; 262 eval | base **3.4%** → SFT **42.0%**, avg **3.15** tool calls | ✅ strong SFT baseline |
 | **P3 multi-turn tool RL (answer-only)** | FlashREINFORCE, 100 steps | accuracy **35.9%**, avg calls **1.44** (collapse) | ❌ answer reward kills tool use |
 | **P3c multi-turn tool RL (reward shaping)** | FlashREINFORCE + min-tool-calls shaping, 50 steps | accuracy **38.6%**, avg calls **2.97** | ❌ partial recovery, still below SFT |
-| **Held-out tool benchmark** | 120 tasks, **same generators/new seed but 44 qids overlap SFT train** (90 tool + 30 direct) | tool-name **98.9% (SFT) → 82.2% (RL)** over the 90 tool tasks; direct no-call 3.3% → 0% | ⚠️ RL degrades tool selection **on this partially-overlapping set**; not a clean held-out claim |
+| **Held-out tool benchmark** | **v1 (contaminated): 120 tasks, 44/120 qids overlap SFT train**; **v2 (2026-12-01): 240 disjoint tasks, 6 categories** (`data/heldout-tool-eval-v2/`) | v1: tool-name 98.9% (SFT) → 82.2% (RL) on 90 tool tasks — same-set comparison only; v2 base: tool-name **15.0%** (calc 75%, other tool categories 0%), direct no-call 85% — clean baseline, in [`reports/2026-12-01-sft-data-audit.md`](reports/2026-12-01-sft-data-audit.md) | ⚠️ v1 不能作泛化证据；v2 已修好，SFT/RL checkpoint 已过期（见下） |
 | **Plain GSM8K base** | greedy, 1,319 q | pass@1 **39.58%** (format 60.2%); avg@4 21.0% | — baseline |
 | **Math-SFT warm start** | 7,473 solutions, 234 steps | greedy 40.5% (200 q); avg@4 17.5% | SFT learns format, not math |
 | **FlashREINFORCE RLVR** | 50 steps, math-SFT start | greedy **41.39%** vs 39.58% (+1.81pp, **p=0.29 ns**); format 60→98% | ⚠️ not significant |
@@ -50,6 +50,7 @@ machine-readable: [`reports/data/2026-11-10-summary.json`](reports/data/2026-11-
 2. **Checkpoint variance dominates single-run comparisons** (±5pp; the same DAPO configuration differed by 19.25pp between two runs at step 100). Report means over checkpoints, not best points.
 3. **SFT teaches format/tool selection extremely well, but multi-turn tool RL is the hard part.** Post-hoc audit (2026-12-01): our "held-out" set reuses the P1.5 generators with a new seed, but **44/120 tasks share question IDs with the SFT train set** (deterministic generator payload collisions) — so it is a partially-overlapping same-distribution control, **not clean held-out generalization** (see `reports/2026-12-01-sft-data-audit.md`). Answer-only rewards still produce a tool-call shortcut and degrade even this same-generator held-out tool selection. This is the clearest public RWKV *negative* result and the motivation for process rewards / tool constraints / KL-capable algorithms next.
 4. **Repo is license-clean and reproducible**: Apache-2.0 weights, our own code, GSM8K for train/eval; external ecosystem claims are cited, never copied.
+5. **Data/eval audit (2026-12-01).** The old 120-task "held-out" set reused the SFT generators with a new seed, but the discrete payload spaces caused **44/120 question-id overlap with SFT train** → it is a same-distribution control, not clean generalization. A **new disjoint benchmark v2 (240 tasks, 6 categories, fresh payload namespace, 0 qid/question overlap)** is in `data/heldout-tool-eval-v2/`; the base-model eval is recorded in the audit report. SFT/P3c checkpoints were deleted by scratch expiry, so those v2 numbers require retraining (~0.5–1k SBU each).
 
 ## Ecosystem audit findings (2026-11-05, still relevant)
 
@@ -122,8 +123,7 @@ for 4-GPU colocated runs).
 - reports (Markdown) and their HTML build (`site/`), ecosystem tracking data.
 
 **Not public**
-- training checkpoints and training logs: they remain on the Snellius scratch filesystem
-  (`runs/...`; each report lists the exact paths) and are **not** released as public weights;
+- training checkpoints and training logs: they were cluster-local on Snellius scratch and have **expired** (14-day scratch policy); only the base weights and evaluation JSONs remain. They are **not** released as public weights;
 - environment-specific Slurm scripts and cluster paths.
 
 Base model weights are the official **RWKV-7 G1l-1.5B-20261031** (Apache-2.0) from Hugging Face; all fine-tuned/RL

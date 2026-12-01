@@ -175,7 +175,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tools-json", default=None, help="optional path to write tools schema json")
     ap.add_argument("--require-tool", action="store_true", help="only reward correct answers that used the calc tool")
-    ap.add_argument("--max-turns", type=int, default=3, help="turn budget per episode")
+    ap.add_argument("--max-turns", type=int, default=6, help="turn budget per episode (aligned with eval; SFT data has up to 9 calls)")
     ap.add_argument("--min-tool-calls", type=int, default=0, help="partial credit if correct but fewer calc calls")
     args = ap.parse_args()
 

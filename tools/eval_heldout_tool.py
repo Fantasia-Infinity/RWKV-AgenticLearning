@@ -65,7 +65,7 @@ def main() -> None:
         elif call is not None:
             args_ok = bool(isinstance(call.get("arguments"), dict) and call["arguments"])
         if t["expected_tool"] is None:
-            ok = call is None and str(t["answer"]).split()[0] in text
+            ok = call is None and str(t["answer"]).lower() in text.lower()
             recs.append({"category": t["category"], "expected": None, "emitted": name,
                          "name_ok": None, "args_ok": None, "direct_ok": ok})
         else:

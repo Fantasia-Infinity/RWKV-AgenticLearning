@@ -85,8 +85,11 @@ def main() -> None:
     pq.write_table(pa.Table.from_pylist(train), Path(args.out_dir) / "train" / "train-00000.parquet")
     pq.write_table(pa.Table.from_pylist(ev), Path(args.out_dir) / "eval" / "eval-00000.parquet")
     lens = [len(r["input_ids"]) for r in train]
+    import hashlib
+    template_sha = hashlib.sha256((tok.chat_template or "").encode()).hexdigest()
     stats = {"train_rows": len(train), "eval_rows": len(ev), "tokens_total": sum(lens),
-             "len_min": min(lens), "len_p50": statistics.median(lens), "len_max": max(lens)}
+             "len_min": min(lens), "len_p50": statistics.median(lens), "len_max": max(lens),
+             "chat_template_sha256": template_sha, "tokenizer_name": getattr(tok, "name_or_path", args.model)}
     (Path(args.out_dir) / "stats.json").write_text(json.dumps(stats, indent=2))
     print(json.dumps(stats, indent=2))
 

@@ -267,11 +267,15 @@ def main() -> None:
     (out_dir / "eval").mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.Table.from_pylist(train_rows), out_dir / "train" / "train-00000.parquet")
     pq.write_table(pa.Table.from_pylist(eval_rows), out_dir / "eval" / "eval-00000.parquet")
+    import hashlib
+    template_sha = hashlib.sha256((renderer.tok.chat_template or "").encode()).hexdigest()
     stats = {
         "input_dir": str(in_dir), "out_dir": str(out_dir),
         "train_rows": len(train_rows), "eval_rows": len(eval_rows),
         "train_stats": train_stats, "test_stats": test_stats,
         "avg_tool_calls": round(train_stats["tool_calls"] / max(1, train_stats["converted"]), 2),
+        "chat_template_sha256": template_sha,
+        "tokenizer_name": getattr(renderer.tok, "name_or_path", args.model),
     }
     (out_dir / "stats.json").write_text(json.dumps(stats, indent=2, ensure_ascii=False))
     print(json.dumps(stats, indent=2, ensure_ascii=False))

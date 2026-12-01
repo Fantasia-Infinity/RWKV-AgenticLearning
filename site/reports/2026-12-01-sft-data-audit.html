@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-01 00:41 UTC</span></div></header>
+<span class="built">built 2026-12-01 01:45 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
@@ -73,11 +73,12 @@
 <li><a href="#2">2. 做对的地方</a></li>
 <li><a href="#3">3. 需要修的问题</a><ul>
 <li><a href="#31-held-out">❌ 3.1 held-out 工具集被训练数据污染（最重要）</a></li>
-<li><a href="#32-calc-rl">⚠️ 3.2 calc 轨迹的轮次预算与 RL/评测不一致</a></li>
+<li><a href="#32-calc-6-3">✅ 3.2 calc 轮次预算（已更正：实际数据是 6，不是 3）</a></li>
 <li><a href="#33">⚠️ 3.3 合成任务窄 + 观测是模拟的</a></li>
 <li><a href="#34">⚠️ 3.4 两个小问题</a></li>
 </ul>
 </li>
+<li><a href="#35-2026-12-01">3.5 修复记录（2026-12-01）</a></li>
 <li><a href="#4">4. 结论与建议</a></li>
 <li><a href="#5">5. 复现命令</a></li>
 </ul>
@@ -170,17 +171,16 @@
 - 在同一被污染集合上比较 SFT 与 RL 仍然有效（同题对照）；
 - 但<strong>不能叫"held-out 泛化"</strong>——98.9% 里包含 37% 训练见过的任务。
 - 公开报告里的"SFT generalizes to held-out samples"需要降级为"<strong>在部分重叠的同分布集合上的对照</strong>"。</p>
-<p><strong>修复</strong>：重建 held-out 时<strong>排除所有 SFT train 的 question_id / 生成 payload</strong>，并加更多生成器（文件编辑/代码任务），
-或改用"留出任务族/留出模板"而不是"新 seed"。</p>
-<h3 id="32-calc-rl"><a class="toclink" href="#32-calc-rl">⚠️ 3.2 calc 轨迹的轮次预算与 RL/评测不一致</a></h3>
-<ul>
-<li>SFT 轨迹：平均 <strong>3.17</strong> 次 calc 调用，最高 <strong>9</strong> 次；<strong>35.6% 的 GSM8K 题有 &gt;3 个算术标记</strong></li>
-<li>RL 数据集 <code>reward_spec.max_turns = 3</code>（<code>build_gsm8k_calc.py</code> 默认）</li>
-<li>评测脚本 <code>eval_gsm8k_calc.py --max-turns</code> 默认 <strong>6</strong></li>
-</ul>
-<p>→ 训练数据教模型"最多 9 次调用"，RL 训练只允许 3 次，评测又给 6 次。SFT 42% 与 RL 35.9/38.6 的对比虽然都在
-6-turn 评测下公平，但 RL <strong>训练</strong>预算比数据/评测更紧，可能是多轮 RL 不敌 SFT 的一个混淆因素。
-<strong>修复</strong>：统一 <code>max_turns</code>（例如 RL 训练也 6，或把 SFT 轨迹截断到 3），并在报告中明确标注。</p>
+<p><strong>已修（2026-12-01）</strong>：新 builder 改为<strong>全新 payload 命名空间</strong>（新数值范围/新 doc key/新路径/新事实），
+并显式排除 SFT train+eval 的 question_id 与 question 文本；产出 <strong>240 题（6 类各 40）</strong>，manifest 记录
+<code>disjointness: {qid_hits:0, question_hits:0}</code> 与 <code>chat_template_sha256</code>。旧 120 题 v1 保留但标记为污染集。
+新基准：<code>$SCRATCH/data/heldout-tool-eval-v2/tasks.json</code>（并已复制进本 repo <code>data/heldout-tool-eval-v2/</code>）。</p>
+<h3 id="32-calc-6-3"><a class="toclink" href="#32-calc-6-3">✅ 3.2 calc 轮次预算（<strong>已更正：实际数据是 6，不是 3</strong>）</a></h3>
+<p>复核实际数据文件 <code>$SCRATCH/data/gsm8k-calc/train.parquet</code> 的 <code>reward_spec</code>：<strong><code>max_turns=6</code>、<code>min_tool_calls=2</code>、<code>require_tool=True</code></strong>
+（2026-12-01 实测，7473/7473 行一致）——不是 builder 默认值 3（数据是用 CLI 覆盖生成的）。评测脚本默认也是 <strong>6</strong>，
+所以 <strong>RL 数据与评测的轮次预算是一致的</strong>。SFT 轨迹平均 3.17 次调用、最多 9 次；GSM8K train 中仅 <strong>2.2%（166/7473）</strong>
+的题需要 &gt;6 次调用，属于尾部小缺口，不是主要混淆因素。</p>
+<p><strong>已做</strong>：<code>build_gsm8k_calc.py</code> 默认从 3 改为 <strong>6</strong>，与新数据/评测对齐；旧的误判撤销。</p>
 <h3 id="33"><a class="toclink" href="#33">⚠️ 3.3 合成任务窄 + 观测是模拟的</a></h3>
 <ul>
 <li>6 类任务的 payload 模板固定（calc 小数运算、config.json 固定键、doc-N 合成文档、合成 service.log）；</li>
@@ -197,6 +197,42 @@
   建议以后 manifest 写入 <code>chat_template.sha256</code> + tokenizer hash。</li>
 </ul>
 <hr>
+<h2 id="35-2026-12-01"><a class="toclink" href="#35-2026-12-01">3.5 修复记录（2026-12-01）</a></h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>held-out v1 污染（44/120 qid 与 SFT train 重叠）</td>
+<td>✅ 已用全新命名空间重建 <strong>v2：240 题 / 6 类 / 0 重叠</strong>（manifest 自证）</td>
+</tr>
+<tr>
+<td>calc <code>max_turns</code> 误判</td>
+<td>✅ 复核实际数据为 6（非 3）；builder 默认改为 6；审计报告已更正</td>
+</tr>
+<tr>
+<td>数据 manifest 缺 template hash</td>
+<td>✅ gen.py/heldout builder 已写入 <code>chat_template_sha256</code>；v2 manifest 含 <code>fcb74f2f…</code></td>
+</tr>
+<tr>
+<td>v1 held-out 数字（98.9% / 82.2%）</td>
+<td>⚠️ 只能在 v1 污染集上解释；<strong>不能</strong>作为泛化结论；SFT/RL checkpoint 已被 scratch 清理，暂无法重算</td>
+</tr>
+</tbody>
+</table>
+<p><strong>v2 base 评测</strong>（job 29910169，240 题，same template，greedy）：
+- 总 tool-name <strong>15.0%</strong>；按类：calc <strong>75.0%</strong> / local_search 0% / stats 0% / file_edit 0% / code_task 0%
+- arg_valid 100%；direct no-call <strong>85%</strong>；direct answer 60%
+- 解读：base 只会"看到算术题就调 calc"；非 calc 工具类别全部不会选 → <strong>v2 没有被 base 饱和，可作为干净基准</strong>（SFT/RL 重训后应显著高于此）</p>
+<blockquote>
+<p><strong>运行环境异常修复</strong>：scratch 上的 uv-python 运行时被破坏（<code>encodings</code> 缺失、prefix 指向 <code>/install</code>），
+已从项目盘备份 <code>/projects/prjs1914/alchemy/rwkv-agentic/env/uv-python.tar.zst</code> 恢复到 scratch；
+旧目录保留为 <code>uv-python.broken-20261201</code>。</p>
+</blockquote>
 <h2 id="4"><a class="toclink" href="#4">4. 结论与建议</a></h2>
 <ul>
 <li><strong>对已经完成实验的结论影响</strong>：</li>

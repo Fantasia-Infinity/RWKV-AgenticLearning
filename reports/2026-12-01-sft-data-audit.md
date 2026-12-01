@@ -68,18 +68,19 @@
 - 但**不能叫"held-out 泛化"**——98.9% 里包含 37% 训练见过的任务。
 - 公开报告里的"SFT generalizes to held-out samples"需要降级为"**在部分重叠的同分布集合上的对照**"。
 
-**修复**：重建 held-out 时**排除所有 SFT train 的 question_id / 生成 payload**，并加更多生成器（文件编辑/代码任务），
-或改用"留出任务族/留出模板"而不是"新 seed"。
+**已修（2026-12-01）**：新 builder 改为**全新 payload 命名空间**（新数值范围/新 doc key/新路径/新事实），
+并显式排除 SFT train+eval 的 question_id 与 question 文本；产出 **240 题（6 类各 40）**，manifest 记录
+`disjointness: {qid_hits:0, question_hits:0}` 与 `chat_template_sha256`。旧 120 题 v1 保留但标记为污染集。
+新基准：`$SCRATCH/data/heldout-tool-eval-v2/tasks.json`（并已复制进本 repo `data/heldout-tool-eval-v2/`）。
 
-### ⚠️ 3.2 calc 轨迹的轮次预算与 RL/评测不一致
+### ✅ 3.2 calc 轮次预算（**已更正：实际数据是 6，不是 3**）
 
-- SFT 轨迹：平均 **3.17** 次 calc 调用，最高 **9** 次；**35.6% 的 GSM8K 题有 >3 个算术标记**
-- RL 数据集 `reward_spec.max_turns = 3`（`build_gsm8k_calc.py` 默认）
-- 评测脚本 `eval_gsm8k_calc.py --max-turns` 默认 **6**
+复核实际数据文件 `$SCRATCH/data/gsm8k-calc/train.parquet` 的 `reward_spec`：**`max_turns=6`、`min_tool_calls=2`、`require_tool=True`**
+（2026-12-01 实测，7473/7473 行一致）——不是 builder 默认值 3（数据是用 CLI 覆盖生成的）。评测脚本默认也是 **6**，
+所以 **RL 数据与评测的轮次预算是一致的**。SFT 轨迹平均 3.17 次调用、最多 9 次；GSM8K train 中仅 **2.2%（166/7473）**
+的题需要 >6 次调用，属于尾部小缺口，不是主要混淆因素。
 
-→ 训练数据教模型"最多 9 次调用"，RL 训练只允许 3 次，评测又给 6 次。SFT 42% 与 RL 35.9/38.6 的对比虽然都在
-6-turn 评测下公平，但 RL **训练**预算比数据/评测更紧，可能是多轮 RL 不敌 SFT 的一个混淆因素。
-**修复**：统一 `max_turns`（例如 RL 训练也 6，或把 SFT 轨迹截断到 3），并在报告中明确标注。
+**已做**：`build_gsm8k_calc.py` 默认从 3 改为 **6**，与新数据/评测对齐；旧的误判撤销。
 
 ### ⚠️ 3.3 合成任务窄 + 观测是模拟的
 
@@ -98,6 +99,24 @@
   建议以后 manifest 写入 `chat_template.sha256` + tokenizer hash。
 
 ---
+
+## 3.5 修复记录（2026-12-01）
+
+| 问题 | 状态 |
+|---|---|
+| held-out v1 污染（44/120 qid 与 SFT train 重叠） | ✅ 已用全新命名空间重建 **v2：240 题 / 6 类 / 0 重叠**（manifest 自证） |
+| calc `max_turns` 误判 | ✅ 复核实际数据为 6（非 3）；builder 默认改为 6；审计报告已更正 |
+| 数据 manifest 缺 template hash | ✅ gen.py/heldout builder 已写入 `chat_template_sha256`；v2 manifest 含 `fcb74f2f…` |
+| v1 held-out 数字（98.9% / 82.2%） | ⚠️ 只能在 v1 污染集上解释；**不能**作为泛化结论；SFT/RL checkpoint 已被 scratch 清理，暂无法重算 |
+
+**v2 base 评测**（job 29910169，240 题，same template，greedy）：
+- 总 tool-name **15.0%**；按类：calc **75.0%** / local_search 0% / stats 0% / file_edit 0% / code_task 0%
+- arg_valid 100%；direct no-call **85%**；direct answer 60%
+- 解读：base 只会"看到算术题就调 calc"；非 calc 工具类别全部不会选 → **v2 没有被 base 饱和，可作为干净基准**（SFT/RL 重训后应显著高于此）
+
+> **运行环境异常修复**：scratch 上的 uv-python 运行时被破坏（`encodings` 缺失、prefix 指向 `/install`），
+> 已从项目盘备份 `/projects/prjs1914/alchemy/rwkv-agentic/env/uv-python.tar.zst` 恢复到 scratch；
+> 旧目录保留为 `uv-python.broken-20261201`。
 
 ## 4. 结论与建议
 

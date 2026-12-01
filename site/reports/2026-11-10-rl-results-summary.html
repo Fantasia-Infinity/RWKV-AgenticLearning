@@ -9,12 +9,13 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-01 02:48 UTC</span></div></header>
+<span class="built">built 2026-12-01 07:21 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
 <a href="../reports/2026-12-01-sft-data-audit.html">2026-12-01 SFT 数据审计：哪些合理、哪些需要修</a>
 <a href="../reports/2026-12-01-rwkv-agent-lab-datasets.html">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</a>
+<a href="../reports/2026-12-01-g1m-vs-g1l-rl100.html">G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比</a>
 <a href="../reports/2026-12-01-g1m-rl100-launch.html">2026-12-01 G1m-1.5B RL100 对比实验（启动记录）</a>
 <a href="../reports/2026-12-01-ecosystem-delta.html">2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛</a>
 <a href="../reports/2026-11-30-rwkv7-g1m-release.html">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</a>
@@ -74,6 +75,7 @@
 <li><a href="#sft-tool-call-ability-generalizes">✅ SFT tool-call ability generalizes</a></li>
 </ul>
 </li>
+<li><a href="#2b-g1m-15b-2026-12-01">2b. G1m-1.5B 复现（2026-12-01）</a></li>
 <li><a href="#3-interpretation">3. Interpretation</a></li>
 <li><a href="#4-artifacts">4. Artifacts</a></li>
 <li><a href="#5-caveats">5. Caveats</a></li>
@@ -211,6 +213,43 @@ Machine-readable copy: <a href="data/2026-11-10-summary.json"><code>reports/data
 <ul>
 <li>G3 tool-call tool-name accuracy: 21.6% (base) → <strong>92.96%</strong> (SFT v3), parse rate 100%</li>
 <li>held-out 120 tasks from the same generators (new seed; <strong>44/120 overlap SFT train qids</strong>): tool-name <strong>98.9% over the 90 tool tasks</strong>, argument validity 100%; direct no-call only 3.3% (30 tasks) — contaminated, see audit report</li>
+</ul>
+<h2 id="2b-g1m-15b-2026-12-01"><a class="toclink" href="#2b-g1m-15b-2026-12-01">2b. G1m-1.5B 复现（2026-12-01）</a></h2>
+<p>在同一份 GSM8K、同一 math-SFT/RL 配方下，新基模 <strong>G1m-1.5B（ctx65536，20261130）</strong> 的结果：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">avg@4（200q×4）</th>
+<th>对照 G1l</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1m base</td>
+<td style="text-align: right;">19.88%</td>
+<td>−1.12pp（ns）</td>
+</tr>
+<tr>
+<td>G1m math-SFT</td>
+<td style="text-align: right;">15.62%</td>
+<td>−1.88pp（ns）</td>
+</tr>
+<tr>
+<td>G1m DAPO-100（25/50/75/100）</td>
+<td style="text-align: right;">21.88 / 28.88 / 37.50 / 34.12，均值 <strong>30.59%</strong></td>
+<td><strong>−7.03pp（p=8.7e-07）</strong></td>
+</tr>
+<tr>
+<td>G1m SAO-100（25/50/75/100）</td>
+<td style="text-align: right;">25.50 / 27.88 / 16.88 / 22.12，均值 <strong>23.09%</strong></td>
+<td><strong>−8.91pp（p=1.9e-13）</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>G1m 上 RL 仍正向：DAPO 均值较 G1m SFT <strong>+14.97pp</strong>；SAO <strong>+7.47pp</strong>；但均小于 G1l 的增益（+20.1 / +14.5）。</li>
+<li>结论：<strong>G1m 不是"免费升级"</strong>；GSM8K RL 继续用 G1l 更可比。详见 <code>2026-12-01-g1m-vs-g1l-rl100.md</code>。</li>
 </ul>
 <h2 id="3-interpretation"><a class="toclink" href="#3-interpretation">3. Interpretation</a></h2>
 <ol>

@@ -214,5 +214,45 @@
         }
       }
     }
+  },
+  "g1m_1p5b_comparison": {
+    "date": "2026-12-01",
+    "base_avg4": {
+      "g1m": 19.88,
+      "g1l": 21.0,
+      "diff_pp": -1.12,
+      "p": 0.569
+    },
+    "sft_avg4": {
+      "g1m": 15.62,
+      "g1l": 17.5,
+      "diff_pp": -1.88,
+      "p": 0.215
+    },
+    "dapo100": {
+      "g1m": [
+        21.88,
+        28.88,
+        37.5,
+        34.12
+      ],
+      "g1m_mean": 30.59,
+      "g1l_mean": 37.62,
+      "diff_pp": -7.03,
+      "p": 8.7e-07
+    },
+    "sao100": {
+      "g1m": [
+        25.5,
+        27.88,
+        16.88,
+        22.12
+      ],
+      "g1m_mean": 23.09,
+      "g1l_mean": 32.0,
+      "diff_pp": -8.91,
+      "p": 1.9e-13
+    },
+    "conclusion": "G1m does not improve GSM8K RL; RL still positive on G1m but gains smaller; keep G1l for comparability"
   }
 }

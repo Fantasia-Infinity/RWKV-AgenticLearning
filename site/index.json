@@ -1,7 +1,7 @@
 {
   "site": "RWKV-AgenticLearning · 报告站",
   "repo": "https://github.com/Fantasia-Infinity/RWKV-AgenticLearning",
-  "built": "2026-12-01T02:48:11.341149+00:00",
+  "built": "2026-12-01T07:21:57.649051+00:00",
   "reports": [
     {
       "rel": "README.md",
@@ -9,7 +9,7 @@
       "title": "RWKV-AgenticLearning",
       "category": "项目",
       "date": "",
-      "chars": 18204
+      "chars": 19158
     },
     {
       "rel": "ROADMAP.md",
@@ -89,7 +89,7 @@
       "title": "RWKV-7 G1l-1.5B agentic RL: consolidated results (2026-11-08 → 2026-11-12)",
       "category": "核心报告",
       "date": "2026-11-10",
-      "chars": 7675
+      "chars": 8279
     },
     {
       "rel": "reports/2026-11-10-verified-update.md",
@@ -210,6 +210,14 @@
       "category": "核心报告",
       "date": "2026-12-01",
       "chars": 1753
+    },
+    {
+      "rel": "reports/2026-12-01-g1m-vs-g1l-rl100.md",
+      "html": "reports/2026-12-01-g1m-vs-g1l-rl100.html",
+      "title": "G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比",
+      "category": "核心报告",
+      "date": "2026-12-01",
+      "chars": 3062
     },
     {
       "rel": "reports/2026-12-01-rwkv-agent-lab-datasets.md",

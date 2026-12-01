@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-01",
+  "base": "rwkv7-g1m-1.5b-20261130-ctx65536",
+  "setup": {
+    "math_sft": "7473 GSM8K train, 234 steps, NoRA r16, 2xA100",
+    "dapo": "batch 4x4, max_gen 1280, 100 steps, ckpt@25/50/75/100",
+    "sao": "16 prompts x1, critic NoRA r64, gae_adaptive, 100 steps",
+    "eval": "200q x k4, temp 1.0, avg@4"
+  },
+  "base_eval": {
+    "g1m_avg4": 19.88,
+    "g1l_avg4": 21.0,
+    "diff_pp": -1.12,
+    "p": 0.569
+  },
+  "sft_eval": {
+    "g1m_avg4": 15.62,
+    "g1l_avg4": 17.5,
+    "diff_pp": -1.88,
+    "p": 0.215
+  },
+  "dapo": {
+    "g1m": [
+      21.88,
+      28.88,
+      37.5,
+      34.12
+    ],
+    "g1m_mean": 30.59,
+    "g1l": [
+      30.5,
+      40.38,
+      38.88,
+      40.75
+    ],
+    "g1l_mean": 37.62,
+    "diff_pp": -7.03,
+    "p": 8.7e-07,
+    "g1m_vs_sft_pp": 14.97
+  },
+  "sao": {
+    "g1m": [
+      25.5,
+      27.88,
+      16.88,
+      22.12
+    ],
+    "g1m_mean": 23.09,
+    "g1l": [
+      27.75,
+      43.5,
+      28.62,
+      28.12
+    ],
+    "g1l_mean": 32.0,
+    "diff_pp": -8.91,
+    "p": 1.9e-13,
+    "g1m_vs_sft_pp": 7.47
+  },
+  "conclusion": "G1m does not improve GSM8K RL; both algorithms remain positive on G1m but gains are smaller than G1l; keep G1l for comparability."
+}

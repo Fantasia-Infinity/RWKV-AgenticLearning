@@ -35,6 +35,10 @@ Model: **RWKV-7 G1l-1.5B** (2026-10-31, Apache-2.0, latest G1 generation at 1.5B
 | **DAPO RLVR** | 1,000 steps, 16 rollouts/step, 2×A100, ~16h | **avg@4 21.0% → 31.0% (+10.0pp, p=6.6e-05)**; pass@4 50.0→50.5 (ns) | ✅ positive RLVR reproduced on G1l-1.5B |
 | **SAO (critic-based RL)** | 100 steps, `gae_adaptive` + NoRA critic, 2×A100, ~3h | avg@4 **27.75 / 43.5 / 28.63 / 28.12%** at steps 25/50/75/100, **mean 32.0%**, best pass@4 71.5% | ✅ positive; ~1.6k rollouts |
 | **DAPO vs SAO (strict matched)** | both 2×A100, 100 steps, ckpt@25/50/75/100, same base/data/eval | DAPO-100 mean **37.63%** vs SAO **32.00%** (p=7.8e-05); same DAPO config varies **19.25pp** between two runs | ⚠️ no reliable single-seed ranking |
+| **G1m-1.5B base** | new data version (20261130, ctx65536), HF-converted | base avg@4 **19.88%**, pass@4 51.0% | ⚠️ vs G1l base 21.0% (−1.12pp, ns) |
+| **G1m-1.5B math-SFT** | same 7,473 GSM8K / 234 steps | avg@4 **15.62%** | ⚠️ vs G1l SFT 17.5% (−1.88pp, ns) |
+| **G1m-1.5B DAPO-100** | same recipe as G1l DAPO-100 | 21.88 / 28.88 / 37.50 / 34.12, mean **30.59%** | ⚠️ **−7.03pp vs G1l (p=8.7e-07)** |
+| **G1m-1.5B SAO-100** | same recipe as G1l SAO-100 | 25.50 / 27.88 / 16.88 / 22.12, mean **23.09%** | ⚠️ **−8.91pp vs G1l (p=1.9e-13)** |
 
 **Compute (this phase):** ≈**12,171 SBU** used since 2026-11-07; project balance ≈**108,481 SBU** — ≈**90%** of the 120,652 SBU phase-start balance and ≈**60%** of the original 180,000 SBU allocation. The DAPO 1,000-step run ≈4.1k SBU; the SAO 100-step run ≈0.9k SBU incl. evals.
 
@@ -50,6 +54,7 @@ machine-readable: [`reports/data/2026-11-10-summary.json`](reports/data/2026-11-
 2. **Checkpoint variance dominates single-run comparisons** (±5pp; the same DAPO configuration differed by 19.25pp between two runs at step 100). Report means over checkpoints, not best points.
 3. **SFT teaches format/tool selection extremely well, but multi-turn tool RL is the hard part.** Post-hoc audit (2026-12-01): our "held-out" set reuses the P1.5 generators with a new seed, but **44/120 tasks share question IDs with the SFT train set** (deterministic generator payload collisions) — so it is a partially-overlapping same-distribution control, **not clean held-out generalization** (see `reports/2026-12-01-sft-data-audit.md`). Answer-only rewards still produce a tool-call shortcut and degrade even this same-generator held-out tool selection. This is the clearest public RWKV *negative* result and the motivation for process rewards / tool constraints / KL-capable algorithms next.
 4. **Repo is license-clean and reproducible**: Apache-2.0 weights, our own code, GSM8K for train/eval; external ecosystem claims are cited, never copied.
+6. **G1m-1.5B comparison (2026-12-01):** the new G1m base does **not** improve GSM8K RL. Base/SFT are slightly lower (ns); DAPO-100 mean **30.59% vs G1l 37.62%**; SAO-100 **23.09% vs 32.00%**. Both RL algorithms remain positive on G1m (DAPO +14.97pp vs G1m SFT; SAO +7.47pp), but the gains are smaller than on G1l. Full table: [`reports/2026-12-01-g1m-vs-g1l-rl100.md`](reports/2026-12-01-g1m-vs-g1l-rl100.md).
 5. **Data/eval audit (2026-12-01).** The old 120-task "held-out" set reused the SFT generators with a new seed, but the discrete payload spaces caused **44/120 question-id overlap with SFT train** → it is a same-distribution control, not clean generalization. A **new disjoint benchmark v2 (240 tasks, 6 categories, fresh payload namespace, 0 qid/question overlap)** is in `data/heldout-tool-eval-v2/`; the base-model eval is recorded in the audit report. SFT/P3c checkpoints were deleted by scratch expiry, so those v2 numbers require retraining (~0.5–1k SBU each).
 
 ## Ecosystem audit findings (2026-11-05, still relevant)

@@ -60,12 +60,28 @@
 | P3c RL (50 steps, min-call shaping) | 38.6% | 2.97 |
 
 - Answer-only RL learns a **tool-call shortcut** (calls per sample drop 3.15 → 1.44) and loses accuracy
-- Held-out benchmark (**post-hoc audit 2026-12-01: 44/120 tasks share question_id with SFT train — partially contaminated**) confirms degradation: tool-name accuracy **98.9% (SFT) → 82.2% (P3c)** over the 90 tool tasks; direct no-call rate 3.3% → 0% (30 direct tasks). Treat as same-distribution control, not clean held-out generalization; see `2026-12-01-sft-data-audit.md`
+- Held-out benchmark (**post-hoc audit 2026-12-01: 44/120 tasks share question_id with SFT train — partially contaminated; replaced by disjoint v2 benchmark, see `2026-12-01-sft-data-audit.md`**) confirms degradation: tool-name accuracy **98.9% (SFT) → 82.2% (P3c)** over the 90 tool tasks; direct no-call rate 3.3% → 0% (30 direct tasks). Treat as same-distribution control, not clean held-out generalization; see `2026-12-01-sft-data-audit.md`
 - No-KL constraint of FlashREINFORCE blocked the usual KL-regularized fix; reward shaping only partially recovered
 
 ### ✅ SFT tool-call ability generalizes
 - G3 tool-call tool-name accuracy: 21.6% (base) → **92.96%** (SFT v3), parse rate 100%
 - held-out 120 tasks from the same generators (new seed; **44/120 overlap SFT train qids**): tool-name **98.9% over the 90 tool tasks**, argument validity 100%; direct no-call only 3.3% (30 tasks) — contaminated, see audit report
+
+
+
+## 2b. G1m-1.5B 复现（2026-12-01）
+
+在同一份 GSM8K、同一 math-SFT/RL 配方下，新基模 **G1m-1.5B（ctx65536，20261130）** 的结果：
+
+| 模型 | avg@4（200q×4） | 对照 G1l |
+|---|---:|---|
+| G1m base | 19.88% | −1.12pp（ns） |
+| G1m math-SFT | 15.62% | −1.88pp（ns） |
+| G1m DAPO-100（25/50/75/100） | 21.88 / 28.88 / 37.50 / 34.12，均值 **30.59%** | **−7.03pp（p=8.7e-07）** |
+| G1m SAO-100（25/50/75/100） | 25.50 / 27.88 / 16.88 / 22.12，均值 **23.09%** | **−8.91pp（p=1.9e-13）** |
+
+- G1m 上 RL 仍正向：DAPO 均值较 G1m SFT **+14.97pp**；SAO **+7.47pp**；但均小于 G1l 的增益（+20.1 / +14.5）。
+- 结论：**G1m 不是"免费升级"**；GSM8K RL 继续用 G1l 更可比。详见 `2026-12-01-g1m-vs-g1l-rl100.md`。
 
 ## 3. Interpretation
 

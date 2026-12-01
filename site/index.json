@@ -1,7 +1,7 @@
 {
   "site": "RWKV-AgenticLearning · 报告站",
   "repo": "https://github.com/Fantasia-Infinity/RWKV-AgenticLearning",
-  "built": "2026-11-30T23:54:08.600336+00:00",
+  "built": "2026-12-01T00:05:59.824103+00:00",
   "reports": [
     {
       "rel": "README.md",
@@ -194,6 +194,14 @@
       "category": "核心报告",
       "date": "2026-11-30",
       "chars": 3014
+    },
+    {
+      "rel": "reports/2026-12-01-ecosystem-delta.md",
+      "html": "reports/2026-12-01-ecosystem-delta.html",
+      "title": "2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛",
+      "category": "核心报告",
+      "date": "2026-12-01",
+      "chars": 3066
     },
     {
       "rel": "reports/2026-12-01-rwkv-agent-lab-datasets.md",

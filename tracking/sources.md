@@ -250,3 +250,13 @@ API 有限流风险（未认证 60/h）；优先 `GET /repos/<owner>/<repo>/pull
   缺的是 Pi v0.2 分与 GSM8K/TB/SWE/BFCL。
 - **修正**：OpenSource bundle 实际 6 个权重文件（4 BF16 + 2 W8A16）；`DSH-Anneal-*.pth` 仅谱系图提及，
   尚未上传；DSH 仓只有 r64 adapter（302.2 MB≈288 MiB）。
+### 2026-12-01 生态 delta（追加）
+- **组织收缩**：`rwkv-rs/verl-rwkv`、`rwkv-rs/antidoom-rwkv` 均 **404**（从 org 移除/私有）；org 公开仓 39→**37**。
+  公开 RL 实现相应减少（skyrl-rwkv / lightning 在线 RL / lightning_grpo / Search-R1 仍可定位）。
+- **G1m HF 化铺路**：`transformers-rwkv` 11-30 提交加入**预览权重发布管线**：
+  `temp/rwkv_pth2st.py`、`temp/publish_rwkv7_weights.py`、flat base layout、5GB bf16 分片、NAS 归档 + CI；
+  意味着 raw G1m `.pth` 可自行转 safetensors，官方 `RWKV/rwkv7-g1m-*` 也可能很快出现。
+- **栈版本**：skyrl-rwkv 11-26 升级 **FlashRWKV2 0.2.0a4** 并同步 SkyRL v0.5.0；irwkv 11-26 同步 a4；
+  FlashRWKV2 11-30 #36/#37 增加 **RWKV-7S FP8 TimeMix/MoE + 训练 kernels**（新变体，非 G1m）。
+- 其他：lightning 11-27 分层 prefix cache、11-30 HIP MI250；dsh-rwkv-plugin v0.2.0（11-28，npm）；
+  rwkv-pi 11-30 RWKV Inspector/pure-rule KV working-set/stateId；eval 3 Pi PR 仍 open（19 天）。

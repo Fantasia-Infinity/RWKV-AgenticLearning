@@ -3,11 +3,11 @@
 # 维护约定: rwkv-rs 组织全量仓库必须在此(2026-11-05 校准为 30 个)
 
 # ===== L2 训练 / RL =====
-rwkv-rs/skyrl-rwkv  # 官方 RL 算法线；rwkv 配方 env_class 仅 gsm8k/ultradata/aime（无多轮工具 env）；TLPO 0 命中
+rwkv-rs/skyrl-rwkv  # 官方 RL 算法线；env_class 仅 gsm8k/ultradata/aime（无多轮工具 env）；TLPO 0；2026-11-26 升级 FlashRWKV2 0.2.0a4 + 同步 SkyRL v0.5.0
 rwkv-rs/vllm-rwkv | rwkv  # 2026-11-20 open=0（0.2.0a1 适配/FP16 state/去 runtime tuning 已合并）
-rwkv-rs/verl-rwkv
+rwkv-rs/verl-rwkv  # ⚠️ 2026-12-01 复核 404：已从 rwkv-rs 组织移除/私有；无可定位的迁移仓
 rwkv-rs/torchtitan-rwkv-old  # 2026-11-15 确认更名（原 torchtitan-rwkv 404）；TorchTitan 路线退役，规模化转 Megatron-Bridge；BSD-3-Clause
-rwkv-rs/antidoom-rwkv
+rwkv-rs/antidoom-rwkv  # ⚠️ 2026-12-01 复核 404：已从 rwkv-rs 组织移除/私有
 rwkv-rs/fla-rwkv
 rwkv-rs/Megatrwkv-Bridge  # 2026-11-12 PR#2 导出 native LoRA/NoRA merged；11-07 PR#1 合入 RWKV7 训练（Apache-2.0）
 JL-er/RWKV-PEFT  # 原名 Joluck，GitHub 重定向
@@ -16,8 +16,8 @@ TimeMobius/RWKV-Megatron
 howard-hou/RWKV-SFT
 
 # ===== L1 算子 / 推理 / 状态 =====
-rwkv-rs/FlashRWKV2  # MIT；2026-11-20 0.2.0a1 已发 PyPI（去 runtime tuning、MTP、FP16 serving state / FP32 rollout）；我们仍 pin a17
-rwkv-rs/transformers-rwkv  # 2026-11-20 open=0（#25 sync Transformers v5.23.0 merged）；11-10 #20 工具历史渲染、#21 a18 merged
+rwkv-rs/FlashRWKV2  # MIT；2026-11-30 #36/#37 RWKV-7S FP8 TimeMix/MoE + 训练 kernels；0.2.0a4 已被 skyrl-rwkv/irwkv 采用；我们仍 pin a17
+rwkv-rs/transformers-rwkv  # 2026-11-30 新增预览权重发布管线（temp/rwkv_pth2st.py + publish_rwkv7_weights.py，flat base/5GB bf16 分片/NAS），为 G1m HF 化铺路；11-27 LightMTP
 rwkv-rs/hf-adapter
 rwkv-rs/tokenizers-rwkv
 rwkv-rs/rwkv-rs
@@ -61,7 +61,7 @@ KakaruHayate/RWKV8-ROSA-FPGA
 aabbdev/rosa
 
 # ===== 新增：推理/客户端侧关键单点 =====
-Alic-Li/rwkv_lightning_cuda  # 无 LICENSE；2026-11-23 #27 merged（多轮 end_target:0、弹性多机 NCCL DP、packed BF16/NoRA、DP tune servers）；#26 closed 被 #27 取代；#25 merged；11-14 quant 重构 W8A16+SB6
+Alic-Li/rwkv_lightning_cuda  # 无 LICENSE；11-27 分层 VRAM/RAM prefix cache（inference+online RL）；11-30 HIP MI250 优化；11-23 #27（end_target:0/NCCL DP）；11-14 quant W8A16+SB6
 RWKV-APP/RWKV_APP
 
 # ===== 2026-11-06 新增（官方目录扫描）：训练适配 / 官方 org =====
@@ -70,7 +70,7 @@ aierwiki/rwkvtune
 RWKV/RWKV-infctx-trainer
 
 # ===== 2026-11-06 新增：原生 RWKV-7 服务框架（Apache-2.0，含 logprobs/weight update 接口）=====
-rwkv-org/irwkv  # Apache-2.0；2026-11-20 open=0（#28 FP16 serving state、#29 state-pool 传输等已合并）；#16 版本化 adapter
+rwkv-org/irwkv  # Apache-2.0；2026-11-26 升 FlashRWKV2 0.2.0a4；11-29 批量 LightMTP（默认关）
 w1c2j3/irwkv  # 镜像；Chase 的 state-continuation/prefix-cache 分支在此
 
 # ===== 2026-11-06 晚新增：agent 评测 / DSH 集成（同优先级跟踪）=====

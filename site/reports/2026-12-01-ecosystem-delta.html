@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛 · RWKV-AgenticLearning · 报告站</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
+<span class="built">built 2026-12-01 00:05 UTC</span></div></header>
+<div class="layout wrap">
+<nav class="sidebar"><a href="../index.html">首页</a>
+<span class="nav-cat">核心报告</span>
+<a href="../reports/2026-12-01-rwkv-agent-lab-datasets.html">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</a>
+<a href="../reports/2026-12-01-ecosystem-delta.html" class="active">2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛</a>
+<a href="../reports/2026-11-30-rwkv7-g1m-release.html">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</a>
+<a href="../reports/2026-11-28-new-agent-models.html">2026-11-28 新模型调查：RWKV-Agent-Lab 的 7.2B Agent 家族</a>
+<a href="../reports/2026-11-23-weekly-verification.html">2026-11-23 周检核验：8 项信号全未新增触发，但 6 条新变化在清单之外</a>
+<a href="../reports/2026-11-20-verified-update.html">2026-11-20 生态核验更新：官方 RWKV Agent 专场（11-26）+ FlashRWKV2 0.2.0a1 一夜迁移</a>
+<a href="../reports/2026-11-20-missed-repos-audit.html">2026-11-20 漏库审计核验：评测/RL/推理/数据四层补课</a>
+<a href="../reports/2026-11-18-verified-update.html">2026-11-18 生态核验更新：any2rwkv 首个外部 PR、FlashRWKV2 0.2.0a1 迁移栈</a>
+<a href="../reports/2026-11-17-verified-update.html">2026-11-17 生态核验更新：w1c2j3 状态管理 PR 集中提交 / XHarness 无法核实 / 编辑接口双解法</a>
+<a href="../reports/2026-11-15-verified-update.html">2026-11-15 生态核验更新：量化重构、torchtitan 退役与 39 仓清单</a>
+<a href="../reports/2026-11-12-verified-update.html">2026-11-12 生态核验更新：SFT 数据打分的 58.7，以及 eval harness 三条 open PR</a>
+<a href="../reports/2026-11-12-sao-gsm8k.html">SAO (critic-based RL) on GSM8K for RWKV-7 G1l-1.5B</a>
+<a href="../reports/2026-11-12-dapo-vs-sao-strict.html">DAPO vs SAO: strict matched comparison (GSM8K, G1l-1.5B)</a>
+<a href="../reports/2026-11-11-verified-update.html">2026-11-11 生态核验更新（irwkv 两块能力 + FlashRWKV2 a19）</a>
+<a href="../reports/2026-11-10-verified-update.html">2026-11-10 生态核验更新（含对日检摘要的修正）</a>
+<a href="../reports/2026-11-10-rl-results-summary.html">RWKV-7 G1l-1.5B agentic RL: consolidated results (2026-11-08 → 2026-11-12)</a>
+<a href="../reports/2026-11-10-dapo-gsm8k-rlvr.html">DAPO on GSM8K for RWKV-7 G1l-1.5B: positive RLVR result (avg@4 +10pp)</a>
+<a href="../reports/2026-11-09-verified-update.html">2026-11-09 核验：rwkvlightningcuda 在线 RL server 与生态空白修正</a>
+<a href="../reports/2026-11-07-agent-eval-methodology-review.html">方法评述：首批公开 RWKV 多轮 Agent 评测（rwkv-agent-eval，2026-11-07）</a>
+<a href="../reports/2026-11-06-ecosystem-update.html">RWKV 生态更新（2026-11-06）：helicopter、v8/ROSA 前沿、贡献者活跃度分层</a>
+<a href="../reports/2026-11-05-verification.html">RWKV 生态核验报告（2026-11-05 接续 session）</a>
+<span class="nav-cat">专题报告</span>
+<a href="../reports/state/evidence/CITATIONS.html">Evidence citations — state/</a>
+<a href="../reports/state/REPORT.html">状态层（wkvm）与规模化（RWKV-Megatron）、Helicopter 踪迹 —— 核验报告</a>
+<a href="../reports/skyrl/evidence/CITATIONS.html">Evidence citations — skyrl/</a>
+<a href="../reports/skyrl/evidence/00-env.html">环境与时间快照</a>
+<a href="../reports/skyrl/REPORT.html">skyrl-rwkv 深度核验报告（任务 task-1）</a>
+<a href="../reports/eco/evidence/CITATIONS.html">Evidence citations — eco/</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-promptformat-excerpts.html">Evidence: rwkv.cn /tutorials/basic/Prompt-Format</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-lightning-excerpts.html">Evidence: rwkv.cn /tutorials/intermediate/rwkvlightning</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/models-rwkv-README.html">RWKV Native Model Templates</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/examples-rwkv_trainer-config-README.html">RWKV MaxRL configuration</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/engine-rwkv_lm-README.html">Native rwkv-lm Engine</a>
+<a href="../reports/eco/REPORT.html">RWKV 生态增量/遗漏核验报告（task-3 / eco-delta）</a>
+<a href="../reports/EVIDENCE.html">Evidence — policy, layout, and how to re-verify</a>
+<span class="nav-cat">文档</span>
+<a href="../docs/ecosystem-review-2026-11-05.html">The RWKV ecosystem for agentic RL — a verified review (2026-11-05)</a>
+<a href="../docs/methodology.html">Methodology — how claims in this repository are produced and checked</a>
+<span class="nav-cat">项目</span>
+<a href="../THIRD_PARTY_NOTICES.html">Third-party notices</a>
+<a href="../ROADMAP.html">ROADMAP — RWKV agentic RL</a>
+<a href="../index.html">RWKV-AgenticLearning</a>
+<a class="ext" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<main class="content">
+<article class="report">
+<div class="crumb"><a href="../index.html">首页</a> / reports/2026-12-01-ecosystem-delta.md</div>
+<h1 class="report-title">2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛</h1>
+<div class="meta"><span class="badge">核心报告</span><span class="badge date">2026-12-01</span><a class="src" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning/blob/main/reports/2026-12-01-ecosystem-delta.md" target="_blank" rel="noopener">Markdown 源文件 ↗</a></div><details class="toc-box" open><summary>目录</summary><div class="toc">
+<ul>
+<li><a href="#1-rwkv-rs-39-37">1. 组织收缩：rwkv-rs 39 → 37</a></li>
+<li><a href="#2-g1m-hf-transformers-rwkv-11-30">2. G1m 的 HF 化管线已经就位（transformers-rwkv 11-30）</a></li>
+<li><a href="#3-flashrwkv2-020a4-skyrl-v050">3. 依赖栈收敛到 FlashRWKV2 0.2.0a4 / SkyRL v0.5.0</a></li>
+<li><a href="#4">4. 其它仓库更新</a></li>
+<li><a href="#5-g1m-adapters">5. 对"用 G1m + adapters 做新实验"的含义</a></li>
+<li><a href="#6">6. 引用</a></li>
+</ul>
+</div>
+</details><div class="md-body"><h1 id="2026-12-01-delta-g1m-hf-020a4"><a class="toclink" href="#2026-12-01-delta-g1m-hf-020a4">2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛</a></h1>
+<blockquote>
+<p>核验时间：2026-12-01 01:00–02:10 CET。GitHub API/atom、HF API、rwkv.cn API 回源。
+对应问题："新基模/adapters 能否做实验 + 其它生态 repo 有无更新"。</p>
+</blockquote>
+<h2 id="1-rwkv-rs-39-37"><a class="toclink" href="#1-rwkv-rs-39-37">1. 组织收缩：rwkv-rs 39 → 37</a></h2>
+<ul>
+<li><code>rwkv-rs/verl-rwkv</code>、<code>rwkv-rs/antidoom-rwkv</code> <strong>均返回 404</strong>（从组织移除或转私有）；
+  搜索无公开迁移仓。</li>
+<li>公开 RL 实现相应减少：可定位的还剩 <code>skyrl-rwkv</code>、<code>rwkv_lightning_cuda</code>（在线 RL）、
+  <code>rwkv_lightning_grpo</code>、<code>No-22-Github/RWKV-RL-Search-R1</code>；此前的"7 处 RL 实现"口径需更新。</li>
+<li>组织公开仓数量：<strong>37</strong>（2026-11-15 为 39）。</li>
+</ul>
+<h2 id="2-g1m-hf-transformers-rwkv-11-30"><a class="toclink" href="#2-g1m-hf-transformers-rwkv-11-30">2. G1m 的 HF 化管线已经就位（transformers-rwkv 11-30）</a></h2>
+<p><code>rwkv-rs/transformers-rwkv</code> 提交 <code>9e0ba1040b</code>："feat(rwkv): add preview weight source, flat base layout,
+5GB bf16 sharding, and NAS archiving"，新增文件包括：</p>
+<ul>
+<li><code>temp/rwkv_pth2st.py</code>（<strong>pth → safetensors 转换器</strong>）</li>
+<li><code>temp/publish_rwkv7_weights.py</code>（发布/README 表格/分片索引）</li>
+<li><code>.github/workflows/rwkv-weight-publisher-ci.yml</code>、<code>tests/models/rwkv/test_rwkv_weight_publisher.py</code></li>
+</ul>
+<p>能力：扫描 canonical G1 release <strong>与 preview 检查点</strong>（正则 <code>rwkv7?-g1(?P&lt;generation&gt;[a-z])[_-]preview(?P&lt;step&gt;\d+)-</code>）、
+flat base 布局、5GB bf16 分片、NAS 归档。
+→ <strong>我们可以自行把 G1m 原始 <code>.pth</code> 转为 HF safetensors</strong>；官方 <code>RWKV/rwkv7-g1m-*</code> 也可能随后出现
+（截至核验时 RWKV 组织仍无 G1m）。</p>
+<h2 id="3-flashrwkv2-020a4-skyrl-v050"><a class="toclink" href="#3-flashrwkv2-020a4-skyrl-v050">3. 依赖栈收敛到 FlashRWKV2 0.2.0a4 / SkyRL v0.5.0</a></h2>
+<ul>
+<li><code>skyrl-rwkv</code>：11-25 合并 <strong>#9 sync SkyRL v0.5.0</strong>；11-26 合并 <strong>#10 upgrade FlashRWKV2 → 0.2.0a4</strong>；
+  仍有 1 个 open PR #7（同步 GRPO pool spill + DDP 训练优化）。</li>
+<li><code>irwkv</code>：11-26 升 <strong>0.2.0a4</strong>；11-29 新增<strong>批量 LightMTP（有界递归 state，默认关）</strong>。</li>
+<li><code>vllm-rwkv</code>：11-26 同步 a4（前次核验后无新 open PR）。</li>
+<li><code>FlashRWKV2</code>：11-30 合并 <strong>#36（RWKV-7S FP8 TimeMix/MoE 推理 kernels）</strong>、
+  <strong>#37（RWKV-7S 训练 kernels）</strong> —— 新变体 <strong>RWKV-7S</strong>，与 G1m（G1 数据版本）不是同一件事。</li>
+<li>我们的 pin 仍是 <strong>0.1.0a17</strong>；若做新实验，需先升 0.2.0a4 并做 parity。</li>
+</ul>
+<h2 id="4"><a class="toclink" href="#4">4. 其它仓库更新</a></h2>
+<table>
+<thead>
+<tr>
+<th>仓库/项</th>
+<th>更新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Alic-Li/rwkv_lightning_cuda</code></td>
+<td>11-27 分层 VRAM/RAM prefix cache（推理 + 在线 RL）；11-30 HIP MI250 优化（仍<strong>无 LICENSE</strong>）</td>
+</tr>
+<tr>
+<td><code>No-22-Github/dsh-rwkv-plugin</code></td>
+<td>11-28 v0.2.0（npm 发布；README 对齐 npm install / v0.2 默认）</td>
+</tr>
+<tr>
+<td><code>w1c2j3/rwkv-pi</code></td>
+<td>11-30 RWKV Inspector、pure-rule KV working-set mode、stateId</td>
+</tr>
+<tr>
+<td><code>rwkv-agent-eval</code></td>
+<td>3 个 Pi PR <strong>仍 open（第 19 天）</strong></td>
+</tr>
+<tr>
+<td><code>rwkv.cn/news</code></td>
+<td>仍无 11-26 Agent 专场回顾；最新仍为 11-19 预告</td>
+</tr>
+<tr>
+<td>HF <code>RWKV/rwkv7-g1m*</code></td>
+<td><strong>仍不存在</strong>；G1m 只有原始 <code>.pth</code></td>
+</tr>
+<tr>
+<td><code>rwkv-rs/transformers-rwkv</code></td>
+<td>另：11-27 LightMTP 低显存图捕获修复（#31 合并链）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-g1m-adapters"><a class="toclink" href="#5-g1m-adapters">5. 对"用 G1m + adapters 做新实验"的含义</a></h2>
+<ol>
+<li><strong>G1m-1.5B 实验现在可行</strong>：转换器已公开（11-30），raw <code>.pth</code> 同架构同词表；先转 HF、跑零样本对照，
+   再决定是否投入 SFT/RL。成本可控（~0.3–1k SBU）。</li>
+<li><strong>7.2B agent 家族/DSH adapter 不宜作为训练起点</strong>：它们是 Pi/DSH 协议下的 SFT/DAgger 成品，
+   训练需改协议且 7.2B 全参 RL 在 2×A100 上不经济；更适合"推理侧参照/复现评测"，而 lightning 引擎无 LICENSE。</li>
+<li><strong>数据侧可用</strong>：31,346 轨迹 CC-BY-4.0、bad-cases Apache-2.0；比模型更适合我们（1.5B）做
+   DAgger/工具接口实验，成本也低。</li>
+<li><strong>栈升级是前置</strong>：上游已统一 0.2.0a4；我们 a17 与上游差 3 个 alpha，做新实验前先在分支上 parity。</li>
+</ol>
+<h2 id="6"><a class="toclink" href="#6">6. 引用</a></h2>
+<ul>
+<li>transformers-rwkv 提交: https://github.com/rwkv-rs/transformers-rwkv/commit/9e0ba1040b</li>
+<li>skyrl-rwkv #9/#10: https://github.com/rwkv-rs/skyrl-rwkv/pulls</li>
+<li>FlashRWKV2 #36/#37: https://github.com/rwkv-rs/FlashRWKV2/pulls</li>
+<li>irwkv: https://github.com/rwkv-org/irwkv</li>
+<li>lightning: https://github.com/Alic-Li/rwkv_lightning_cuda</li>
+<li>dsh-rwkv-plugin: https://github.com/No-22-Github/dsh-rwkv-plugin</li>
+<li>rwkv-pi: https://github.com/w1c2j3/rwkv-pi</li>
+</ul></div></article>
+<footer class="foot">Generated from the repository Markdown sources · <a href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">source on GitHub</a></footer>
+</main>
+</div>
+</body>
+</html>

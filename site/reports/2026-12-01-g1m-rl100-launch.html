@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-01 07:21 UTC</span></div></header>
+<span class="built">built 2026-12-01 07:22 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
@@ -68,7 +68,7 @@
 <li><a href="#0-g1m-hf">0. 前置：G1m HF 转换</a></li>
 <li><a href="#1-g1m-base-job-29912522">1. G1m base 零样本（已完成，job 29912522）</a></li>
 <li><a href="#2-slurm-dependency-chain">2. 训练链（已提交，Slurm dependency chain）</a></li>
-<li><a href="#3">3. 状态</a></li>
+<li><a href="#3">3. 结果（已完成）</a></li>
 </ul>
 </div>
 </details><div class="md-body"><h1 id="2026-12-01-g1m-15b-rl100"><a class="toclink" href="#2026-12-01-g1m-15b-rl100">2026-12-01 G1m-1.5B RL100 对比实验（启动记录）</a></h1>
@@ -147,8 +147,45 @@ math-SFT 234 步 → DAPO-100 / SAO-100，checkpoint@25/50/75/100，同 GSM8K av
   <code>env/uv-python.tar.zst</code> / <code>env/skyrl-rwkv.tar.zst</code> 恢复；并恢复 Nov-6 源码树
   （<code>src/skyrl-rwkv-nov6</code>）以匹配恢复的 Python 包；<code>uv</code> 二进制重新安装到 <code>$SCRATCH/bin/uv</code>。</li>
 </ul>
-<h2 id="3"><a class="toclink" href="#3">3. 状态</a></h2>
-<p>结果待训练/评测完成后写入本报告与 README（预计 ~5–6 h）。</p></div></article>
+<h2 id="3"><a class="toclink" href="#3">3. 结果（已完成）</a></h2>
+<p><strong>完整对比见 <a href="2026-12-01-g1m-vs-g1l-rl100.html"><code>2026-12-01-g1m-vs-g1l-rl100.md</code></a>。摘要：</strong></p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">G1l</th>
+<th style="text-align: right;">G1m</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base avg@4</td>
+<td style="text-align: right;">21.00%</td>
+<td style="text-align: right;">19.88%</td>
+<td style="text-align: right;">−1.12pp (ns)</td>
+</tr>
+<tr>
+<td>math-SFT avg@4</td>
+<td style="text-align: right;">17.50%</td>
+<td style="text-align: right;">15.62%</td>
+<td style="text-align: right;">−1.88pp (ns)</td>
+</tr>
+<tr>
+<td>DAPO-100 mean</td>
+<td style="text-align: right;">37.62%</td>
+<td style="text-align: right;">30.59%</td>
+<td style="text-align: right;"><strong>−7.03pp (p=8.7e-07)</strong></td>
+</tr>
+<tr>
+<td>SAO-100 mean</td>
+<td style="text-align: right;">32.00%</td>
+<td style="text-align: right;">23.09%</td>
+<td style="text-align: right;"><strong>−8.91pp (p=1.9e-13)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>→ G1m 没有改善 GSM8K RL；G1m 上 RL 仍正向（DAPO +14.97pp、SAO +7.47pp vs G1m SFT），但增益小于 G1l。</p></div></article>
 <footer class="foot">Generated from the repository Markdown sources · <a href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">source on GitHub</a></footer>
 </main>
 </div>

@@ -1,7 +1,7 @@
 {
   "site": "RWKV-AgenticLearning · 报告站",
   "repo": "https://github.com/Fantasia-Infinity/RWKV-AgenticLearning",
-  "built": "2026-12-01T07:21:57.649051+00:00",
+  "built": "2026-12-01T07:22:14.959780+00:00",
   "reports": [
     {
       "rel": "README.md",
@@ -209,7 +209,7 @@
       "title": "2026-12-01 G1m-1.5B RL100 对比实验（启动记录）",
       "category": "核心报告",
       "date": "2026-12-01",
-      "chars": 1753
+      "chars": 2153
     },
     {
       "rel": "reports/2026-12-01-g1m-vs-g1l-rl100.md",

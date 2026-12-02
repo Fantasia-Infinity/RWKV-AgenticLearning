@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-02 16:49 UTC</span></div></header>
+<span class="built">built 2026-12-02 16:50 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
@@ -78,7 +78,13 @@
 <li><a href="#4">4. 产物</a></li>
 </ul>
 </div>
-</details><div class="md-body"><h1 id="g1m-15b-vs-g1l-15b-math-sft-dapo-100-sao-100"><a class="toclink" href="#g1m-15b-vs-g1l-15b-math-sft-dapo-100-sao-100">G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比</a></h1>
+</details><div class="md-body"><blockquote>
+<p>⚠️ <strong>2026-12-02 EOS correction:</strong> the G1m math-SFT data used here had <strong>0% terminal-EOS supervision</strong>.
+An EOS-fixed rerun gives SFT <strong>17.00%</strong>, DAPO <strong>20.47%</strong>, SAO <strong>28.03%</strong> (single seed), so the EOS-less
+numbers below are <strong>not the final EOS-corrected baseline</strong>. See
+<a href="2026-12-02-eos-fix-rerun.html"><code>2026-12-02-eos-fix-rerun.md</code></a> for the corrected comparison.</p>
+</blockquote>
+<h1 id="g1m-15b-vs-g1l-15b-math-sft-dapo-100-sao-100"><a class="toclink" href="#g1m-15b-vs-g1l-15b-math-sft-dapo-100-sao-100">G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比</a></h1>
 <blockquote>
 <p>2026-12-01。新基模：<code>rwkv7-g1m-1.5b-20261130-ctx65536</code>（raw <code>.pth</code> → transformers-rwkv <code>rwkv_pth2st.py</code> → HF safetensors）。
 同一份 GSM8K 数据、同一 math-SFT 配方（234 步）、同一 RL 配方与 eval 协议（200q × k4, temp1.0）。

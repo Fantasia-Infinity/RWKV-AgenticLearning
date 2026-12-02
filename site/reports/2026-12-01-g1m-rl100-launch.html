@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-02 16:49 UTC</span></div></header>
+<span class="built">built 2026-12-02 16:50 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
@@ -76,6 +76,9 @@
 </div>
 </details><div class="md-body"><h1 id="2026-12-01-g1m-15b-rl100"><a class="toclink" href="#2026-12-01-g1m-15b-rl100">2026-12-01 G1m-1.5B RL100 对比实验（启动记录）</a></h1>
 <blockquote>
+<p>⚠️ <strong>2026-12-02 EOS correction:</strong> this launch record predates the EOS fix; the math-SFT data had
+0% terminal-EOS supervision. EOS-fixed rerun: SFT 17.00%, DAPO 20.47%, SAO 28.03% (single seed);
+see <a href="2026-12-02-eos-fix-rerun.html"><code>2026-12-02-eos-fix-rerun.md</code></a>.</p>
 <p>目的：在新基模 <strong>RWKV-7 G1m-1.5B（20261130, ctx65536）</strong> 上复现与 G1l 相同的 RL 对比：
 math-SFT 234 步 → DAPO-100 / SAO-100，checkpoint@25/50/75/100，同 GSM8K avg@4 协议。</p>
 </blockquote>

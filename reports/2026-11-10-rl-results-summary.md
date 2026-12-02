@@ -71,6 +71,10 @@
 
 ## 2b. G1m-1.5B 复现（2026-12-01）
 
+> ⚠️ **EOS correction (2026-12-02):** the math-SFT data had 0% terminal-EOS supervision. EOS-fixed
+> rerun: SFT 17.00%, DAPO 20.47%, SAO 28.03% (single seed); the old G1m numbers below are EOS-less
+> and not the final corrected baseline. See `2026-12-02-eos-fix-rerun.md`.
+
 在同一份 GSM8K、同一 math-SFT/RL 配方下，新基模 **G1m-1.5B（ctx65536，20261130）** 的结果：
 
 | 模型 | avg@4（200q×4） | 对照 G1l |

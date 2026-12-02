@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-02",
+  "base": "G1m-1.5B (20261130)",
+  "policy_peft": "NoRA r16, alpha 16, lr 1e-5 (DAPO diagnostic 1e-6)",
+  "critic_peft": "NoRA r64 (SAO)",
+  "single_seed": true,
+  "dapo": {
+    "full": [
+      21.88,
+      28.88,
+      37.5,
+      34.12
+    ],
+    "full_mean": 30.59,
+    "peft_lr1e-5": [
+      4.62,
+      1.62,
+      1.12,
+      1.12
+    ],
+    "peft_lr1e-5_mean": 2.12,
+    "peft_lr1e-6": [
+      18.25,
+      20.25,
+      20.12,
+      20.38
+    ],
+    "peft_lr1e-6_mean": 19.75,
+    "peft_lr1e-6_minus_full_pp": -10.84,
+    "peft_lr1e-6_p": 9.55e-15,
+    "lr1e-5_collapse": "response_length ~12-16 tokens, entropy 0.26-0.40, rewards ~0"
+  },
+  "sao": {
+    "full": [
+      25.5,
+      27.88,
+      16.88,
+      22.12
+    ],
+    "full_mean": 23.09,
+    "peft_lr1e-5": [
+      14.62,
+      21.38,
+      38.88,
+      30.5
+    ],
+    "peft_lr1e-5_mean": 26.34,
+    "peft_minus_full_pp": 3.25,
+    "peft_p": 0.00238
+  },
+  "conclusion": "DAPO r16 PEFT is not viable (lr=1e-5 collapses; lr=1e-6 remains 10.84pp below full-param). SAO r16 PEFT shows a positive but single-seed/unstable signal; repeat before claiming superiority."
+}

@@ -1,7 +1,7 @@
 {
   "site": "RWKV-AgenticLearning · 报告站",
   "repo": "https://github.com/Fantasia-Infinity/RWKV-AgenticLearning",
-  "built": "2026-12-01T21:07:20.989649+00:00",
+  "built": "2026-12-02T03:35:13.449655+00:00",
   "reports": [
     {
       "rel": "README.md",
@@ -9,7 +9,7 @@
       "title": "RWKV-AgenticLearning",
       "category": "项目",
       "date": "",
-      "chars": 19315
+      "chars": 20261
     },
     {
       "rel": "ROADMAP.md",
@@ -89,7 +89,7 @@
       "title": "RWKV-7 G1l-1.5B agentic RL: consolidated results (2026-11-08 → 2026-11-12)",
       "category": "核心报告",
       "date": "2026-11-10",
-      "chars": 8799
+      "chars": 9435
     },
     {
       "rel": "reports/2026-11-10-verified-update.md",
@@ -242,6 +242,14 @@
       "category": "核心报告",
       "date": "2026-12-01",
       "chars": 6420
+    },
+    {
+      "rel": "reports/2026-12-02-g1m-rl-peft-vs-full.md",
+      "html": "reports/2026-12-02-g1m-rl-peft-vs-full.html",
+      "title": "G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比",
+      "category": "核心报告",
+      "date": "2026-12-02",
+      "chars": 3814
     },
     {
       "rel": "reports/EVIDENCE.md",

@@ -95,6 +95,21 @@
 
 > 证据：SFT `adapter_config.json`；RL 训练日志中的 `policy.lora.rank/use_nora` 与 `critic.lora.*` 字段。
 
+
+## 2d. G1m RL-PEFT 筛查（2026-12-02，单 seed）
+
+policy 从全参数改为 **NoRA r16**（SAO critic 仍 r64），起点/数据/评测与 G1m 全参数一致：
+
+| 实验 | 25/50/75/100 | 均值 | 对照 |
+|---|---|---:|---|
+| G1m DAPO 全参数 | 21.88/28.88/37.50/34.12 | 30.59% | — |
+| G1m DAPO PEFT r16, lr1e-5 | 4.62/1.62/1.12/1.12 | **2.12%** | ❌ 策略坍缩（response ~12 tokens） |
+| G1m DAPO PEFT r16, lr1e-6 | 18.25/20.25/20.12/20.38 | **19.75%** | ❌ −10.84pp vs 全参数 |
+| G1m SAO 全参数 | 25.50/27.88/16.88/22.12 | 23.09% | — |
+| G1m SAO PEFT r16, lr1e-5 | 14.62/21.38/38.88/30.50 | **26.34%** | ⚠️ +3.25pp，但单 seed 且波动大 |
+
+→ **DAPO 不适合 r16 PEFT**；SAO 有正信号但需第二 seed 复跑。详见 `2026-12-02-g1m-rl-peft-vs-full.md`。
+
 ## 3. Interpretation
 
 1. **RLVR can work on RWKV-1.5B — but the recipe matters.** FlashREINFORCE at 50 steps gave no

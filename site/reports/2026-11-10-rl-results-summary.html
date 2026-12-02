@@ -9,10 +9,11 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-01 21:07 UTC</span></div></header>
+<span class="built">built 2026-12-02 03:35 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
+<a href="../reports/2026-12-02-g1m-rl-peft-vs-full.html">G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比</a>
 <a href="../reports/2026-12-01-sft-data-audit.html">2026-12-01 SFT 数据审计：哪些合理、哪些需要修</a>
 <a href="../reports/2026-12-01-rwkv-agent-lab-datasets.html">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</a>
 <a href="../reports/2026-12-01-g1m-vs-g1l-rl100.html">G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比</a>
@@ -78,6 +79,7 @@
 </li>
 <li><a href="#2b-g1m-15b-2026-12-01">2b. G1m-1.5B 复现（2026-12-01）</a></li>
 <li><a href="#2c-peft">2c. PEFT 配置（全部实验一致）</a></li>
+<li><a href="#2d-g1m-rl-peft-2026-12-02-seed">2d. G1m RL-PEFT 筛查（2026-12-02，单 seed）</a></li>
 <li><a href="#3-interpretation">3. Interpretation</a></li>
 <li><a href="#4-artifacts">4. Artifacts</a></li>
 <li><a href="#5-caveats">5. Caveats</a></li>
@@ -283,6 +285,51 @@ Machine-readable copy: <a href="data/2026-11-10-summary.json"><code>reports/data
 <blockquote>
 <p>证据：SFT <code>adapter_config.json</code>；RL 训练日志中的 <code>policy.lora.rank/use_nora</code> 与 <code>critic.lora.*</code> 字段。</p>
 </blockquote>
+<h2 id="2d-g1m-rl-peft-2026-12-02-seed"><a class="toclink" href="#2d-g1m-rl-peft-2026-12-02-seed">2d. G1m RL-PEFT 筛查（2026-12-02，单 seed）</a></h2>
+<p>policy 从全参数改为 <strong>NoRA r16</strong>（SAO critic 仍 r64），起点/数据/评测与 G1m 全参数一致：</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>25/50/75/100</th>
+<th style="text-align: right;">均值</th>
+<th>对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1m DAPO 全参数</td>
+<td>21.88/28.88/37.50/34.12</td>
+<td style="text-align: right;">30.59%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G1m DAPO PEFT r16, lr1e-5</td>
+<td>4.62/1.62/1.12/1.12</td>
+<td style="text-align: right;"><strong>2.12%</strong></td>
+<td>❌ 策略坍缩（response ~12 tokens）</td>
+</tr>
+<tr>
+<td>G1m DAPO PEFT r16, lr1e-6</td>
+<td>18.25/20.25/20.12/20.38</td>
+<td style="text-align: right;"><strong>19.75%</strong></td>
+<td>❌ −10.84pp vs 全参数</td>
+</tr>
+<tr>
+<td>G1m SAO 全参数</td>
+<td>25.50/27.88/16.88/22.12</td>
+<td style="text-align: right;">23.09%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G1m SAO PEFT r16, lr1e-5</td>
+<td>14.62/21.38/38.88/30.50</td>
+<td style="text-align: right;"><strong>26.34%</strong></td>
+<td>⚠️ +3.25pp，但单 seed 且波动大</td>
+</tr>
+</tbody>
+</table>
+<p>→ <strong>DAPO 不适合 r16 PEFT</strong>；SAO 有正信号但需第二 seed 复跑。详见 <code>2026-12-02-g1m-rl-peft-vs-full.md</code>。</p>
 <h2 id="3-interpretation"><a class="toclink" href="#3-interpretation">3. Interpretation</a></h2>
 <ol>
 <li><strong>RLVR can work on RWKV-1.5B — but the recipe matters.</strong> FlashREINFORCE at 50 steps gave no

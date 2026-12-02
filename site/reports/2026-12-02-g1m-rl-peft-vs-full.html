@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比 · RWKV-AgenticLearning · 报告站</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
+<span class="built">built 2026-12-02 03:35 UTC</span></div></header>
+<div class="layout wrap">
+<nav class="sidebar"><a href="../index.html">首页</a>
+<span class="nav-cat">核心报告</span>
+<a href="../reports/2026-12-02-g1m-rl-peft-vs-full.html" class="active">G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比</a>
+<a href="../reports/2026-12-01-sft-data-audit.html">2026-12-01 SFT 数据审计：哪些合理、哪些需要修</a>
+<a href="../reports/2026-12-01-rwkv-agent-lab-datasets.html">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</a>
+<a href="../reports/2026-12-01-g1m-vs-g1l-rl100.html">G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比</a>
+<a href="../reports/2026-12-01-g1m-rl100-launch.html">2026-12-01 G1m-1.5B RL100 对比实验（启动记录）</a>
+<a href="../reports/2026-12-01-ecosystem-delta.html">2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛</a>
+<a href="../reports/2026-12-01-agent-session-recap.html">2026-12-01 官方回顾：RWKV Agent 专场（11-26 直播）</a>
+<a href="../reports/2026-11-30-rwkv7-g1m-release.html">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</a>
+<a href="../reports/2026-11-28-new-agent-models.html">2026-11-28 新模型调查：RWKV-Agent-Lab 的 7.2B Agent 家族</a>
+<a href="../reports/2026-11-23-weekly-verification.html">2026-11-23 周检核验：8 项信号全未新增触发，但 6 条新变化在清单之外</a>
+<a href="../reports/2026-11-20-verified-update.html">2026-11-20 生态核验更新：官方 RWKV Agent 专场（11-26）+ FlashRWKV2 0.2.0a1 一夜迁移</a>
+<a href="../reports/2026-11-20-missed-repos-audit.html">2026-11-20 漏库审计核验：评测/RL/推理/数据四层补课</a>
+<a href="../reports/2026-11-18-verified-update.html">2026-11-18 生态核验更新：any2rwkv 首个外部 PR、FlashRWKV2 0.2.0a1 迁移栈</a>
+<a href="../reports/2026-11-17-verified-update.html">2026-11-17 生态核验更新：w1c2j3 状态管理 PR 集中提交 / XHarness 无法核实 / 编辑接口双解法</a>
+<a href="../reports/2026-11-15-verified-update.html">2026-11-15 生态核验更新：量化重构、torchtitan 退役与 39 仓清单</a>
+<a href="../reports/2026-11-12-verified-update.html">2026-11-12 生态核验更新：SFT 数据打分的 58.7，以及 eval harness 三条 open PR</a>
+<a href="../reports/2026-11-12-sao-gsm8k.html">SAO (critic-based RL) on GSM8K for RWKV-7 G1l-1.5B</a>
+<a href="../reports/2026-11-12-dapo-vs-sao-strict.html">DAPO vs SAO: strict matched comparison (GSM8K, G1l-1.5B)</a>
+<a href="../reports/2026-11-11-verified-update.html">2026-11-11 生态核验更新（irwkv 两块能力 + FlashRWKV2 a19）</a>
+<a href="../reports/2026-11-10-verified-update.html">2026-11-10 生态核验更新（含对日检摘要的修正）</a>
+<a href="../reports/2026-11-10-rl-results-summary.html">RWKV-7 G1l-1.5B agentic RL: consolidated results (2026-11-08 → 2026-11-12)</a>
+<a href="../reports/2026-11-10-dapo-gsm8k-rlvr.html">DAPO on GSM8K for RWKV-7 G1l-1.5B: positive RLVR result (avg@4 +10pp)</a>
+<a href="../reports/2026-11-09-verified-update.html">2026-11-09 核验：rwkvlightningcuda 在线 RL server 与生态空白修正</a>
+<a href="../reports/2026-11-07-agent-eval-methodology-review.html">方法评述：首批公开 RWKV 多轮 Agent 评测（rwkv-agent-eval，2026-11-07）</a>
+<a href="../reports/2026-11-06-ecosystem-update.html">RWKV 生态更新（2026-11-06）：helicopter、v8/ROSA 前沿、贡献者活跃度分层</a>
+<a href="../reports/2026-11-05-verification.html">RWKV 生态核验报告（2026-11-05 接续 session）</a>
+<span class="nav-cat">专题报告</span>
+<a href="../reports/state/evidence/CITATIONS.html">Evidence citations — state/</a>
+<a href="../reports/state/REPORT.html">状态层（wkvm）与规模化（RWKV-Megatron）、Helicopter 踪迹 —— 核验报告</a>
+<a href="../reports/skyrl/evidence/CITATIONS.html">Evidence citations — skyrl/</a>
+<a href="../reports/skyrl/evidence/00-env.html">环境与时间快照</a>
+<a href="../reports/skyrl/REPORT.html">skyrl-rwkv 深度核验报告（任务 task-1）</a>
+<a href="../reports/eco/evidence/CITATIONS.html">Evidence citations — eco/</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-promptformat-excerpts.html">Evidence: rwkv.cn /tutorials/basic/Prompt-Format</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-lightning-excerpts.html">Evidence: rwkv.cn /tutorials/intermediate/rwkvlightning</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/models-rwkv-README.html">RWKV Native Model Templates</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/examples-rwkv_trainer-config-README.html">RWKV MaxRL configuration</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/engine-rwkv_lm-README.html">Native rwkv-lm Engine</a>
+<a href="../reports/eco/REPORT.html">RWKV 生态增量/遗漏核验报告（task-3 / eco-delta）</a>
+<a href="../reports/EVIDENCE.html">Evidence — policy, layout, and how to re-verify</a>
+<span class="nav-cat">文档</span>
+<a href="../docs/ecosystem-review-2026-11-05.html">The RWKV ecosystem for agentic RL — a verified review (2026-11-05)</a>
+<a href="../docs/methodology.html">Methodology — how claims in this repository are produced and checked</a>
+<span class="nav-cat">项目</span>
+<a href="../THIRD_PARTY_NOTICES.html">Third-party notices</a>
+<a href="../ROADMAP.html">ROADMAP — RWKV agentic RL</a>
+<a href="../index.html">RWKV-AgenticLearning</a>
+<a class="ext" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<main class="content">
+<article class="report">
+<div class="crumb"><a href="../index.html">首页</a> / reports/2026-12-02-g1m-rl-peft-vs-full.md</div>
+<h1 class="report-title">G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比</h1>
+<div class="meta"><span class="badge">核心报告</span><span class="badge date">2026-12-02</span><a class="src" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning/blob/main/reports/2026-12-02-g1m-rl-peft-vs-full.md" target="_blank" rel="noopener">Markdown 源文件 ↗</a></div><details class="toc-box" open><summary>目录</summary><div class="toc">
+<ul>
+<li><a href="#0">0. 结论速览</a></li>
+<li><a href="#1-g1m">1. 实验设置（严格对照 G1m 全参数）</a></li>
+<li><a href="#2-p0-smoke-peft">2. P0 smoke（先验证 PEFT 路径）</a></li>
+<li><a href="#3-dapo-lr1e-5">3. 训练曲线诊断：DAPO lr=1e-5 是崩溃，不是普通变差</a></li>
+<li><a href="#4-sao">4. SAO：正信号但不稳定</a></li>
+<li><a href="#5">5. 成本/吞吐（仅作参考）</a></li>
+<li><a href="#6">6. 决策建议</a></li>
+<li><a href="#7">7. 产物</a></li>
+</ul>
+</div>
+</details><div class="md-body"><h1 id="g1m-15b-rl-peftnora-r16vs-dapo-sao-100"><a class="toclink" href="#g1m-15b-rl-peftnora-r16vs-dapo-sao-100">G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比</a></h1>
+<blockquote>
+<p>2026-12-02。<strong>单 seed 筛查</strong>；基座/数据/采样/评测与 <code>2026-12-01-g1m-vs-g1l-rl100.md</code> 完全一致，
+唯一变化是 RL policy 从全参数改为 <strong>NoRA r16</strong>（SAO critic 仍为 NoRA r64）。
+机器可读汇总：<code>reports/data/2026-12-02-g1m-rl-peft-summary.json</code>。</p>
+</blockquote>
+<h2 id="0"><a class="toclink" href="#0">0. 结论速览</a></h2>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th style="text-align: right;">25</th>
+<th style="text-align: right;">50</th>
+<th style="text-align: right;">75</th>
+<th style="text-align: right;">100</th>
+<th style="text-align: right;">均值</th>
+<th style="text-align: right;">vs 全参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1m DAPO-100 全参数</td>
+<td style="text-align: right;">21.88</td>
+<td style="text-align: right;">28.88</td>
+<td style="text-align: right;">37.50</td>
+<td style="text-align: right;">34.12</td>
+<td style="text-align: right;"><strong>30.59</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>DAPO PEFT r16, lr=1e-5</strong></td>
+<td style="text-align: right;">4.62</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;"><strong>2.12</strong></td>
+<td style="text-align: right;"><strong>−28.47pp（p≈0）</strong></td>
+</tr>
+<tr>
+<td><strong>DAPO PEFT r16, lr=1e-6</strong></td>
+<td style="text-align: right;">18.25</td>
+<td style="text-align: right;">20.25</td>
+<td style="text-align: right;">20.12</td>
+<td style="text-align: right;">20.38</td>
+<td style="text-align: right;"><strong>19.75</strong></td>
+<td style="text-align: right;"><strong>−10.84pp（p=9.6e-15）</strong></td>
+</tr>
+<tr>
+<td>G1m SAO-100 全参数</td>
+<td style="text-align: right;">25.50</td>
+<td style="text-align: right;">27.88</td>
+<td style="text-align: right;">16.88</td>
+<td style="text-align: right;">22.12</td>
+<td style="text-align: right;"><strong>23.09</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>SAO PEFT r16, lr=1e-5</strong></td>
+<td style="text-align: right;">14.62</td>
+<td style="text-align: right;">21.38</td>
+<td style="text-align: right;">38.88</td>
+<td style="text-align: right;">30.50</td>
+<td style="text-align: right;"><strong>26.34</strong></td>
+<td style="text-align: right;"><strong>+3.25pp（p=2.4e-03）</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话：DAPO 上 NoRA r16 policy 不可用（lr=1e-5 直接崩，lr=1e-6 仍低 10.8pp）；SAO 上 PEFT 有正信号（+3.25pp）但单 seed、曲线极不稳定，不能据此下结论。</strong></p>
+<h2 id="1-g1m"><a class="toclink" href="#1-g1m">1. 实验设置（严格对照 G1m 全参数）</a></h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起点</td>
+<td><code>runs/g1m-sft-29913331/hf_exports/global_step_234/policy</code>（G1m math-SFT 234 步，NoRA r16 已合并）</td>
+</tr>
+<tr>
+<td>基座</td>
+<td>G1m-1.5B（20261130, ctx65536）</td>
+</tr>
+<tr>
+<td>DAPO</td>
+<td>batch 4×4, max_gen 1280, 100 步, ckpt@25/50/75/100, 2×A100</td>
+</tr>
+<tr>
+<td>SAO</td>
+<td>16 prompts×1, critic NoRA r64, <code>gae_adaptive</code>, 100 步, ckpt@25/50/75/100, 2×A100</td>
+</tr>
+<tr>
+<td>PEFT</td>
+<td>policy <strong>NoRA r16</strong>，α=16，targets <code>r_proj,k_proj,v_proj,o_proj,mlp.key,mlp.value,lm_head</code>；SAO critic 保持 <strong>NoRA r64</strong>（<code>mlp.key,mlp.value</code>）</td>
+</tr>
+<tr>
+<td>policy lr</td>
+<td>DAPO/SAO 主臂 <strong>1e-5</strong>；DAPO 追加 <strong>1e-6</strong> 诊断臂</td>
+</tr>
+<tr>
+<td>评测</td>
+<td>200q × k=4, temp=1.0, <code>eval_gsm8k_avgk.py --data $SCRATCH/data/gsm8k</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-p0-smoke-peft"><a class="toclink" href="#2-p0-smoke-peft">2. P0 smoke（先验证 PEFT 路径）</a></h2>
+<ul>
+<li>policy 日志确认 <code>rank: 16, use_nora: true</code>；SAO critic <code>rank: 64, use_nora: true</code>。</li>
+<li>2 步 smoke 均成功导出 <strong>合并后的完整 HF 权重</strong>（<code>model.safetensors</code> ~2.9GB，含 tokenizer/config）；
+  step1 与 step2 权重 hash 不同 → adapter 确实更新并被合并。</li>
+<li><code>fsdp_strategy.save_hf_model</code> 调用 <code>iter_merged_lora_weights</code>；vLLM 侧安装 in-memory LoRA patch。</li>
+<li>DAPO smoke 第 1 步 <code>grad_norm=7.87</code>，证明 adapter 参数有梯度；第 2 步全零奖励导致 <code>grad_norm=0</code>（正常）。</li>
+<li>局限：smoke 没有用非零 advantage 的长跑直接比对"rollout 用的权重 vs 更新后权重"；这一点依赖框架已有的
+  adapter sync 路径（<code>load_lora_adapter</code>），本报告不把它当成额外证明。</li>
+</ul>
+<h2 id="3-dapo-lr1e-5"><a class="toclink" href="#3-dapo-lr1e-5">3. 训练曲线诊断：DAPO lr=1e-5 是崩溃，不是普通变差</a></h2>
+<p>DAPO PEFT lr=1e-5 后段日志：</p>
+<ul>
+<li><code>response_length</code> 从数百降到 <strong>12–16 tokens</strong>；</li>
+<li><code>policy_entropy</code> 降到 <strong>0.26–0.40</strong>；</li>
+<li>大多数 step <code>reward/avg_raw_reward = 0</code>；</li>
+<li>最终 checkpoint 的预测大量是 <code>100 / 600 / 2100</code> 之类的短整数，pass@4 仅 1–11%。</li>
+</ul>
+<p>→ 这是<strong>学习率过高导致的策略坍缩</strong>（短回答、低熵）。lr=1e-6 重跑后 response length 恢复（常见 200–1280），
+但四点均值 <strong>19.75%</strong>，仍在 G1m SFT（15.62%）与 base（19.88%）附近，远低于全参数 DAPO（30.59%）。
+说明即使修掉 lr，<strong>DAPO 在 r16 低秩 policy 上仍明显欠拟合</strong>。</p>
+<h2 id="4-sao"><a class="toclink" href="#4-sao">4. SAO：正信号但不稳定</a></h2>
+<p>SAO PEFT 四点：14.62 / 21.38 / <strong>38.88</strong> / 30.50，均值 26.34%，比全参数 23.09% 高 3.25pp（p=2.4e-03），
+也高于 G1m SFT（15.62%）与 base（19.88%）。</p>
+<p>但必须注意：
+- <strong>单 seed</strong>；SAO 全参数本身四点波动就很大（16.88–27.88）；
+- PEFT 曲线从 step25 的 14.62 跳到 step75 的 38.88，再回落到 30.50；
+- 评测为 200 题子集；G1m 无官方评测。
+因此只能定位为"<strong>值得复跑的候选</strong>"，不能写"SAO PEFT 优于全参数"。</p>
+<h2 id="5"><a class="toclink" href="#5">5. 成本/吞吐（仅作参考）</a></h2>
+<table>
+<thead>
+<tr>
+<th>运行</th>
+<th style="text-align: right;">训练 wall time</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAPO 全参数（旧）</td>
+<td style="text-align: right;">~2h56</td>
+<td>100 步，含内部 eval</td>
+</tr>
+<tr>
+<td>DAPO PEFT lr=1e-5</td>
+<td style="text-align: right;">~35 min</td>
+<td><strong>不可比</strong>：策略坍缩成 12-token 输出，rollout 变短</td>
+</tr>
+<tr>
+<td>DAPO PEFT lr=1e-6</td>
+<td style="text-align: right;">~1h34</td>
+<td>健康长度；仍比全参数快，但受 rollout 长度/排队影响</td>
+</tr>
+<tr>
+<td>SAO 全参数（旧）</td>
+<td style="text-align: right;">~3h</td>
+<td>含 1024 条内部 eval</td>
+</tr>
+<tr>
+<td>SAO PEFT lr=1e-5</td>
+<td style="text-align: right;">~3h40</td>
+<td>与全参数接近</td>
+</tr>
+</tbody>
+</table>
+<p>结论：<strong>PEFT 确实省 optimizer/checkpoint 开销，但本轮 wall-time 差异主要被 rollout 长度和排队污染，不能当成加速证据。</strong></p>
+<h2 id="6"><a class="toclink" href="#6">6. 决策建议</a></h2>
+<ol>
+<li><strong>DAPO 不要切 r16 PEFT</strong>：lr=1e-6 仍 −10.84pp；lr=1e-5 会崩。若还要救，下一步应做 <strong>r64</strong>（容量）或
+   <strong>DAPO 专用 lr 扫描（2e-6/5e-6）</strong>，而不是继续 r16。</li>
+<li><strong>SAO 可以复跑</strong>：先做 <strong>第二 seed</strong> 验证 26.34% 是否可重复；若复现，再讨论是否作为默认省显存方案。</li>
+<li>如果目标是"RL 也用 PEFT 且不损效果"：本轮证据是 <strong>DAPO 不成立，SAO 有可能</strong>；不能一概而论。</li>
+</ol>
+<h2 id="7"><a class="toclink" href="#7">7. 产物</a></h2>
+<ul>
+<li>DAPO PEFT lr1e-5：<code>runs/g1m-dapo-peft100-29972868</code>（job 29972868）</li>
+<li>DAPO PEFT lr1e-6：<code>runs/g1m-dapo-peft100-lr1e-6-29984391</code>（job 29984391）</li>
+<li>SAO PEFT：<code>runs/g1m-sao-peft100-29972869</code>（job 29972869）</li>
+<li>评测：array job 29972870（8 ckpt）+ 29984392（4 ckpt）</li>
+<li>结果 JSON：<code>$SCRATCH/rwkv-agentic/results/g1m-{dapo,sao}-peft100-*.json</code></li>
+</ul></div></article>
+<footer class="foot">Generated from the repository Markdown sources · <a href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">source on GitHub</a></footer>
+</main>
+</div>
+</body>
+</html>

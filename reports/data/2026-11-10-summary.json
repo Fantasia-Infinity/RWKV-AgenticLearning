@@ -254,5 +254,35 @@
       "p": 1.9e-13
     },
     "conclusion": "G1m does not improve GSM8K RL; RL still positive on G1m but gains smaller; keep G1l for comparability"
+  },
+  "g1m_rl_peft_screen_2026_12_02": {
+    "single_seed": true,
+    "policy_peft": "NoRA r16 alpha16 lr1e-5 (DAPO diagnostic lr1e-6)",
+    "dapo_full_mean": 30.59,
+    "dapo_peft_lr1e5": [
+      4.62,
+      1.62,
+      1.12,
+      1.12
+    ],
+    "dapo_peft_lr1e5_mean": 2.12,
+    "dapo_peft_lr1e6": [
+      18.25,
+      20.25,
+      20.12,
+      20.38
+    ],
+    "dapo_peft_lr1e6_mean": 19.75,
+    "dapo_peft_lr1e6_vs_full_pp": -10.84,
+    "sao_full_mean": 23.09,
+    "sao_peft_lr1e5": [
+      14.62,
+      21.38,
+      38.88,
+      30.5
+    ],
+    "sao_peft_lr1e5_mean": 26.34,
+    "sao_peft_vs_full_pp": 3.25,
+    "conclusion": "DAPO r16 PEFT not viable; SAO positive but single-seed/unstable"
   }
 }

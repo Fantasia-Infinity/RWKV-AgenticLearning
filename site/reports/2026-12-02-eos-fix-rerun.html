@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-02 math-SFT EOS 修复与 G1m 重跑 · RWKV-AgenticLearning · 报告站</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
+<span class="built">built 2026-12-02 16:49 UTC</span></div></header>
+<div class="layout wrap">
+<nav class="sidebar"><a href="../index.html">首页</a>
+<span class="nav-cat">核心报告</span>
+<a href="../reports/2026-12-02-g1m-rl-peft-vs-full.html">G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比</a>
+<a href="../reports/2026-12-02-eos-fix-rerun.html" class="active">2026-12-02 math-SFT EOS 修复与 G1m 重跑</a>
+<a href="../reports/2026-12-01-sft-data-audit.html">2026-12-01 SFT 数据审计：哪些合理、哪些需要修</a>
+<a href="../reports/2026-12-01-rwkv-agent-lab-datasets.html">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</a>
+<a href="../reports/2026-12-01-g1m-vs-g1l-rl100.html">G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比</a>
+<a href="../reports/2026-12-01-g1m-rl100-launch.html">2026-12-01 G1m-1.5B RL100 对比实验（启动记录）</a>
+<a href="../reports/2026-12-01-ecosystem-delta.html">2026-12-01 生态 delta 核验：组织收缩、G1m HF 化管线和 0.2.0a4 收敛</a>
+<a href="../reports/2026-12-01-agent-session-recap.html">2026-12-01 官方回顾：RWKV Agent 专场（11-26 直播）</a>
+<a href="../reports/2026-11-30-rwkv7-g1m-release.html">2026-11-30 新权重：RWKV-7 G1m（1.5B / 2.9B / 7.2B，ctx65536）</a>
+<a href="../reports/2026-11-28-new-agent-models.html">2026-11-28 新模型调查：RWKV-Agent-Lab 的 7.2B Agent 家族</a>
+<a href="../reports/2026-11-23-weekly-verification.html">2026-11-23 周检核验：8 项信号全未新增触发，但 6 条新变化在清单之外</a>
+<a href="../reports/2026-11-20-verified-update.html">2026-11-20 生态核验更新：官方 RWKV Agent 专场（11-26）+ FlashRWKV2 0.2.0a1 一夜迁移</a>
+<a href="../reports/2026-11-20-missed-repos-audit.html">2026-11-20 漏库审计核验：评测/RL/推理/数据四层补课</a>
+<a href="../reports/2026-11-18-verified-update.html">2026-11-18 生态核验更新：any2rwkv 首个外部 PR、FlashRWKV2 0.2.0a1 迁移栈</a>
+<a href="../reports/2026-11-17-verified-update.html">2026-11-17 生态核验更新：w1c2j3 状态管理 PR 集中提交 / XHarness 无法核实 / 编辑接口双解法</a>
+<a href="../reports/2026-11-15-verified-update.html">2026-11-15 生态核验更新：量化重构、torchtitan 退役与 39 仓清单</a>
+<a href="../reports/2026-11-12-verified-update.html">2026-11-12 生态核验更新：SFT 数据打分的 58.7，以及 eval harness 三条 open PR</a>
+<a href="../reports/2026-11-12-sao-gsm8k.html">SAO (critic-based RL) on GSM8K for RWKV-7 G1l-1.5B</a>
+<a href="../reports/2026-11-12-dapo-vs-sao-strict.html">DAPO vs SAO: strict matched comparison (GSM8K, G1l-1.5B)</a>
+<a href="../reports/2026-11-11-verified-update.html">2026-11-11 生态核验更新（irwkv 两块能力 + FlashRWKV2 a19）</a>
+<a href="../reports/2026-11-10-verified-update.html">2026-11-10 生态核验更新（含对日检摘要的修正）</a>
+<a href="../reports/2026-11-10-rl-results-summary.html">RWKV-7 G1l-1.5B agentic RL: consolidated results (2026-11-08 → 2026-11-12)</a>
+<a href="../reports/2026-11-10-dapo-gsm8k-rlvr.html">DAPO on GSM8K for RWKV-7 G1l-1.5B: positive RLVR result (avg@4 +10pp)</a>
+<a href="../reports/2026-11-09-verified-update.html">2026-11-09 核验：rwkvlightningcuda 在线 RL server 与生态空白修正</a>
+<a href="../reports/2026-11-07-agent-eval-methodology-review.html">方法评述：首批公开 RWKV 多轮 Agent 评测（rwkv-agent-eval，2026-11-07）</a>
+<a href="../reports/2026-11-06-ecosystem-update.html">RWKV 生态更新（2026-11-06）：helicopter、v8/ROSA 前沿、贡献者活跃度分层</a>
+<a href="../reports/2026-11-05-verification.html">RWKV 生态核验报告（2026-11-05 接续 session）</a>
+<span class="nav-cat">专题报告</span>
+<a href="../reports/state/evidence/CITATIONS.html">Evidence citations — state/</a>
+<a href="../reports/state/REPORT.html">状态层（wkvm）与规模化（RWKV-Megatron）、Helicopter 踪迹 —— 核验报告</a>
+<a href="../reports/skyrl/evidence/CITATIONS.html">Evidence citations — skyrl/</a>
+<a href="../reports/skyrl/evidence/00-env.html">环境与时间快照</a>
+<a href="../reports/skyrl/REPORT.html">skyrl-rwkv 深度核验报告（任务 task-1）</a>
+<a href="../reports/eco/evidence/CITATIONS.html">Evidence citations — eco/</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-promptformat-excerpts.html">Evidence: rwkv.cn /tutorials/basic/Prompt-Format</a>
+<a href="../reports/eco/evidence/09-official/rwkv.cn-lightning-excerpts.html">Evidence: rwkv.cn /tutorials/intermediate/rwkvlightning</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/models-rwkv-README.html">RWKV Native Model Templates</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/examples-rwkv_trainer-config-README.html">RWKV MaxRL configuration</a>
+<a href="../reports/eco/evidence/04-verl-rwkv/engine-rwkv_lm-README.html">Native rwkv-lm Engine</a>
+<a href="../reports/eco/REPORT.html">RWKV 生态增量/遗漏核验报告（task-3 / eco-delta）</a>
+<a href="../reports/EVIDENCE.html">Evidence — policy, layout, and how to re-verify</a>
+<span class="nav-cat">文档</span>
+<a href="../docs/ecosystem-review-2026-11-05.html">The RWKV ecosystem for agentic RL — a verified review (2026-11-05)</a>
+<a href="../docs/methodology.html">Methodology — how claims in this repository are produced and checked</a>
+<span class="nav-cat">项目</span>
+<a href="../THIRD_PARTY_NOTICES.html">Third-party notices</a>
+<a href="../ROADMAP.html">ROADMAP — RWKV agentic RL</a>
+<a href="../index.html">RWKV-AgenticLearning</a>
+<a class="ext" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<main class="content">
+<article class="report">
+<div class="crumb"><a href="../index.html">首页</a> / reports/2026-12-02-eos-fix-rerun.md</div>
+<h1 class="report-title">2026-12-02 math-SFT EOS 修复与 G1m 重跑</h1>
+<div class="meta"><span class="badge">核心报告</span><span class="badge date">2026-12-02</span><a class="src" href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning/blob/main/reports/2026-12-02-eos-fix-rerun.md" target="_blank" rel="noopener">Markdown 源文件 ↗</a></div><details class="toc-box" open><summary>目录</summary><div class="toc">
+<ul>
+<li><a href="#0">0. 结论速览</a></li>
+<li><a href="#1-eos">1. EOS 修复</a></li>
+<li><a href="#2">2. 重跑设置（与旧对照一致）</a></li>
+<li><a href="#3">3. 解释与警示</a></li>
+<li><a href="#4">4. 产物</a></li>
+</ul>
+</div>
+</details><div class="md-body"><h1 id="2026-12-02-math-sft-eos-g1m"><a class="toclink" href="#2026-12-02-math-sft-eos-g1m">2026-12-02 math-SFT EOS 修复与 G1m 重跑</a></h1>
+<blockquote>
+<p>触发：官方 12-02 Meetup 回顾中 Alic Li 提到"5,887 条回复 EOS 监督占比 0%"；复查发现我们的
+<code>sft-gsm8k-math</code> 同样 <strong>0% 终止 EOS 监督</strong>。本文记录修复、重跑与结论修正。
+单 seed；同 200 题 × k4、temp1.0、同 GSM8K 数据。</p>
+</blockquote>
+<h2 id="0"><a class="toclink" href="#0">0. 结论速览</a></h2>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th style="text-align: right;">25</th>
+<th style="text-align: right;">50</th>
+<th style="text-align: right;">75</th>
+<th style="text-align: right;">100</th>
+<th style="text-align: right;">均值</th>
+<th style="text-align: right;">对照旧（无 EOS）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1m math-SFT（旧，无 EOS）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">15.62%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>G1m math-SFT（EOS 修复）</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>17.00%</strong></td>
+<td style="text-align: right;"><strong>+1.38pp（p=0.24, ns）</strong></td>
+</tr>
+<tr>
+<td>G1m DAPO-100（旧，无 EOS）</td>
+<td style="text-align: right;">21.88</td>
+<td style="text-align: right;">28.88</td>
+<td style="text-align: right;">37.50</td>
+<td style="text-align: right;">34.12</td>
+<td style="text-align: right;"><strong>30.59%</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>G1m DAPO-100（EOS 修复）</strong></td>
+<td style="text-align: right;">11.75</td>
+<td style="text-align: right;">19.62</td>
+<td style="text-align: right;">25.87</td>
+<td style="text-align: right;">24.62</td>
+<td style="text-align: right;"><strong>20.47%</strong></td>
+<td style="text-align: right;"><strong>−10.12pp（p=9.8e-14）</strong></td>
+</tr>
+<tr>
+<td>G1m SAO-100（旧，无 EOS）</td>
+<td style="text-align: right;">25.50</td>
+<td style="text-align: right;">27.88</td>
+<td style="text-align: right;">16.88</td>
+<td style="text-align: right;">22.12</td>
+<td style="text-align: right;"><strong>23.09%</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>G1m SAO-100（EOS 修复）</strong></td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">33.75</td>
+<td style="text-align: right;">30.00</td>
+<td style="text-align: right;">28.38</td>
+<td style="text-align: right;"><strong>28.03%</strong></td>
+<td style="text-align: right;"><strong>+4.94pp（p=2.1e-05）</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>EOS 数据修复本身是正确性修复</strong>（旧数据确实没有终止监督），但<strong>行为影响不是"模型不会停"</strong>：
+  旧 SFT 在 20 条生成中也有 <strong>20/20</strong> 以 <code>finish_reason=stop</code> 结束；新 SFT 为 <strong>19/20</strong>。
+  也就是说，RWKV-7 基座/模板已经给了模型终止先验，缺 EOS 监督没有变成"永不停止"。</li>
+<li>修复后的 SFT 略好（+1.38pp，不显著），但 <strong>RL 效果是算法相关的</strong>：</li>
+<li><strong>DAPO 明显变差</strong>（−10.12pp，p≈1e-13）；</li>
+<li><strong>SAO 明显变好</strong>（+4.94pp，p=2.1e-05），也高于 base 19.88%（+8.16pp）。</li>
+<li>因此：<strong>旧结果不能简单说"作废"</strong>；EOS 是真实数据缺陷，但其影响要通过重跑判断，且单 seed 下 DAPO 的下降可能是 seed/优化路径放大，需要第二 seed 才能定论。</li>
+</ul>
+<h2 id="1-eos"><a class="toclink" href="#1-eos">1. EOS 修复</a></h2>
+<ul>
+<li>根因：<code>tools/build_gsm8k_math_sft.py</code> 未 append <code>eos_token_id</code>；calc/tool 数据都正确。</li>
+<li>修复：append EOS、<code>loss_mask[-1]=1</code>、末位断言；修 <code>hashlib</code> 作用域 bug；新增 <code>tools/check_eos_supervision.py</code>。</li>
+<li>新数据：<code>data/sft-gsm8k-math-eos</code>，7,473 train / 256 eval，len p50 174 / max 484，EOS <strong>100%</strong>，template <code>fcb74f2f…</code>。</li>
+<li>G1m SFT 重跑：job 30007280（1×A100，234 步，NoRA r16），SFT eval 17.00%，生成 stop 19/20。
+  旧 SFT：job 29913331，15.62%，生成 stop 20/20。</li>
+</ul>
+<h2 id="2"><a class="toclink" href="#2">2. 重跑设置（与旧对照一致）</a></h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起点</td>
+<td><code>runs/g1m-sft-eos1g-30007280/hf_exports/global_step_234/policy</code></td>
+</tr>
+<tr>
+<td>DAPO</td>
+<td>2×A100，batch 4×4，max_gen 1280，100 步，ckpt25/50/75/100，<strong>全参数</strong></td>
+</tr>
+<tr>
+<td>SAO</td>
+<td>2×A100，16 prompts×1，critic NoRA r64，100 步，ckpt25/50/75/100，<strong>policy 全参数</strong></td>
+</tr>
+<tr>
+<td>评测</td>
+<td>同 200 题 × k4，temp 1.0，<code>eval_gsm8k_avgk.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3"><a class="toclink" href="#3">3. 解释与警示</a></h2>
+<ol>
+<li><strong>EOS 监督缺失 ≠ 不会停</strong>：旧模型从基座/模板继承了终止行为；所以"0% EOS"是数据规范问题，不是旧指标全部崩掉的原因。</li>
+<li><strong>EOS 对 SFT 是轻微正向（不显著）</strong>；对 RL 则高度依赖算法/优化路径：
+   - DAPO 旧 run 的 30.59% 可能是无 EOS 数据下的特定优化轨迹；EOS 后降到 20.47%，不能直接归因"EOS 有害"；
+   - SAO 的 +4.94pp 也不能单 seed 定论。</li>
+<li><strong>单 seed + 200 题子集</strong>：DAPO/SAO 的 checkpoint 波动都很大（旧 DAPO 21.88–37.50，新 SAO 20.00–33.75）；所有结论只能当 screen。</li>
+<li>建议：若要回答"EOS 是否改善 RL"，至少做 <strong>DAPO/SAO 各第二 seed</strong>（EOS 版）后再比较；否则保持"数据正确性已修复，效果算法相关"的表述。</li>
+</ol>
+<h2 id="4"><a class="toclink" href="#4">4. 产物</a></h2>
+<ul>
+<li>修复 commit：<code>ea333f6</code>（builder/checker/audit；本地，未 push）</li>
+<li>新数据 stats：<code>data/sft-gsm8k-math-eos/stats.json</code>（EOS 100%）</li>
+<li>SFT：<code>runs/g1m-sft-eos1g-30007280</code>（job 30007280）</li>
+<li>DAPO EOS：<code>runs/g1m-dapo100-eos-30013008</code>（job 30013008）</li>
+<li>SAO EOS：<code>runs/g1m-sao100-eos-30013012</code>（job 30013012）</li>
+<li>评测 JSON：<code>$SCRATCH/rwkv-agentic/results/g1m-{sft-eos,dapo100-eos,sao100-eos}-*.json</code></li>
+</ul></div></article>
+<footer class="foot">Generated from the repository Markdown sources · <a href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">source on GitHub</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -9,11 +9,12 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-02 03:35 UTC</span></div></header>
+<span class="built">built 2026-12-02 16:49 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
 <a href="../reports/2026-12-02-g1m-rl-peft-vs-full.html">G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比</a>
+<a href="../reports/2026-12-02-eos-fix-rerun.html">2026-12-02 math-SFT EOS 修复与 G1m 重跑</a>
 <a href="../reports/2026-12-01-sft-data-audit.html" class="active">2026-12-01 SFT 数据审计：哪些合理、哪些需要修</a>
 <a href="../reports/2026-12-01-rwkv-agent-lab-datasets.html">2026-12-01 RWKV-Agent-Lab 数据集与失败分类核验（附&quot;零评测&quot;更正）</a>
 <a href="../reports/2026-12-01-g1m-vs-g1l-rl100.html">G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比</a>
@@ -83,6 +84,7 @@
 </ul>
 </li>
 <li><a href="#35-2026-12-01">3.5 修复记录（2026-12-01）</a></li>
+<li><a href="#36-eos-2026-12-02">3.6 EOS 监督审计（2026-12-02，重要更正）</a></li>
 <li><a href="#4">4. 结论与建议</a></li>
 <li><a href="#5">5. 复现命令</a></li>
 </ul>
@@ -237,10 +239,68 @@
 已从项目盘备份 <code>/projects/prjs1914/alchemy/rwkv-agentic/env/uv-python.tar.zst</code> 恢复到 scratch；
 旧目录保留为 <code>uv-python.broken-20261201</code>。</p>
 </blockquote>
+<h2 id="36-eos-2026-12-02"><a class="toclink" href="#36-eos-2026-12-02">3.6 EOS 监督审计（2026-12-02，重要更正）</a></h2>
+<blockquote>
+<p>触发：官方 12-02 Meetup 回顾中 Alic Li 提到其早期 Agent 数据 <strong>5,887 条回复 EOS 监督比例 0%</strong>；
+我们据此复查了自己的 pretokenized 数据。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th style="text-align: right;">train 行数</th>
+<th style="text-align: right;">最后 token == eos</th>
+<th style="text-align: right;">最后 100 token 内含 eos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>sft-gsm8k-math</strong></td>
+<td style="text-align: right;">7,473</td>
+<td style="text-align: right;"><strong>0（0.0%）</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>sft-gsm8k-math/eval</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0（0.0%）</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>sft-gsm8k-calc</td>
+<td style="text-align: right;">7,473</td>
+<td style="text-align: right;">7,473（100%）</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>sft-p15-v3（工具）</td>
+<td style="text-align: right;">2,242</td>
+<td style="text-align: right;">2,242（100%）</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>样本末尾解码：<code>...#### 72✿</code> —— 没有 <code>&lt;|endoftext|&gt;</code>。</li>
+<li>根因：<code>tools/build_gsm8k_math_sft.py</code> 只做 <code>tok.encode(..., add_special_tokens=False)</code>，<strong>未 append eos</strong>；
+  而 <code>tools/gen_sft_traj/render.py</code> 与 calc 转换脚本都显式 append 并校验。</li>
+<li>影响范围：<strong>所有 GSM8K math-SFT</strong>（G1l/G1m）→ 以它为起点的数学 RL（P2 math-SFT 臂、DAPO、SAO、G1m RL/PEFT）。
+  评测靠 <code>####</code> 提取答案，所以指标没有直接暴露"不会停"，但 rollout 长度/终止行为已被污染。</li>
+<li>修复（2026-12-02）：
+  1. builder 末尾 append <code>eos_token_id</code>，<code>loss_mask[-1]=1</code>，并断言最后 token/mask；
+  2. 重建 <code>data/sft-gsm8k-math-eos</code>：7,473/256 行，len p50 174、max 484，EOS 100%，template <code>fcb74f2f…</code>；
+  3. 用新数据重跑 G1m math-SFT 234 步（job 30005840），随后重跑 DAPO/SAO 对照；
+  4. stats 新增 <code>eos_token_id/eos_last_ratio/eos_mask_last_ratio</code>。</li>
+<li><strong>重跑结果（2026-12-02，单 seed）</strong>：</li>
+<li>EOS SFT avg@4 <strong>17.00%</strong>（旧 15.62%，+1.38pp, ns）；旧 SFT 生成 <strong>20/20 stop</strong>，新 SFT <strong>19/20 stop</strong>——旧模型并没有"不会停"。</li>
+<li>EOS DAPO-100 均值 <strong>20.47%</strong>（旧 30.59%，<strong>−10.12pp</strong>，p=9.8e-14）；</li>
+<li>EOS SAO-100 均值 <strong>28.03%</strong>（旧 23.09%，<strong>+4.94pp</strong>，p=2.1e-05）。</li>
+<li>结论修正：<strong>EOS 监督缺失是真实的数据规范缺陷，已修复；但行为影响不是"模型不会停"，且 RL 效果算法相关（DAPO 变差、SAO 变好）。旧结果不能被简单宣布作废，需按算法分别解读；单 seed 下还需要第二 seed 才能定论。</strong></li>
+</ul>
 <h2 id="4"><a class="toclink" href="#4">4. 结论与建议</a></h2>
 <ul>
 <li><strong>对已经完成实验的结论影响</strong>：</li>
-<li>DAPO/SAO/plain GSM8K 的结果<strong>不受影响</strong>（数据是 GSM8K train + 官方 test 子集，干净）。</li>
+<li>⚠️ <strong>2026-12-02 更正</strong>：DAPO/SAO/plain GSM8K 也<strong>受 math-SFT 缺 EOS 监督的影响</strong>（见 §3.6），旧结果需在修复后的 SFT 上重跑。</li>
 <li><strong>多轮工具 SFT/RL 的"泛化"结论要降级</strong>：held-out 被污染；P3/P3c 的负结果仍成立（SFT 与 RL 同题对照），
     但"RL 降低 held-out 工具选择"应表述为"在部分重叠的同分布集合上降低"。</li>
 <li><strong>下一步数据工作（如果继续做多轮）</strong>：

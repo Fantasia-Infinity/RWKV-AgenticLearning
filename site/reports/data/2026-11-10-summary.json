@@ -284,5 +284,32 @@
     "sao_peft_lr1e5_mean": 26.34,
     "sao_peft_vs_full_pp": 3.25,
     "conclusion": "DAPO r16 PEFT not viable; SAO positive but single-seed/unstable"
+  },
+  "eos_fix_2026_12_02": {
+    "single_seed": true,
+    "eos_sft": 17.0,
+    "old_sft": 15.62,
+    "eos_sft_minus_old_pp": 1.38,
+    "stop_rate_old_sft": 1.0,
+    "stop_rate_eos_sft": 0.95,
+    "eos_dapo": [
+      11.75,
+      19.62,
+      25.87,
+      24.62
+    ],
+    "eos_dapo_mean": 20.47,
+    "old_dapo_mean": 30.59,
+    "eos_dapo_minus_old_pp": -10.12,
+    "eos_sao": [
+      20.0,
+      33.75,
+      30.0,
+      28.38
+    ],
+    "eos_sao_mean": 28.03,
+    "old_sao_mean": 23.09,
+    "eos_sao_minus_old_pp": 4.94,
+    "conclusion": "EOS supervision was missing and is fixed; old SFT already stopped 20/20; effects algorithm-dependent (DAPO worse, SAO better); single seed."
   }
 }

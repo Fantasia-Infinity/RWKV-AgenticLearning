@@ -118,10 +118,35 @@
 > 已从项目盘备份 `/projects/prjs1914/alchemy/rwkv-agentic/env/uv-python.tar.zst` 恢复到 scratch；
 > 旧目录保留为 `uv-python.broken-20261201`。
 
+
+## 3.6 EOS 监督审计（2026-12-02，重要更正）
+
+> 触发：官方 12-02 Meetup 回顾中 Alic Li 提到其早期 Agent 数据 **5,887 条回复 EOS 监督比例 0%**；
+> 我们据此复查了自己的 pretokenized 数据。
+
+| 数据集 | train 行数 | 最后 token == eos | 最后 100 token 内含 eos |
+|---|---:|---:|---:|
+| **sft-gsm8k-math** | 7,473 | **0（0.0%）** | **0** |
+| sft-gsm8k-math/eval | 256 | 0（0.0%） | 0 |
+| sft-gsm8k-calc | 7,473 | 7,473（100%） | 100% |
+| sft-p15-v3（工具） | 2,242 | 2,242（100%） | 100% |
+
+- 样本末尾解码：`...#### 72✿` —— 没有 `<|endoftext|>`。
+- 根因：`tools/build_gsm8k_math_sft.py` 只做 `tok.encode(..., add_special_tokens=False)`，**未 append eos**；
+  而 `tools/gen_sft_traj/render.py` 与 calc 转换脚本都显式 append 并校验。
+- 影响范围：**所有 GSM8K math-SFT**（G1l/G1m）→ 以它为起点的数学 RL（P2 math-SFT 臂、DAPO、SAO、G1m RL/PEFT）。
+  评测靠 `####` 提取答案，所以指标没有直接暴露"不会停"，但 rollout 长度/终止行为已被污染。
+- 修复（2026-12-02）：
+  1. builder 末尾 append `eos_token_id`，`loss_mask[-1]=1`，并断言最后 token/mask；
+  2. 重建 `data/sft-gsm8k-math-eos`：7,473/256 行，len p50 174、max 484，EOS 100%，template `fcb74f2f…`；
+  3. 用新数据重跑 G1m math-SFT 234 步（job 30005840），随后重跑 DAPO/SAO 对照；
+  4. stats 新增 `eos_token_id/eos_last_ratio/eos_mask_last_ratio`。
+- 结论：**旧 math-SFT/RL 数字是"无 EOS 监督"下的结果，不能作为最终结论；修复后的重跑才是新基线。**
+
 ## 4. 结论与建议
 
 - **对已经完成实验的结论影响**：
-  - DAPO/SAO/plain GSM8K 的结果**不受影响**（数据是 GSM8K train + 官方 test 子集，干净）。
+  - ⚠️ **2026-12-02 更正**：DAPO/SAO/plain GSM8K 也**受 math-SFT 缺 EOS 监督的影响**（见 §3.6），旧结果需在修复后的 SFT 上重跑。
   - **多轮工具 SFT/RL 的"泛化"结论要降级**：held-out 被污染；P3/P3c 的负结果仍成立（SFT 与 RL 同题对照），
     但"RL 降低 held-out 工具选择"应表述为"在部分重叠的同分布集合上降低"。
 - **下一步数据工作（如果继续做多轮）**：

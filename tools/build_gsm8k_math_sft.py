@@ -36,6 +36,9 @@ def main() -> None:
 
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(args.model)
+    eos_id = tok.eos_token_id
+    if eos_id is None:
+        raise RuntimeError("tokenizer has no eos_token_id")
     kwargs = dict(rwkv_prompt_template="bot", rwkv_generation_prompt="open_think")
 
     def render(msgs, gen):
@@ -56,6 +59,11 @@ def main() -> None:
         mask = [0] * len(full_ids)
         for i in range(n_prefix, len(full_ids)):
             mask[i] = 1
+        # Terminal supervision: the model must learn to stop, not only to continue.
+        full_ids.append(eos_id)
+        mask.append(1)
+        if full_ids[-1] != eos_id or mask[-1] != 1:
+            raise RuntimeError("EOS supervision invariant failed")
         return full_ids, mask
 
     def build(split_name):
@@ -76,6 +84,10 @@ def main() -> None:
 
     train = build("train")
     test = build("validation")
+    for name, rows in (("train", train), ("eval", test)):
+        bad = [r for r in rows if r["input_ids"][-1] != eos_id or r["loss_mask"][-1] != 1]
+        if bad:
+            raise RuntimeError(f"{name}: {len(bad)} rows missing terminal EOS supervision")
     import random
     rng = random.Random(args.seed)
     rng.shuffle(test)
@@ -85,11 +97,11 @@ def main() -> None:
     pq.write_table(pa.Table.from_pylist(train), Path(args.out_dir) / "train" / "train-00000.parquet")
     pq.write_table(pa.Table.from_pylist(ev), Path(args.out_dir) / "eval" / "eval-00000.parquet")
     lens = [len(r["input_ids"]) for r in train]
-    import hashlib
     template_sha = hashlib.sha256((tok.chat_template or "").encode()).hexdigest()
     stats = {"train_rows": len(train), "eval_rows": len(ev), "tokens_total": sum(lens),
              "len_min": min(lens), "len_p50": statistics.median(lens), "len_max": max(lens),
-             "chat_template_sha256": template_sha, "tokenizer_name": getattr(tok, "name_or_path", args.model)}
+             "chat_template_sha256": template_sha, "tokenizer_name": getattr(tok, "name_or_path", args.model),
+             "eos_token_id": eos_id, "eos_last_ratio": 1.0, "eos_mask_last_ratio": 1.0}
     (Path(args.out_dir) / "stats.json").write_text(json.dumps(stats, indent=2))
     print(json.dumps(stats, indent=2))
 

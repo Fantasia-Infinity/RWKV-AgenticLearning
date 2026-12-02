@@ -43,6 +43,8 @@ Model: **RWKV-7 G1l-1.5B** (2026-10-31, Apache-2.0, latest G1 generation at 1.5B
 | **G1m-1.5B DAPO-100 PEFT r16, lr=1e-6** | diagnostic arm, single seed | 18.25 / 20.25 / 20.12 / 20.38, mean **19.75%** | ❌ **−10.84pp vs full-param** (p=9.6e-15) |
 | **G1m-1.5B SAO-100 PEFT r16, lr=1e-5** | policy NoRA r16 + critic NoRA r64 | 14.62 / 21.38 / 38.88 / 30.50, mean **26.34%** | ⚠️ +3.25pp vs full-param, but single-seed/unstable |
 
+**⚠️ EOS audit (2026-12-02):** our GSM8K math-SFT data had **0% terminal-EOS supervision** (`...#### 72✿`, no `<|endoftext|>`), unlike the calc/tool SFT sets (100%). All math-RL results (P2 math-SFT arm, DAPO, SAO, G1m) are therefore **EOS-less-start results pending rerun**. Fixed builder + new data `sft-gsm8k-math-eos` (100% EOS; 7,473/256 rows), G1m SFT rerun queued. See [`reports/2026-12-01-sft-data-audit.md`](reports/2026-12-01-sft-data-audit.md) §3.6.
+
 **PEFT:** SFT uses **NoRA r16** (merged into full BF16 weights before RL); RL **policy is full-parameter**; **SAO critic is NoRA r64**. No LoRA/QLoRA/DoRA.
 
 **Compute (this phase):** ≈**12,171 SBU** used since 2026-11-07; project balance ≈**108,481 SBU** — ≈**90%** of the 120,652 SBU phase-start balance and ≈**60%** of the original 180,000 SBU allocation. The DAPO 1,000-step run ≈4.1k SBU; the SAO 100-step run ≈0.9k SBU incl. evals.

@@ -73,6 +73,7 @@
 <li><a href="#2">2. 重跑设置（与旧对照一致）</a></li>
 <li><a href="#3">3. 解释与警示</a></li>
 <li><a href="#4">4. 产物</a></li>
+<li><a href="#5-rl">5. RL 初始化来源（补充说明）</a></li>
 </ul>
 </div>
 </details><div class="md-body"><h1 id="2026-12-02-math-sft-eos-g1m"><a class="toclink" href="#2026-12-02-math-sft-eos-g1m">2026-12-02 math-SFT EOS 修复与 G1m 重跑</a></h1>
@@ -212,7 +213,35 @@
 <li>DAPO EOS：<code>runs/g1m-dapo100-eos-30013008</code>（job 30013008）</li>
 <li>SAO EOS：<code>runs/g1m-sao100-eos-30013012</code>（job 30013012）</li>
 <li>评测 JSON：<code>$SCRATCH/rwkv-agentic/results/g1m-{sft-eos,dapo100-eos,sao100-eos}-*.json</code></li>
-</ul></div></article>
+</ul>
+<h2 id="5-rl"><a class="toclink" href="#5-rl">5. RL 初始化来源（补充说明）</a></h2>
+<table>
+<thead>
+<tr>
+<th>RL 实验</th>
+<th>初始化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2 FlashREINFORCE base 臂</td>
+<td>G1l base 直接开始（唯一 base-model RL 对照）</td>
+</tr>
+<tr>
+<td>P2 math-SFT 臂 / DAPO / SAO</td>
+<td>math-SFT step 234</td>
+</tr>
+<tr>
+<td>G1m DAPO/SAO/PEFT</td>
+<td>G1m math-SFT step 234</td>
+</tr>
+<tr>
+<td>P3/P3c 工具 RL</td>
+<td>工具 SFT（p15-sft-v3 step 233），不是 math-SFT</td>
+</tr>
+</tbody>
+</table>
+<p>→ 数学 RL 除 P2 base 对照臂外都从 math-SFT 开始；工具 RL 从工具 SFT 开始；没有 base 直接跑 DAPO/SAO。</p></div></article>
 <footer class="foot">Generated from the repository Markdown sources · <a href="https://github.com/Fantasia-Infinity/RWKV-AgenticLearning" target="_blank" rel="noopener">source on GitHub</a></footer>
 </main>
 </div>

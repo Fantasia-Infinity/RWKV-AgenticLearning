@@ -57,3 +57,13 @@
 - DAPO EOS：`runs/g1m-dapo100-eos-30013008`（job 30013008）
 - SAO EOS：`runs/g1m-sao100-eos-30013012`（job 30013012）
 - 评测 JSON：`$SCRATCH/rwkv-agentic/results/g1m-{sft-eos,dapo100-eos,sao100-eos}-*.json`
+## 5. RL 初始化来源（补充说明）
+
+| RL 实验 | 初始化 |
+|---|---|
+| P2 FlashREINFORCE base 臂 | G1l base 直接开始（唯一 base-model RL 对照） |
+| P2 math-SFT 臂 / DAPO / SAO | math-SFT step 234 |
+| G1m DAPO/SAO/PEFT | G1m math-SFT step 234 |
+| P3/P3c 工具 RL | 工具 SFT（p15-sft-v3 step 233），不是 math-SFT |
+
+→ 数学 RL 除 P2 base 对照臂外都从 math-SFT 开始；工具 RL 从工具 SFT 开始；没有 base 直接跑 DAPO/SAO。

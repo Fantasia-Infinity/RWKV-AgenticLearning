@@ -227,6 +227,13 @@ def build(out: Path, files: list[Path]) -> None:
                 dst = out / "reports" / "data" / src.relative_to(data_dir)
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
+    fig_dir = REPO / "reports" / "figures"
+    if fig_dir.is_dir():
+        for src in fig_dir.rglob("*"):
+            if src.is_file():
+                dst = out / "reports" / "figures" / src.relative_to(fig_dir)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
 
     # machine-readable site index
     (out / "index.json").write_text(json.dumps({

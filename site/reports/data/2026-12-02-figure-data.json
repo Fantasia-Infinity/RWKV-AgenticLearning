@@ -1,0 +1,379 @@
+{
+  "date": "2026-12-02",
+  "note": "Single-seed 200q x k4 temp1.0; avg@4/pass@4; checkpoint points are actual evals.",
+  "steps": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "runs": {
+    "g1l_dapo100": {
+      "label": "G1l DAPO-100 (full)",
+      "algo": "DAPO",
+      "base": "G1l",
+      "variant": "full",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        30.5,
+        40.38,
+        38.88,
+        40.75
+      ],
+      "pass4": [
+        58.0,
+        66.0,
+        68.0,
+        66.5
+      ],
+      "source": [
+        "dapo25-29047637.json",
+        "dapo50-29047958.json",
+        "dapo75-29049993.json",
+        "dapo100-29049994.json"
+      ],
+      "note": ""
+    },
+    "g1l_sao100": {
+      "label": "G1l SAO-100 (full)",
+      "algo": "SAO",
+      "base": "G1l",
+      "variant": "full",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        27.75,
+        43.5,
+        28.62,
+        28.12
+      ],
+      "pass4": [
+        54.5,
+        71.5,
+        51.5,
+        49.5
+      ],
+      "source": [
+        "sao-25-29147331.json",
+        "sao-50-29148990.json",
+        "sao-75-29148991.json",
+        "sao-100-29149807.json"
+      ],
+      "note": ""
+    },
+    "g1m_dapo100": {
+      "label": "G1m DAPO-100 (full, EOS-less)",
+      "algo": "DAPO",
+      "base": "G1m",
+      "variant": "full",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        21.88,
+        28.88,
+        37.5,
+        34.12
+      ],
+      "pass4": [
+        45.5,
+        55.0,
+        65.0,
+        60.0
+      ],
+      "source": [
+        "g1m-dapo100-25-29925550-0.json",
+        "g1m-dapo100-50-29925551-1.json",
+        "g1m-dapo100-75-29925552-2.json",
+        "g1m-dapo100-100-29925553-3.json"
+      ],
+      "note": ""
+    },
+    "g1m_sao100": {
+      "label": "G1m SAO-100 (full, EOS-less)",
+      "algo": "SAO",
+      "base": "G1m",
+      "variant": "full",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        25.5,
+        27.88,
+        16.88,
+        22.12
+      ],
+      "pass4": [
+        50.0,
+        52.0,
+        36.5,
+        41.5
+      ],
+      "source": [
+        "g1m-sao100-25-29925554-4.json",
+        "g1m-sao100-50-29925555-5.json",
+        "g1m-sao100-75-29925556-6.json",
+        "g1m-sao100-100-29925549-7.json"
+      ],
+      "note": ""
+    },
+    "g1m_dapo100_eos": {
+      "label": "G1m DAPO-100 (EOS fixed)",
+      "algo": "DAPO",
+      "base": "G1m",
+      "variant": "eos",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        11.75,
+        19.62,
+        25.87,
+        24.62
+      ],
+      "pass4": [
+        34.5,
+        42.5,
+        50.0,
+        46.5
+      ],
+      "source": [
+        "g1m-dapo100-eos-25-30033571-0.json",
+        "g1m-dapo100-eos-50-30033910-1.json",
+        "g1m-dapo100-eos-75-30033962-2.json",
+        "g1m-dapo100-eos-100-30034130-3.json"
+      ],
+      "note": ""
+    },
+    "g1m_sao100_eos": {
+      "label": "G1m SAO-100 (EOS fixed)",
+      "algo": "SAO",
+      "base": "G1m",
+      "variant": "eos",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        20.0,
+        33.75,
+        30.0,
+        28.38
+      ],
+      "pass4": [
+        44.5,
+        57.0,
+        53.0,
+        55.0
+      ],
+      "source": [
+        "g1m-sao100-eos-25-30034188-4.json",
+        "g1m-sao100-eos-50-30034208-5.json",
+        "g1m-sao100-eos-75-30034275-6.json",
+        "g1m-sao100-eos-100-30013017-7.json"
+      ],
+      "note": ""
+    },
+    "g1m_dapo_peft_lr1e5": {
+      "label": "G1m DAPO PEFT r16 lr1e-5",
+      "algo": "DAPO",
+      "base": "G1m",
+      "variant": "peft_lr1e-5",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        4.62,
+        1.62,
+        1.12,
+        1.12
+      ],
+      "pass4": [
+        11.0,
+        3.5,
+        4.0,
+        4.5
+      ],
+      "source": [
+        "g1m-dapo-peft100-25-29984247-0.json",
+        "g1m-dapo-peft100-50-29984248-1.json",
+        "g1m-dapo-peft100-75-29984249-2.json",
+        "g1m-dapo-peft100-100-29984250-3.json"
+      ],
+      "note": "policy collapsed"
+    },
+    "g1m_dapo_peft_lr1e6": {
+      "label": "G1m DAPO PEFT r16 lr1e-6",
+      "algo": "DAPO",
+      "base": "G1m",
+      "variant": "peft_lr1e-6",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        18.25,
+        20.25,
+        20.12,
+        20.38
+      ],
+      "pass4": [
+        42.5,
+        47.5,
+        43.5,
+        47.0
+      ],
+      "source": [
+        "g1m-dapo-peft100-lr1e-6-25-29986940-0.json",
+        "g1m-dapo-peft100-lr1e-6-50-29986941-1.json",
+        "g1m-dapo-peft100-lr1e-6-75-29986942-2.json",
+        "g1m-dapo-peft100-lr1e-6-100-29984392-3.json"
+      ],
+      "note": ""
+    },
+    "g1m_sao_peft": {
+      "label": "G1m SAO PEFT r16",
+      "algo": "SAO",
+      "base": "G1m",
+      "variant": "peft",
+      "steps": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "avg4": [
+        14.62,
+        21.38,
+        38.88,
+        30.5
+      ],
+      "pass4": [
+        37.5,
+        41.0,
+        67.5,
+        55.5
+      ],
+      "source": [
+        "g1m-sao-peft100-25-29984251-4.json",
+        "g1m-sao-peft100-50-29984252-5.json",
+        "g1m-sao-peft100-75-29984253-6.json",
+        "g1m-sao-peft100-100-29972870-7.json"
+      ],
+      "note": ""
+    }
+  },
+  "references": {
+    "g1l_base": {
+      "avg4": 21.0,
+      "pass4": 50.0,
+      "source": "avg-base-29034046.json"
+    },
+    "g1l_sft": {
+      "avg4": 17.5,
+      "pass4": 42.0,
+      "source": "avg-mathsft-29034047.json"
+    },
+    "g1m_base": {
+      "avg4": 19.88,
+      "pass4": 51.0,
+      "source": "g1m-base-avg4-29912522.json"
+    },
+    "g1m_sft_old": {
+      "avg4": 15.62,
+      "pass4": 38.0,
+      "source": "g1m-sft-avg4-29916566.json"
+    },
+    "g1m_sft_eos": {
+      "avg4": 17.0,
+      "pass4": 39.0,
+      "source": "g1m-sft-eos-avg4-30030049.json"
+    }
+  },
+  "eos": {
+    "supervision_rate": {
+      "math_sft": 0.0,
+      "calc_sft": 100.0,
+      "tool_sft": 100.0
+    },
+    "stop_rate": {
+      "old_sft": 1.0,
+      "eos_sft": 0.95
+    },
+    "stop_counts": {
+      "old_sft": "20/20",
+      "eos_sft": "19/20"
+    },
+    "dapo_delta_pp": -10.12,
+    "dapo_p": 9.79e-14,
+    "sao_delta_pp": 4.94,
+    "sao_p": 2.05e-05
+  },
+  "dapo1000": {
+    "steps": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000
+    ],
+    "avg4": [
+      21.5,
+      25.6,
+      27.9,
+      30.3,
+      25.3,
+      29.8,
+      27.1,
+      30.6,
+      29.0,
+      31.0
+    ],
+    "pass4": [
+      45.0,
+      46.0,
+      46.0,
+      48.5,
+      43.5,
+      53.5,
+      51.5,
+      51.0,
+      52.5,
+      50.5
+    ],
+    "base": 21.0,
+    "sft": 17.5,
+    "last5_mean": 29.5,
+    "source": "reports/2026-11-10-dapo-gsm8k-rlvr.md"
+  }
+}

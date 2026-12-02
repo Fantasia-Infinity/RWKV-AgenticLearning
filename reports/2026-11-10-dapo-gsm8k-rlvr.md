@@ -39,6 +39,10 @@
 
 Reference points (same metric/protocol): base 21.0%, math-SFT 17.5%, earlier FlashREINFORCE run (50 steps) 26.0%.
 
+![Figure 3: DAPO 1000-step curve](figures/fig3-dapo1000.png)
+
+*Figure 3. G1l DAPO 1000-step learning curve (avg@4 top, pass@4 bottom); base and SFT reference lines; last-5 mean 29.5%.*
+
 ## Interpretation
 
 1. **The gain is real on this metric**: +10pp avg@4 with p≈7e-05 under paired comparison.

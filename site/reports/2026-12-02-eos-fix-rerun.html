@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../index.html">RWKV-AgenticLearning · 报告站</a>
-<span class="built">built 2026-12-02 16:50 UTC</span></div></header>
+<span class="built">built 2026-12-02 18:54 UTC</span></div></header>
 <div class="layout wrap">
 <nav class="sidebar"><a href="../index.html">首页</a>
 <span class="nav-cat">核心报告</span>
@@ -40,6 +40,7 @@
 <a href="../reports/2026-11-07-agent-eval-methodology-review.html">方法评述：首批公开 RWKV 多轮 Agent 评测（rwkv-agent-eval，2026-11-07）</a>
 <a href="../reports/2026-11-06-ecosystem-update.html">RWKV 生态更新（2026-11-06）：helicopter、v8/ROSA 前沿、贡献者活跃度分层</a>
 <a href="../reports/2026-11-05-verification.html">RWKV 生态核验报告（2026-11-05 接续 session）</a>
+<a href="../reports/figures/README.html">Result figures</a>
 <span class="nav-cat">专题报告</span>
 <a href="../reports/state/evidence/CITATIONS.html">Evidence citations — state/</a>
 <a href="../reports/state/REPORT.html">状态层（wkvm）与规模化（RWKV-Megatron）、Helicopter 踪迹 —— 核验报告</a>
@@ -161,6 +162,8 @@
 <li><strong>SAO 明显变好</strong>（+4.94pp，p=2.1e-05），也高于 base 19.88%（+8.16pp）。</li>
 <li>因此：<strong>旧结果不能简单说"作废"</strong>；EOS 是真实数据缺陷，但其影响要通过重跑判断，且单 seed 下 DAPO 的下降可能是 seed/优化路径放大，需要第二 seed 才能定论。</li>
 </ul>
+<p><img alt="Figure 2: EOS audit" src="figures/fig2-eos-audit.png"></p>
+<p><em>Figure 2. EOS supervision audit and the algorithm-dependent effect of the fix (DAPO −10.1pp; SAO +4.9pp). Single seed; numbers from the 4-checkpoint means.</em></p>
 <h2 id="1-eos"><a class="toclink" href="#1-eos">1. EOS 修复</a></h2>
 <ul>
 <li>根因：<code>tools/build_gsm8k_math_sft.py</code> 未 append <code>eos_token_id</code>；calc/tool 数据都正确。</li>
@@ -205,6 +208,8 @@
 <li><strong>单 seed + 200 题子集</strong>：DAPO/SAO 的 checkpoint 波动都很大（旧 DAPO 21.88–37.50，新 SAO 20.00–33.75）；所有结论只能当 screen。</li>
 <li>建议：若要回答"EOS 是否改善 RL"，至少做 <strong>DAPO/SAO 各第二 seed</strong>（EOS 版）后再比较；否则保持"数据正确性已修复，效果算法相关"的表述。</li>
 </ol>
+<p><img alt="Figure 4: checkpoint spread" src="figures/fig4-checkpoint-spread.png"></p>
+<p><em>Figure 4. Single-seed checkpoint spread. Each dot is one evaluated checkpoint; the diamond is the mean; the line is min–max. No confidence interval is implied.</em></p>
 <h2 id="4"><a class="toclink" href="#4">4. 产物</a></h2>
 <ul>
 <li>修复 commit：<code>ea333f6</code>（builder/checker/audit；本地，未 push）</li>

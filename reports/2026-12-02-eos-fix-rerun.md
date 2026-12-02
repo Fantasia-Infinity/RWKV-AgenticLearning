@@ -23,6 +23,10 @@
   - **SAO 明显变好**（+4.94pp，p=2.1e-05），也高于 base 19.88%（+8.16pp）。
 - 因此：**旧结果不能简单说"作废"**；EOS 是真实数据缺陷，但其影响要通过重跑判断，且单 seed 下 DAPO 的下降可能是 seed/优化路径放大，需要第二 seed 才能定论。
 
+![Figure 2: EOS audit](figures/fig2-eos-audit.png)
+
+*Figure 2. EOS supervision audit and the algorithm-dependent effect of the fix (DAPO −10.1pp; SAO +4.9pp). Single seed; numbers from the 4-checkpoint means.*
+
 ## 1. EOS 修复
 
 - 根因：`tools/build_gsm8k_math_sft.py` 未 append `eos_token_id`；calc/tool 数据都正确。
@@ -48,6 +52,10 @@
    - SAO 的 +4.94pp 也不能单 seed 定论。
 3. **单 seed + 200 题子集**：DAPO/SAO 的 checkpoint 波动都很大（旧 DAPO 21.88–37.50，新 SAO 20.00–33.75）；所有结论只能当 screen。
 4. 建议：若要回答"EOS 是否改善 RL"，至少做 **DAPO/SAO 各第二 seed**（EOS 版）后再比较；否则保持"数据正确性已修复，效果算法相关"的表述。
+
+![Figure 4: checkpoint spread](figures/fig4-checkpoint-spread.png)
+
+*Figure 4. Single-seed checkpoint spread. Each dot is one evaluated checkpoint; the diamond is the mean; the line is min–max. No confidence interval is implied.*
 
 ## 4. 产物
 

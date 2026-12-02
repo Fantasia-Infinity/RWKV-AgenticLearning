@@ -1,7 +1,7 @@
 {
   "site": "RWKV-AgenticLearning · 报告站",
   "repo": "https://github.com/Fantasia-Infinity/RWKV-AgenticLearning",
-  "built": "2026-12-02T16:50:20.224117+00:00",
+  "built": "2026-12-02T18:54:54.523890+00:00",
   "reports": [
     {
       "rel": "README.md",
@@ -9,7 +9,7 @@
       "title": "RWKV-AgenticLearning",
       "category": "项目",
       "date": "",
-      "chars": 21683
+      "chars": 22573
     },
     {
       "rel": "ROADMAP.md",
@@ -81,7 +81,7 @@
       "title": "DAPO on GSM8K for RWKV-7 G1l-1.5B: positive RLVR result (avg@4 +10pp)",
       "category": "核心报告",
       "date": "2026-11-10",
-      "chars": 4754
+      "chars": 4940
     },
     {
       "rel": "reports/2026-11-10-rl-results-summary.md",
@@ -225,7 +225,7 @@
       "title": "G1m-1.5B vs G1l-1.5B：相同 math-SFT + DAPO-100 / SAO-100 对比",
       "category": "核心报告",
       "date": "2026-12-01",
-      "chars": 4253
+      "chars": 4548
     },
     {
       "rel": "reports/2026-12-01-rwkv-agent-lab-datasets.md",
@@ -249,7 +249,7 @@
       "title": "2026-12-02 math-SFT EOS 修复与 G1m 重跑",
       "category": "核心报告",
       "date": "2026-12-02",
-      "chars": 3106
+      "chars": 3548
     },
     {
       "rel": "reports/2026-12-02-g1m-rl-peft-vs-full.md",
@@ -257,7 +257,7 @@
       "title": "G1m-1.5B RL-PEFT（NoRA r16）vs 全参数：DAPO / SAO 100 步对比",
       "category": "核心报告",
       "date": "2026-12-02",
-      "chars": 3814
+      "chars": 4017
     },
     {
       "rel": "reports/EVIDENCE.md",
@@ -322,6 +322,14 @@
       "category": "专题报告",
       "date": "",
       "chars": 6012
+    },
+    {
+      "rel": "reports/figures/README.md",
+      "html": "reports/figures/README.html",
+      "title": "Result figures",
+      "category": "核心报告",
+      "date": "",
+      "chars": 1779
     },
     {
       "rel": "reports/skyrl/REPORT.md",

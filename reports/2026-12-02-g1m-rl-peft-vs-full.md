@@ -16,6 +16,10 @@
 
 **一句话：DAPO 上 NoRA r16 policy 不可用（lr=1e-5 直接崩，lr=1e-6 仍低 10.8pp）；SAO 上 PEFT 有正信号（+3.25pp）但单 seed、曲线极不稳定，不能据此下结论。**
 
+![Figure 1: main comparison (PEFT is panel C)](figures/fig1-100step-main.png)
+
+*Figure 1 (panel C). NoRA r16 PEFT screen against the G1m full-parameter runs; panel D summarises the means. Single seed.*
+
 ## 1. 实验设置（严格对照 G1m 全参数）
 
 | 项 | 值 |

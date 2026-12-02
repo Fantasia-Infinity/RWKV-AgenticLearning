@@ -77,6 +77,20 @@ machine-readable: [`reports/data/2026-11-10-summary.json`](reports/data/2026-11-
 4. **What is still blank**: public multi-turn **tool-use RL** results on standard benchmarks (our P3 is still the only public negative evidence; the label-side `end_target: 0` fix landed in `rwkv_lightning_cuda` #27, but no multi-turn tool-RL result exists), public RWKV scores on τ-bench / BFCL / SWE-bench (only Terminal-Bench 2.0 0/8 and Search-R1 0.407 are public), and a state-native rollout layer.
 5. **The audit corrected 12 factual claims** (vLLM pin, wkvm `live-migrate`, Megatron 28B evidence, missing Helicopter scoreboard, …). Full table in [`reports/2026-11-05-verification.md`](reports/2026-11-05-verification.md); weekly deltas in `reports/2026-11-*.verified-update.md`.
 
+## Figures
+
+![Figure 1: 100-step RL comparison](reports/figures/fig1-100step-main.png)
+
+*Figure 1. 100-step RL main comparison (G1l, G1m full vs EOS-fixed, NoRA-PEFT; mean + actual points).*
+
+- [Fig 1 — 100-step main comparison](reports/figures/fig1-100step-main.png) ([PDF](reports/figures/fig1-100step-main.pdf))
+- [Fig 2 — EOS audit](reports/figures/fig2-eos-audit.png) ([PDF](reports/figures/fig2-eos-audit.pdf))
+- [Fig 3 — DAPO 1000 steps](reports/figures/fig3-dapo1000.png) ([PDF](reports/figures/fig3-dapo1000.pdf))
+- [Fig 4 — checkpoint spread](reports/figures/fig4-checkpoint-spread.png) ([PDF](reports/figures/fig4-checkpoint-spread.pdf))
+
+Source snapshot: [`reports/data/2026-12-02-figure-data.json`](reports/data/2026-12-02-figure-data.json); regenerate with `python tools/make_figures.py`.
+All runs are single-seed; dots are actual checkpoint evals, not confidence intervals.
+
 ## Repository layout
 
 ```
@@ -93,7 +107,7 @@ machine-readable: [`reports/data/2026-11-10-summary.json`](reports/data/2026-11-
 │   ├── 2026-11-12-…                     # 2026-11-1x verified ecosystem updates (deltas + corrections)
 │   ├── data/                            # machine-readable summaries of the experiments
 │   └── skyrl/ state/ eco/               # deep-dives (skyrl-rwkv, wkvm/Megatron, repo inventory) + evidence
-├── site/                                # 32 HTML report pages (built from Markdown)
+├── site/                                # 46 HTML report pages (built from Markdown)
 ├── tracking/
 │   ├── sources.md                       # source layers / signals / distortion & license log
 │   ├── repos.txt                        # 39 rwkv-rs repos + external repos of interest
